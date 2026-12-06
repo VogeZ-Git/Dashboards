@@ -103,6 +103,7 @@ td.l,th.l{text-align:left}
 
 <header>
  <h1>CHART LAB</h1>
+ <button id="wt_jump" title="jump to the watchboard: schedule + conditions, live">WATCH</button>
  <button id="al_jump" title="jump to the alerts">ALERTS</button>
  <button id="sg_jump" title="jump to the CONFL / MR / TREND signal list">SIGNALS</button>
  <select id="sym"></select>
@@ -124,6 +125,14 @@ td.l,th.l{text-align:left}
 </header>
 
 <div class="wrap">
+ <div class="card" id="wtcard" style="margin-bottom:11px">
+  <h3><span>WATCH &middot; schedule &middot; conditions
+   <span class="mut" style="text-transform:none;letter-spacing:0">(the watchboard, live prices every 2 min &middot;
+   <a href="watch.html" target="_blank" style="color:var(--basis)">full page</a>)</span></span>
+   <span id="wt_badge"></span></h3>
+  <div class="ctl" style="margin-bottom:6px"><button id="wt_hide">hide</button> <span id="wt_sum" class="mut"></span></div>
+  <iframe id="wt_frame" src="watch.html?embed=1" title="watchboard" style="width:100%;height:640px;border:0;display:block;background:transparent"></iframe>
+ </div>
  <div class="card" id="hmcard" style="margin-bottom:11px">
   <h3><span>HEAT MAP &middot; <span id="hm_lbl">% change</span></span><span id="hm_badge"></span></h3>
   <div class="ctl" style="margin-bottom:8px">
@@ -2990,6 +2999,28 @@ function init(){
   hmInit();
   alInit();
   sgInit();
+  wtInit();
+}
+/* ═════════ watch - the watchboard (watch.html?embed=1) in a card, 06-12-2026 ═════════
+   watch.html evaluates the schedule and conditions against the live feed and
+   posts its height and the number of red (act) / amber rows; nothing else is shared. */
+function wtInit(){
+  const f = $('wt_frame'); let hide = false;
+  try { hide = localStorage.getItem('cl_wt_hide') === '1'; } catch (e) {}
+  const show = () => { f.style.display = hide ? 'none' : 'block'; $('wt_hide').textContent = hide ? 'show' : 'hide'; };
+  $('wt_hide').onclick = () => { hide = !hide; try { localStorage.setItem('cl_wt_hide', hide ? '1' : '0'); } catch (e) {} show(); };
+  $('wt_jump').onclick = () => $('wtcard').scrollIntoView({behavior: 'smooth', block: 'start'});
+  $('wt_sum').textContent = 'loading...';
+  window.addEventListener('message', e => {
+    const m = e.data; if (!m || m.src !== 'watchboard') return;
+    if (m.h && Math.abs(f.offsetHeight - m.h - 4) > 2) f.style.height = (m.h + 4) + 'px';
+    $('wt_badge').innerHTML = m.act ? '<span class="badge warn">' + m.act + ' to act</span>'
+      : '<span class="badge ok">nothing to act on</span>';
+    $('wt_jump').textContent = 'WATCH' + (m.act ? ' ' + m.act : '');
+    $('wt_jump').className = m.act ? 'on' : '';
+    $('wt_sum').textContent = (m.near ? m.near + ' near / armed · ' : '') + (m.live ? 'live prices' : 'daily close (live feed not reached)');
+  });
+  show();
 }
 
 init();
