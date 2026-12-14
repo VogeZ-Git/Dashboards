@@ -1,7 +1,7 @@
 {
  "version": "1.0 (28-11-2026)",
  "synthetic": false,
- "built": "2026-12-13 11:15",
+ "built": "2026-12-14 08:36",
  "asof": "2026-12-11",
  "regime": "OFF",
  "count200": 0.0,
@@ -20,7 +20,7 @@
  "growth": 0.45,
  "inflation": 0.04,
  "stress": {
-  "composite": -1.12,
+  "composite": -1.13,
   "chg5": -0.41,
   "label": "PANIC",
   "pillars": [
@@ -156,8 +156,8 @@
    },
    {
     "name": "FX, commodities & crypto",
-    "score": -1.22,
-    "chg5": 0.23,
+    "score": -1.25,
+    "chg5": 0.2,
     "state": "FLASH",
     "indicators": [
      {
@@ -186,8 +186,8 @@
      },
      {
       "name": "Copper (20d)",
-      "value": -0.1162,
-      "z": -1.79,
+      "value": -0.1283,
+      "z": -1.95,
       "state": "FLASH"
      },
      {
@@ -229,8 +229,8 @@
     },
     {
      "name": "Copper / gold (63d)",
-     "value": 0.0034,
-     "z": 0.11
+     "value": -0.0103,
+     "z": -0.01
     },
     {
      "name": "Cyclicals vs defensives (XLY/XLP, 63d)",
@@ -399,10 +399,10 @@
   "rsi14": 36.8
  },
  "btc": {
-  "price": 48014.3,
-  "ma200": 69704.28,
-  "ma100": 73069.67,
-  "below_days": 32,
+  "price": 47443.78,
+  "ma200": 69571.67,
+  "ma100": 72741.59,
+  "below_days": 33,
   "above200": false,
   "lead": {
    "episodes": 8,
@@ -428,7 +428,7 @@
     "equity regime against",
     "growth cycle supportive"
    ],
-   "score": -0.72
+   "score": -0.73
   },
   {
    "name": "BTC bag",
@@ -438,11 +438,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 48014.3,
-   "ma200": 69704.28,
-   "dist200": -0.3112,
+   "price": 47443.78,
+   "ma200": 69571.67,
+   "dist200": -0.3181,
    "why": [
-    "below 200d (-31%)",
+    "below 200d (-32%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -466,7 +466,7 @@
     "equity regime against",
     "growth cycle supportive"
    ],
-   "score": -0.72
+   "score": -0.73
   },
   {
    "name": "SOL",
@@ -476,9 +476,9 @@
     "real2y"
    ],
    "light": "red",
-   "price": 57.96,
-   "ma200": 85.89,
-   "dist200": -0.3251,
+   "price": 57.87,
+   "ma200": 85.76,
+   "dist200": -0.3252,
    "why": [
     "below 200d (-33%)",
     "50d falling",
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.3112,
-   "level": 69704.28,
+   "value": -0.3181,
+   "level": 69571.67,
    "met": false,
-   "text": "reclaim at 69,704; 100d (earlier signal) at 73,070",
+   "text": "reclaim at 69,572; 100d (earlier signal) at 72,742",
    "unit": "pct"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "name": "Stress composite",
-   "value": -1.1204,
+   "value": -1.125,
    "level": "-1.0 panic / -0.5 stress",
    "met": true,
    "text": "panic window at -1 sigma; normal above -0.5",
@@ -583,7 +583,7 @@
   },
   {
    "name": "Breadth thrust",
-   "value": 0.3989,
+   "value": 0.3988,
    "level": "Zweig EMA <0.40 then >0.615 in 10d, or 90% up day",
    "met": false,
    "text": "last 27-05-2025",
