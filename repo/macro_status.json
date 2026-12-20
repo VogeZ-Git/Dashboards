@@ -1,7 +1,7 @@
 {
  "version": "1.0 (28-11-2026)",
  "synthetic": false,
- "built": "2026-12-19 12:07",
+ "built": "2026-12-20 09:26",
  "asof": "2026-12-18",
  "regime": "OFF",
  "count200": 0.0,
@@ -21,7 +21,7 @@
  "inflation": -0.23,
  "stress": {
   "composite": -0.68,
-  "chg5": 0.44,
+  "chg5": 0.45,
   "label": "STRESS",
   "pillars": [
    {
@@ -156,8 +156,8 @@
    },
    {
     "name": "FX, commodities & crypto",
-    "score": -0.7,
-    "chg5": 0.55,
+    "score": -0.67,
+    "chg5": 0.58,
     "state": "WATCH",
     "indicators": [
      {
@@ -186,8 +186,8 @@
      },
      {
       "name": "Copper (20d)",
-      "value": -0.043,
-      "z": -0.76,
+      "value": -0.0311,
+      "z": -0.6,
       "state": "WATCH"
      },
      {
@@ -229,8 +229,8 @@
     },
     {
      "name": "Copper / gold (63d)",
-     "value": -0.0404,
-     "z": -0.27
+     "value": -0.0285,
+     "z": -0.16
     },
     {
      "name": "Cyclicals vs defensives (XLY/XLP, 63d)",
@@ -267,8 +267,8 @@
     },
     {
      "name": "Oil (WTI, 63d)",
-     "value": -0.1517,
-     "z": -0.85
+     "value": -0.1575,
+     "z": -0.88
     }
    ],
    "direction": "decelerating",
@@ -305,7 +305,7 @@
    "components": [
     {
      "name": "12m federal deficit, 6m change",
-     "value": 464349.5704,
+     "value": 464350.3,
      "z": 1.72
     }
    ]
@@ -399,10 +399,10 @@
   "rsi14": 51.5
  },
  "btc": {
-  "price": 47089.04,
-  "ma200": 68898.22,
-  "ma100": 71054.67,
-  "below_days": 38,
+  "price": 46539.48,
+  "ma200": 68810.63,
+  "ma100": 70747.9,
+  "below_days": 39,
   "above200": false,
   "lead": {
    "episodes": 8,
@@ -438,9 +438,9 @@
     "real2y"
    ],
    "light": "red",
-   "price": 47089.04,
-   "ma200": 68898.22,
-   "dist200": -0.3165,
+   "price": 46539.48,
+   "ma200": 68810.63,
+   "dist200": -0.3237,
    "why": [
     "below 200d (-32%)",
     "50d falling",
@@ -476,9 +476,9 @@
     "real2y"
    ],
    "light": "red",
-   "price": 59.88,
-   "ma200": 85.15,
-   "dist200": -0.2968,
+   "price": 59.65,
+   "ma200": 85.1,
+   "dist200": -0.299,
    "why": [
     "below 200d (-30%)",
     "50d falling",
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.3165,
-   "level": 68898.22,
+   "value": -0.3237,
+   "level": 68810.63,
    "met": false,
-   "text": "reclaim at 68,898; 100d (earlier signal) at 71,055",
+   "text": "reclaim at 68,811; 100d (earlier signal) at 70,748",
    "unit": "pct"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "name": "Stress composite",
-   "value": -0.6825,
+   "value": -0.678,
    "level": "-1.0 panic / -0.5 stress",
    "met": false,
    "text": "panic window at -1 sigma; normal above -0.5",
@@ -804,8 +804,8 @@
    "hit": 0.846,
    "median": 0.2866,
    "worst": -0.3536,
-   "base_hit": 0.597,
-   "base_median": 0.0886,
+   "base_hit": 0.596,
+   "base_median": 0.0885,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -830,8 +830,8 @@
    "hit": 1.0,
    "median": 0.2866,
    "worst": 0.0735,
-   "base_hit": 0.597,
-   "base_median": 0.0886,
+   "base_hit": 0.596,
+   "base_median": 0.0885,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -847,10 +847,10 @@
    "horizon": "BTC 120 cal. days",
    "n": 23,
    "hit": 0.652,
-   "median": 0.223,
+   "median": 0.2229,
    "worst": -0.4564,
-   "base_hit": 0.597,
-   "base_median": 0.0886,
+   "base_hit": 0.596,
+   "base_median": 0.0885,
    "dates": [
     "2021-07-30",
     "2022-03-22",
