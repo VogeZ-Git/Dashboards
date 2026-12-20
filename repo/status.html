@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Pipeline status</title>
+<meta name='description' content='Green-light page: every pipeline part, when it last ran, what is wrong and how to fix it.'>
+<style>
+:root{--bg:#0f1216;--card:#171b21;--line:#262c35;--txt:#e6e9ee;--mut:#8b95a3;
+--green:#2fbf71;--yellow:#e8c547;--orange:#f08a3c;--red:#e5484d;--grey:#6b7480}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);
+font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:20px;margin:0 0 2px}.sub{color:var(--mut);font-size:12.5px}
+a{color:#7fb4ff}
+.banner{display:flex;gap:14px;align-items:center;border-radius:10px;padding:14px 16px;margin:14px 0 6px;
+background:var(--card);border:1px solid var(--line)}
+.banner .big{width:22px;height:22px;border-radius:50%;flex:none}
+.banner b{font-size:16px}.stale{display:none;background:#3a2a12;border:1px solid var(--orange);
+border-radius:8px;padding:10px 14px;margin:8px 0}
+.lights{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.light{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);
+border-radius:999px;padding:4px 10px 4px 6px;font-size:12.5px;text-decoration:none;color:var(--txt)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.green{background:var(--green)}.yellow{background:var(--yellow)}.orange{background:var(--orange)}
+.red{background:var(--red)}.grey{background:var(--grey)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+border-left:5px solid var(--grey)}
+.card.l-green{border-left-color:var(--green)}.card.l-yellow{border-left-color:var(--yellow)}
+.card.l-orange{border-left-color:var(--orange)}.card.l-red{border-left-color:var(--red)}
+.card h2{font-size:15px;margin:0;display:flex;align-items:center;gap:8px}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:4px;color:#111}
+.when{color:var(--mut);font-size:12px;margin:2px 0 6px}
+.what{color:var(--mut);font-size:12px;margin-top:6px}
+.sum{margin:4px 0}.prob,.fix,.sum{overflow-wrap:anywhere}.wide{grid-column:1/-1}.prob{margin:6px 0 0;padding:7px 9px;border-radius:6px;background:#2a1d1d}
+.card.l-yellow .prob{background:#2a2614}.fix{margin:6px 0 0;padding:7px 9px;border-radius:6px;background:#15232f}
+.fix:before{content:"Fix: ";font-weight:700}.prob:before{content:"Problem: ";font-weight:700}
+code{background:#0b0d10;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12.5px;
+word-break:break-all}
+details{margin-top:6px}summary{cursor:pointer;color:var(--mut);font-size:12px}
+details ul{margin:4px 0 0;padding-left:18px;color:#c3cad4;font-size:12.5px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}
+.legend{color:var(--mut);font-size:12px;margin-top:18px}
+.live{display:block}.live .row{display:flex;gap:8px;align-items:baseline;margin-top:5px}
+.live .row .dot{position:relative;top:1px}
+</style></head><body data-generated='2026-12-20T09:36:21+01:00'><div class='wrap'>
+<h1>Pipeline status</h1>
+<div class='sub'>Built Sun 20 Dec 2026 09:36 (<span data-t='2026-12-20T09:36:21+01:00'>0 min ago</span>) by pipeline_status.py, the last step of every master run. <a href='index.html'>All dashboards</a></div>
+<div id='stale' class='stale'></div>
+<div id='live' class='banner live'><b>Live check</b> <span class='sub'>asking GitHub...</span></div>
+<div class='banner'><span class='big orange'></span><div><b>DEGRADED</b> - 6 part(s) need a look: Macro data, Weekly deep check, Gmail reader, YouTube transcripts, Prices, Publishing to GitHub<div class='sub'>8 green · 3 yellow · 2 orange · 0 red · 1 unknown</div></div></div>
+<div class='lights'>
+<a class='light' href='#master'><span class='dot green'></span>Master run</a>
+<a class='light' href='#gmail'><span class='dot yellow'></span>Gmail reader</a>
+<a class='light' href='#mail'><span class='dot green'></span>Mail sending</a>
+<a class='light' href='#x'><span class='dot green'></span>X harvester</a>
+<a class='light' href='#youtube'><span class='dot yellow'></span>YouTube transcripts</a>
+<a class='light' href='#research'><span class='dot green'></span>Research output</a>
+<a class='light' href='#prices'><span class='dot yellow'></span>Prices</a>
+<a class='light' href='#macro'><span class='dot orange'></span>Macro data</a>
+<a class='light' href='#robotaxi'><span class='dot green'></span>Robotaxi tracker</a>
+<a class='light' href='#publish'><span class='dot grey'></span>Publishing to GitHub</a>
+<a class='light' href='#pages'><span class='dot green'></span>Published pages</a>
+<a class='light' href='#github'><span class='dot green'></span>GitHub + live site</a>
+<a class='light' href='#liqhunter'><span class='dot green'></span>LiqHunter loop</a>
+<a class='light' href='#weekly'><span class='dot orange'></span>Weekly deep check</a>
+</div><div class='grid'>
+<div class='card l-orange' id='macro'>
+<h2><span class='dot orange'></span>Macro data<span class='tag orange'>DEGRADED</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:16 · <span data-t='2026-12-20T09:16:52+01:00'></span></div>
+<div class='sum'>Yahoo 143/143, FRED 0/19 series - 2026-12-18: regime OFF, phase STABILISING since 2026-12-17, stress -0.68, washout 0.0/6, quadrant Goldilocks</div>
+<div class='prob'>Not refreshed this run: BAMLH0A0HYM2, CPIAUCSL, CPILFESL, DFF, DFII5, DGS10, DGS2, GDP, HOUST, ICSA, INDPRO, MTSDS133FMS, NFCI, PAYEMS, RRPONTSYD, T5YIE, UMCSENT, WALCL, WTREGEN - two runs in a row.</div>
+<div class='fix'>Often transient - check the next run. If it repeats, FRED is refusing the downloads: make Macro\macro_regime.py fetch FRED one series at a time with a retry (ask Claude).</div>
+<details><summary>Details</summary><ul>
+<li>[macro] fetch: full</li>
+<li>[macro] yahoo: 143/143 series</li>
+<li>[macro] fred DGS2: The read operation timed out</li>
+<li>[macro] fred DGS10: The read operation timed out</li>
+<li>[macro] fred T5YIE: The read operation timed out</li>
+<li>[macro] fred DFF: The read operation timed out</li>
+<li>[macro] fred BAMLH0A0HYM2: The read operation timed out</li>
+<li>[macro] fred DFII5: The read operation timed out</li>
+<li>[macro] fred WTREGEN: [WinError 10054] An existing connection was forcibly closed by the remote host</li>
+<li>[macro] fred ICSA: [WinError 10054] An existing connection was forcibly closed by the remote host</li>
+<li>[macro] fred RRPONTSYD: The read operation timed out</li>
+<li>[macro] fred NFCI: [WinError 10054] An existing connection was forcibly closed by the remote host</li>
+<li>[macro] fred WALCL: The read operation timed out</li>
+<li>[macro] fred INDPRO: The read operation timed out</li>
+<li>[macro] fred CPIAUCSL: [WinError 10054] An existing connection was forcibly closed by the remote host</li>
+<li>[macro] fred CPILFESL: The read operation timed out</li>
+<li>[macro] fred HOUST: [WinError 10054] An existing connection was forcibly closed by the remote host</li>
+<li>[macro] fred PAYEMS: The read operation timed out</li>
+<li>[macro] fred MTSDS133FMS: The read operation timed out</li>
+<li>[macro] fred UMCSENT: The read operation timed out</li>
+<li>[macro] fred GDP: The read operation timed out</li>
+<li>[macro] fred: 0/19 series</li>
+<li>[macro] no data this run for: BAMLH0A0HYM2, CPIAUCSL, CPILFESL, DFF, DFII5, DGS10, DGS2, GDP, HOUST, ICSA, INDPRO, MTSDS133FMS, NFCI, PAYEMS, RRPONTSYD, T5YIE, UMCSENT, WALCL, WTREGEN</li>
+<li>[macro] 2026-12-18: regime OFF, phase STABILISING since 2026-12-17, stress -0.68, washout 0.0/6, quadrant Goldilocks (0.8s) -&gt; macro.html</li>
+</ul></details>
+<div class='what'>Macro\macro_regime.py in confluence.bat - Yahoo prices + FRED series -&gt; macro.html.</div></div>
+<div class='card l-orange' id='weekly'>
+<h2><span class='dot orange'></span>Weekly deep check<span class='tag orange'>DEGRADED</span></h2>
+<div class='when'>Last update Sat 19 Dec 15:20 · <span data-t='2026-12-19T15:20:00+01:00'></span></div>
+<div class='sum'>The 6 core checks are green (runs, Gmail reader, mail sending, X coverage, research output, prices). Extra checks found 2 problems on the GitHub side.</div>
+<div class='prob'>[orange] robotaxi.html on GitHub Pages is 2 days old: robotaxi.py crashed with WinError 5 while re-saving robotaxi_state.json on 16 and 19 Dec (2 of the last 7 runs). [yellow] 6 of 19 FRED series returned HTTP 403 on 19 Dec (first time in the log).</div>
+<div class='fix'>Add a short retry around tmp.replace(p) in write_json() in Python\Robotaxi\robotaxi.py (ask Claude). Watch the next run; if it repeats, fetch FRED one series at a time with a retry.</div>
+<details><summary>Details</summary><ul>
+<li>Master runs 12-17 and 19 Dec all 0 failed; no run on 18 Dec (PC off - nothing in the folder changed that day).</li>
+<li>Gmail reader fetched 62 and 28 new; mail sent with the app password on both runs.</li>
+<li>X coverage complete through 19 Dec 11:09 UTC, last run complete.</li>
+<li>Newest aggregate 656 X / 20 YouTube / 62 Gmail; all 127 aggregates processed.</li>
+<li>Local Dashboards repo identical to GitHub; live index.html matches the local build (12:08).</li>
+</ul></details>
+<div class='what'>Claude&#x27;s weekly deep check (scheduled task) - reads the same logs and writes weekly.json here.</div></div>
+<div class='card l-yellow' id='gmail'>
+<h2><span class='dot yellow'></span>Gmail reader<span class='tag yellow'>WATCH</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:27 · <span data-t='2026-12-20T09:27:40+01:00'></span></div>
+<div class='sum'>Fetched 12 new (total 1853)</div>
+<div class='prob'>Weekly login renewal due: expires ~Sun 20 Dec 17:24 (8 h left).</div>
+<div class='fix'>Double-click <code>Python\GmailCollector\fix_gmail_login.bat</code> and sign in. (the Sunday routine)</div>
+<details><summary>Details</summary><ul>
+<li>Login renewed ~Sun 13 Dec 17:24 (estimated), expires ~Sun 20 Dec 17:24 - the Google app is in Testing mode, so logins last 7 days.</li>
+<li>Previous run: Fetched 62 new, total 1841, new historyId 710024</li>
+</ul></details>
+<div class='what'>gmail_api_collector.py (run.bat step 1) - reads the research mailbox.</div></div>
+<div class='card l-yellow' id='youtube'>
+<h2><span class='dot yellow'></span>YouTube transcripts<span class='tag yellow'>WATCH</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:36 · <span data-t='2026-12-20T09:36:20+01:00'></span></div>
+<div class='sum'>Saved 6 new transcripts (6 new transcript(s) in 7 min)</div>
+<div class='prob'>1 video(s) failed two runs in a row (YouTube rate limit / unavailable): Kvante-kryptering og blå blok i ruiner</div>
+<div class='fix'>Nothing to do - retried every run. Only act if it persists for a week.</div>
+<details><summary>Details</summary><ul>
+<li>Not fetched this run, retried next run: Kvante-kryptering og blå blok i ruiner</li>
+</ul></details>
+<div class='what'>YouTubeResearch\weekly_report.py (run.bat step 3) - transcripts of new videos.</div></div>
+<div class='card l-yellow' id='prices'>
+<h2><span class='dot yellow'></span>Prices<span class='tag yellow'>WATCH</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:17 · <span data-t='2026-12-20T09:17:34+01:00'></span></div>
+<div class='sum'>Side prices to Sun 20 Dec; ticker cache to Fri 18 Dec</div>
+<div class='prob'>No EURUSD on the last day.</div>
+<div class='fix'>Prices come from the confluence step - read Python\confluence_push.log.</div>
+<details><summary>Details</summary><ul>
+<li>3 cells blank on the last cache row (European listings lag a day and fill in next run): ASOL.SW, BITC.L, SGLN.L</li>
+</ul></details>
+<div class='what'>ConfluenceTracker price files: prices_side_1d.csv (BTC, EUR/USD, SOL, macro) and prices_cache.csv (all tickers).</div></div>
+<div class='card l-grey' id='publish'>
+<h2><span class='dot grey'></span>Publishing to GitHub<span class='tag grey'>UNKNOWN</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:36 · <span data-t='2026-12-20T09:36:21+01:00'></span></div>
+<div class='sum'>4 of 5 publish steps OK in their last run</div>
+<details><summary>Details</summary><ul>
+<li>dashboard.bat: pushed OK (Sun 20 Dec 09:14)</li>
+<li>confluence.bat: pushed OK (Sun 20 Dec 09:27)</li>
+<li>yt_feed.bat: pushed OK (Sun 20 Dec 09:14)</li>
+<li>yt_feed2.bat: pushed OK (Sun 20 Dec 09:16)</li>
+<li>pipeline_status.bat (this page): no push result in the log tail (Sun 20 Dec 09:36)</li>
+</ul></details>
+<div class='what'>The .bat steps that copy pages into Git\Dashboards and push them to GitHub.</div></div>
+<div class='card l-green' id='master'>
+<h2><span class='dot green'></span>Master run<span class='tag green'>OK</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:09 · <span data-t='2026-12-20T09:09:01+01:00'></span></div>
+<div class='sum'>Running now (started 09:09) - this page is its last step</div>
+<details><summary>Details</summary><ul>
+<li>Sun 13 Dec: run 11:04, 23 min, 0 failed</li>
+<li>Mon 14 Dec: run 08:29, 19 min, 0 failed</li>
+<li>Tue 15 Dec: run 19:24, 24 min, 0 failed</li>
+<li>Wed 16 Dec: run 03:15, 17 min, 0 failed</li>
+<li>Thu 17 Dec: run 08:49, 26 min, 0 failed</li>
+<li>Fri 18 Dec: no run (PC off?)</li>
+<li>Sat 19 Dec: run 11:57, 30 min, 0 failed</li>
+<li>Sun 20 Dec: run 09:09, unfinished, ? failed</li>
+</ul></details>
+<div class='what'>run_all.bat - the once-a-day sequence (dashboard, lsdata, YouTube feeds, confluence, run.bat, this page).</div></div>
+<div class='card l-green' id='mail'>
+<h2><span class='dot green'></span>Mail sending<span class='tag green'>OK</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:28 · <span data-t='2026-12-20T09:28:48+01:00'></span></div>
+<div class='sum'>Sent to vogez.trading@gmail.com (auth: app password)</div>
+<details><summary>Details</summary><ul>
+<li>&#x27;OAuth refresh failed (invalid_scope)&#x27; in the log is harmless while the app password works.</li>
+</ul></details>
+<div class='what'>SMTP send of the X digest and pipeline alert mails (vogez.trading@gmail.com, app password).</div></div>
+<div class='card l-green' id='x'>
+<h2><span class='dot green'></span>X harvester<span class='tag green'>OK</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:28 · <span data-t='2026-12-20T09:28:44+01:00'></span></div>
+<div class='sum'>Complete through Sun 20 Dec 09:27; last run complete, 218 posts</div>
+<details><summary>Details</summary><ul>
+<li>Cursor: every source reached the last complete run or the cutoff (1 source(s))</li>
+<li>Stopped because: caught up with the ledger</li>
+</ul></details>
+<div class='what'>x_list_harvest.py (run.bat step 2) - scrolls the X list in a real browser.</div></div>
+<div class='card l-green' id='research'>
+<h2><span class='dot green'></span>Research output<span class='tag green'>OK</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:36 · <span data-t='2026-12-20T09:36:21+01:00'></span></div>
+<div class='sum'>aggregated_2026-12-20_093621: 218 X, 6 YouTube, 12 Gmail; 1 not yet processed</div>
+<details><summary>Details</summary><ul>
+<li>128 aggregates on disk</li>
+<li>Not yet processed: aggregated_2026-12-20_093621</li>
+</ul></details>
+<div class='what'>aggregator.py (run.bat step 4) merges X + Gmail + YouTube; a Claude task distils it into the Research Logs.</div></div>
+<div class='card l-green' id='robotaxi'>
+<h2><span class='dot green'></span>Robotaxi tracker<span class='tag green'>OK</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:16 · <span data-t='2026-12-20T09:16:52+01:00'></span></div>
+<div class='sum'>Built OK; ledger swept 2026-12-19</div>
+<details><summary>Details</summary><ul>
+<li>[robotaxi] RSS ok: 60 items, 0 new Tesla/Waymo events kept</li>
+<li>[robotaxi] vehicles ok: TX Tesla seen 1,521, active 30d 994, 7d 205</li>
+<li>[robotaxi] wrote L:\Sync 2\Investor\Python\Robotaxi\robotaxi.html</li>
+<li>Failed in 2 of the last 7 runs.</li>
+<li>Thesis tell: MIXED - Cars carrying riders are growing, but slower than the bull case needs or lagging registrations.</li>
+</ul></details>
+<div class='what'>Robotaxi\robotaxi.py in confluence.bat (RSS + vehicle API) plus the &#x27;Robotaxi sweep&#x27; Claude task (ledger, nightly).</div></div>
+<div class='card l-green' id='github'>
+<h2><span class='dot green'></span>GitHub + live site<span class='tag green'>OK</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:27 · <span data-t='2026-12-20T09:27:22+01:00'></span></div>
+<div class='sum'>Last push to GitHub 8 min ago; live site = local build</div>
+<details><summary>Details</summary><ul>
+<li>GitHub main: Sun 20 Dec 09:27 - update confluence + ia-mr + signals 20/12/2026  9:27:22,52</li>
+<li>Nothing waiting to be pushed.</li>
+<li>index.html built stamp: live 2026-12-20 09:27, local 2026-12-20 09:27</li>
+</ul></details>
+<div class='what'>Local Git\Dashboards vs GitHub, and whether GitHub Pages has deployed the latest build.</div></div>
+<div class='card l-green' id='liqhunter'>
+<h2><span class='dot green'></span>LiqHunter loop<span class='tag green'>OK</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:24 · <span data-t='2026-12-20T09:24:05+01:00'></span></div>
+<div class='sum'>Last cycle 12 min ago</div>
+<details><summary>Details</summary><ul>
+<li>Last liqhunt commit on GitHub: Sun 20 Dec 09:09</li>
+</ul></details>
+<div class='what'>LiqHunter loop (always-open window from the Startup folder) - pushes liqhunt_history.json.</div></div>
+<div class='card l-green wide' id='pages'>
+<h2><span class='dot green'></span>Published pages<span class='tag green'>OK</span></h2>
+<div class='when'>Last update Sun 20 Dec 09:27 · <span data-t='2026-12-20T09:27:22+01:00'></span></div>
+<div class='sum'>20 of 20 pages fresh</div>
+<table><tr><th></th><th>Page</th><th>Built</th><th>Pushed</th><th></th></tr>
+<tr><td><span class='dot green'></span></td><td><a href='dashboard.html'>dashboard.html</a></td><td><span data-t='2026-12-20T09:13:55+01:00'></span></td><td><span data-t='2026-12-20T09:14:04+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='btc_compass.html'>btc_compass.html</a></td><td><span data-t='2026-12-20T09:13:58+01:00'></span></td><td><span data-t='2026-12-20T09:14:04+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='yt_feed.html'>yt_feed.html</a></td><td><span data-t='2026-12-20T09:14:24+01:00'></span></td><td><span data-t='2026-12-20T09:14:25+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='yt_feed2.html'>yt_feed2.html</a></td><td><span data-t='2026-12-20T09:16:47+01:00'></span></td><td><span data-t='2026-12-20T09:16:49+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='confluence_tracker.html'>confluence_tracker.html</a></td><td><span data-t='2026-12-20T09:17:42+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='confluence_tracker_4h.html'>confluence_tracker_4h.html</a></td><td><span data-t='2026-12-20T09:17:53+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='ia_mr_scan_1d.html'>ia_mr_scan_1d.html</a></td><td><span data-t='2026-12-20T09:18:05+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='ia_mr_scan_4h.html'>ia_mr_scan_4h.html</a></td><td><span data-t='2026-12-20T09:17:59+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='trend_scan_1d.html'>trend_scan_1d.html</a></td><td><span data-t='2026-12-20T09:17:08+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='trend_scan_4h.html'>trend_scan_4h.html</a></td><td><span data-t='2026-12-20T09:17:31+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='atr_scan_1d.html'>atr_scan_1d.html</a></td><td><span data-t='2026-12-20T09:18:07+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='chart_lab.html'>chart_lab.html</a></td><td><span data-t='2026-12-20T09:27:18+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='signals.html'>signals.html</a></td><td><span data-t='2026-12-20T09:18:18+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='overseer.html'>overseer.html</a></td><td><span data-t='2026-12-20T09:18:16+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='plans.html'>plans.html</a></td><td><span data-t='2026-12-20T09:18:21+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='orders.html'>orders.html</a></td><td><span data-t='2026-12-20T09:18:33+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='watch.html'>watch.html</a></td><td><span data-t='2026-12-20T09:26:51+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='macro.html'>macro.html</a></td><td><span data-t='2026-12-20T09:26:50+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='robotaxi.html'>robotaxi.html</a></td><td><span data-t='2026-12-20T09:26:52+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='index.html'>index.html</a></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td><span data-t='2026-12-20T09:27:22+01:00'></span></td><td></td></tr>
+</table>
+<div class='what'>The daily dashboards on GitHub Pages: when each was last built, and when it was last pushed.</div></div>
+</div>
+<div class='legend'><span class='dot green'></span> fine &nbsp; <span class='dot yellow'></span> watch / routine action due &nbsp; <span class='dot orange'></span> degraded - data missing or late &nbsp; <span class='dot red'></span> broken - needs you &nbsp; <span class='dot grey'></span> could not check. Times are when that part last did its job. If the PC is off, everything ages - the banner says so.</div>
+</div><script>
+const G=new Date(document.body.dataset.generated);
+function ago(d){const h=(Date.now()-d)/36e5;if(h<1)return Math.max(0,Math.round(h*60))+' min ago';
+ if(h<48)return Math.round(h)+' h ago';return (h/24).toFixed(1)+' days ago';}
+document.querySelectorAll('[data-t]').forEach(e=>{const t=e.dataset.t;if(t)e.textContent=ago(new Date(t));});
+const age=(Date.now()-G)/36e5;
+// ---- live check: runs in YOUR browser against GitHub, so it works with the PC off and without Claude
+const API='https://api.github.com/repos/VogeZ-Git/Dashboards';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
+async function live(){
+ const rows=[];
+ const pa=(Date.now()-G)/36e5;
+ rows.push([pa<=30?'green':pa<=54?'yellow':'orange','This page','built '+ago(G)+(pa>30?' - no master run has finished since (PC off?)':'')]);
+ try{const c=(await getJSON(API+'/commits?per_page=1'))[0];const t=new Date(c.commit.committer.date);const h=(Date.now()-t)/36e5;
+  rows.push([h<=2?'green':h<=30?'yellow':'orange','Last push to GitHub',ago(t)+' - '+esc(c.commit.message.split('\n')[0]).slice(0,90)+
+   (h>2?' (the PC pushes every 15 min while it is on - off or asleep?)':'')]);}
+ catch(e){rows.push(['grey','Last push to GitHub','GitHub not reachable from this browser ('+esc(e.message)+')']);}
+ try{const w=(await getJSON(API+'/actions/workflows/pages.yml/runs?per_page=1')).workflow_runs[0];
+  const done=w.status==='completed';const lvl=!done?'yellow':w.conclusion==='success'?'green':'red';
+  rows.push([lvl,'Last site deploy',(done?esc(w.conclusion):esc(w.status))+' '+ago(new Date(w.updated_at))+
+   ' &middot; <a href="'+esc(w.html_url)+'">open run</a>'+(lvl==='red'?' - <b>Fix:</b> open the run and press "Re-run jobs"; if it fails again, read its error.':'')]);}
+ catch(e){rows.push(['grey','Last site deploy','could not read GitHub Actions ('+esc(e.message)+')']);}
+ const el=document.getElementById('live');
+ el.innerHTML='<b>Live check</b> <span class="sub">- your browser asked GitHub just now; works even when the PC is off</span>'+
+  rows.map(r=>'<div class="row"><span class="dot '+r[0]+'"></span><b>'+r[1]+'</b><span>'+r[2]+'</span></div>').join('');
+}
+live();
+if(age>30){const s=document.getElementById('stale');s.style.display='block';
+ s.innerHTML='<b>This page itself is '+ago(G).replace(' ago','')+' old.</b> The PC has not completed a master run '+
+ 'since then (PC off?), so everything below is as of '+G.toLocaleString()+'. The page rebuilds itself as the last '+
+ 'step of the next master run.';}
+</script></body></html>
