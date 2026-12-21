@@ -1,7 +1,7 @@
 {
- "version": "1.0 (28-11-2026)",
+ "version": "1.1 (20-12-2026)",
  "synthetic": false,
- "built": "2026-12-20 09:26",
+ "built": "2026-12-21 10:34",
  "asof": "2026-12-18",
  "regime": "OFF",
  "count200": 0.0,
@@ -21,7 +21,7 @@
  "inflation": -0.23,
  "stress": {
   "composite": -0.68,
-  "chg5": 0.45,
+  "chg5": 0.44,
   "label": "STRESS",
   "pillars": [
    {
@@ -156,8 +156,8 @@
    },
    {
     "name": "FX, commodities & crypto",
-    "score": -0.67,
-    "chg5": 0.58,
+    "score": -0.7,
+    "chg5": 0.55,
     "state": "WATCH",
     "indicators": [
      {
@@ -186,8 +186,8 @@
      },
      {
       "name": "Copper (20d)",
-      "value": -0.0311,
-      "z": -0.6,
+      "value": -0.043,
+      "z": -0.76,
       "state": "WATCH"
      },
      {
@@ -229,8 +229,8 @@
     },
     {
      "name": "Copper / gold (63d)",
-     "value": -0.0285,
-     "z": -0.16
+     "value": -0.0404,
+     "z": -0.27
     },
     {
      "name": "Cyclicals vs defensives (XLY/XLP, 63d)",
@@ -267,8 +267,8 @@
     },
     {
      "name": "Oil (WTI, 63d)",
-     "value": -0.1575,
-     "z": -0.88
+     "value": -0.1517,
+     "z": -0.85
     }
    ],
    "direction": "decelerating",
@@ -399,10 +399,10 @@
   "rsi14": 51.5
  },
  "btc": {
-  "price": 46539.48,
-  "ma200": 68810.63,
-  "ma100": 70747.9,
-  "below_days": 39,
+  "price": 45758.32,
+  "ma200": 68719.75,
+  "ma100": 70431.45,
+  "below_days": 40,
   "above200": false,
   "lead": {
    "episodes": 8,
@@ -438,11 +438,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 46539.48,
-   "ma200": 68810.63,
-   "dist200": -0.3237,
+   "price": 45758.32,
+   "ma200": 68719.75,
+   "dist200": -0.3341,
    "why": [
-    "below 200d (-32%)",
+    "below 200d (-33%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -476,11 +476,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 59.65,
-   "ma200": 85.1,
-   "dist200": -0.299,
+   "price": 59.01,
+   "ma200": 85.05,
+   "dist200": -0.3062,
    "why": [
-    "below 200d (-30%)",
+    "below 200d (-31%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.3237,
-   "level": 68810.63,
+   "value": -0.3341,
+   "level": 68719.75,
    "met": false,
-   "text": "reclaim at 68,811; 100d (earlier signal) at 70,748",
+   "text": "reclaim at 68,720; 100d (earlier signal) at 70,431",
    "unit": "pct"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "name": "Stress composite",
-   "value": -0.678,
+   "value": -0.6825,
    "level": "-1.0 panic / -0.5 stress",
    "met": false,
    "text": "panic window at -1 sigma; normal above -0.5",
@@ -805,7 +805,7 @@
    "median": 0.2866,
    "worst": -0.3536,
    "base_hit": 0.596,
-   "base_median": 0.0885,
+   "base_median": 0.0884,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -831,7 +831,7 @@
    "median": 0.2866,
    "worst": 0.0735,
    "base_hit": 0.596,
-   "base_median": 0.0885,
+   "base_median": 0.0884,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -847,10 +847,10 @@
    "horizon": "BTC 120 cal. days",
    "n": 23,
    "hit": 0.652,
-   "median": 0.2229,
+   "median": 0.223,
    "worst": -0.4564,
    "base_hit": 0.596,
-   "base_median": 0.0885,
+   "base_median": 0.0884,
    "dates": [
     "2021-07-30",
     "2022-03-22",
@@ -1018,5 +1018,396 @@
   }
  ],
  "fiscal_note": "",
+ "geo": {
+  "_README": "Geopolitics ledger for macro_regime.py (section 2b of macro.html and the 'geo' block of macro_status.json). Hand-maintained from sourced outlooks; the engine only reads and renders it, it never scores it into the regime, phase or posture. Each 'checks' row says what was verified and where. 'bags' and 'plan_hooks' are Claude's mapping to Sander's book, labelled as such. Update by adding a new source block and editing calendar/themes; keep dates ISO. approx=true means a window or an estimate.",
+  "updated": "2026-12-20",
+  "source": {
+   "author": "Mikkel Rosenvold",
+   "title": "2027 geopolitical outlook, with a scorecard of his 2026 calls",
+   "framework": "Bipolar Plus: two countries trying to be poles, both at or past their structural peak, more room for everyone else",
+   "pasted": "2026-12-20",
+   "written": "Undated. Based on a live session on Wednesday (16-12) and cites events up to Thursday 17-12.",
+   "note": "Pasted text only; the 10 charts are not included (titles only). Single author, his own framework. He says he will score all eight calls publicly in December 2027."
+  },
+  "record": {
+   "tally": "3 held, 1 early, 1 missed entirely",
+   "items": [
+    {
+     "call": "China-US rivalry takes centre stage",
+     "result": "held",
+     "detail": "Trump and Xi met four times (Beijing, Washington, Shenzhen, Miami); trade kept shrinking anyway"
+    },
+    {
+     "call": "2026 is the last chance for Europe's governing parties",
+     "result": "held",
+     "detail": "Spain voted Sanchez out on 29-11"
+    },
+    {
+     "call": "Harder US line in Latin America",
+     "result": "held",
+     "detail": "Venezuela, then a year of pressure on Cuba"
+    },
+    {
+     "call": "\"Be prepared for peace in Ukraine\"",
+     "result": "early",
+     "detail": "Holiday truces and a prisoner exchange, no settlement"
+    },
+    {
+     "call": "No Iran war (judged too costly for Trump)",
+     "result": "missed",
+     "detail": "Cost judgement was right, forecast that he would stay out was wrong"
+    }
+   ],
+   "lesson": "Structure says what is possible and what it costs; the few people in charge decide, and misjudge. So read each theme as two layers: what the structure allows, then what the actors are likely to do. The second layer is the weaker one."
+  },
+  "calendar": [
+   {
+    "date": "2027-01-03",
+    "when": "Sun 03-01",
+    "event": "New Congress: Democrats hold the House and the Senate",
+    "touches": "all bags",
+    "note": "Nothing passes on Republican votes alone; debt limit, tariff authority and Iran war powers become bargaining items (outlook). Democratic control of both chambers confirmed by news."
+   },
+   {
+    "date": "2027-01-10",
+    "when": "Sun 10-01",
+    "event": "US-China trade truce expires",
+    "touches": "AI semis + memory, Elon bag",
+    "note": "Both sides said on 17-12 they would work to extend; no signed extension found as of 20-12. Suspended: China's 24-point tariff and six export-control notices (rare earths, batteries); US affiliates rule, port fees and the AI-chip remote-access rule. First session after the deadline is Mon 11-01 = MU-SWAP leg C2 (truce stop: no official extension by Fri 08-01 moves C2 to Tue 19-01)."
+   },
+   {
+    "date": "2027-02-15",
+    "when": "Feb-Mar",
+    "approx": true,
+    "event": "Debt limit reached ($41.1tn); extraordinary measures start",
+    "touches": "BTC bag, SOL, rates",
+    "note": "Contact estimates: Feb-Mar (Bipartisan Policy Center), Feb (NTU). The X-date, when bills cannot be paid, is later: Aug-Dec 2027 (BPC); BofA central Nov, risk as early as Aug. The outlook's 'binds between late winter and mid-summer' is the contact date, not the default date."
+   },
+   {
+    "date": "2027-03-04",
+    "when": "Thu 04-03",
+    "event": "France: Cour de cassation hears Le Pen's appeal",
+    "touches": "EU risk premium, EUR",
+    "note": "NOT in the outlook. Ruling about four weeks later, likely 2-3 weeks before round 1. Upheld: conviction final. Overturned: retrial; one source says the first-instance ban would apply again. She can also withdraw the appeal. Her eligibility for 2027 was restored on appeal in July."
+   },
+   {
+    "date": "2027-03-15",
+    "when": "March",
+    "approx": true,
+    "event": "Estonia votes (first of the 2027 European calendar)",
+    "touches": "",
+    "note": "Outlook calendar: Estonia (Mar), France (18-04, 02-05), Greece (by Jul), Poland (by Nov), Italy (by Dec), five German state elections."
+   },
+   {
+    "date": "2027-04-01",
+    "when": "early April",
+    "approx": true,
+    "event": "Cour de cassation ruling on Le Pen",
+    "touches": "EU risk premium, EUR",
+    "note": "Court said 'by early April at the latest'; timetable can still move."
+   },
+   {
+    "date": "2027-04-18",
+    "when": "Sun 18-04",
+    "event": "France presidential election, round 1",
+    "touches": "EU risk premium, EUR",
+    "note": "French 10y spread to Bunds was 147bp in October (outlook, not verified). The variable he watches first: does the right settle on one candidate (Lisnard)."
+   },
+   {
+    "date": "2027-05-02",
+    "when": "Sun 02-05",
+    "event": "France presidential runoff",
+    "touches": "EU risk premium, EUR",
+    "note": "Le Pen leads round 1 on about a third of the vote; runoff polls split (Odoxa Lisnard 53, Elabe 50.5, IFOP Le Pen 51-49, per outlook)."
+   },
+   {
+    "date": "2027-08-15",
+    "when": "Aug-Dec",
+    "approx": true,
+    "event": "Debt-limit X-date window",
+    "touches": "BTC bag, SOL, rates",
+    "note": "BPC: Aug-Dec 2027. A summer-recess X-date (Aug) is the awkward case (BofA)."
+   },
+   {
+    "date": "2027-09-01",
+    "when": "H2 2027",
+    "approx": true,
+    "event": "Container freight rates expected to fall as Suez capacity meets new ships",
+    "touches": "goods disinflation (Europe)",
+    "note": "Analyst expectation quoted by the outlook, not verified. Hapag-Lloyd targets a full Suez return in Q1 2027 (CEO, 01-12)."
+   },
+   {
+    "date": "2027-10-15",
+    "when": "autumn",
+    "approx": true,
+    "event": "Xi expected to secure another term",
+    "touches": "Taiwan, AI semis + memory",
+    "note": "Outlook's reason for no Taiwan gamble before then. Base case: grey-zone pressure, no war."
+   }
+  ],
+  "themes": [
+   {
+    "id": "us-china",
+    "name": "US-China: warmer tone, deeper decoupling",
+    "state": "China was 16.3% of US goods trade in 2017, 7.4% in 2025, 6.6% in Jan-Oct 2026. Taiwan out-shipped mainland China to the US in the first seven months. Four leader meetings and a truce did not slow it. Monthly share did rise 5.5% (Feb) to 7.7% (Oct).",
+    "call": "Short truces rolled over at each summit; each side works on the other's strongest card (rare earths for China, chips for the US). The trade share keeps falling.",
+    "structure": "Every measure is suspended, none withdrawn, so planners must assume they return. Washington moves tariffs onto Section 301 (20% proposed on China; 6 of the 14 economies in the action are Southeast Asian).",
+    "actors": "Trump loses Congress and wants signatures abroad. Beijing reportedly floated $1tn of US investment against just over $3bn of Chinese FDI actually completed last year.",
+    "breaks_if": "The monthly China share keeps rising through 2027, or a summit turns suspensions into withdrawals."
+   },
+   {
+    "id": "iran",
+    "name": "Iran: the war that fizzled",
+    "state": "Last direct US-Iran exchange 14-09. Shipping attacks fell from about 1.5 to 0.6 a day after mid-September. SPR 267mb on 04-12, lowest since 1982 (verified). Republicans lost both chambers.",
+    "call": "No attack planned, no deal in sight: gradual improvement without a formal end; blockade and Hormuz restrictions erode. Crude heals faster than refined products, so diesel stays expensive well into the year.",
+    "structure": "The US blockade drained the IRGC's cash faster than extortion refilled it; the US bill at home came due (diesel record $6.53 in September, not verified).",
+    "actors": "Tehran sees a weaker US president from 03-01 and waits; Trump has no appetite for a new round.",
+    "breaks_if": "No Iran-specific condition given. His general one: a pole agrees to underwrite a settlement."
+   },
+   {
+    "id": "suez",
+    "name": "Suez: the reopening nobody noticed (template for Hormuz)",
+    "state": "Weekly container crossings about 35 to 92 (not verified). Maersk and Hapag-Lloyd are returning services one by one (verified); Hapag targets a full return in Q1. Shanghai-Rotterdam $4,244 per container on 10-12, double February (not verified). Gulf-China supertanker rate down about 70% from the October peak (not verified).",
+    "call": "A waterway closed by a grey-zone actor reopens service by service, with no signing ceremony. Rates fall in H2 2027 once the queues clear: goods disinflation for Europe, with a delay.",
+    "structure": "The Houthis' July blockade targets only Saudi-linked ships, so others pass. It rests on one actor's choice and can be reversed at will; half of October's container transits ran with tracking off.",
+    "actors": "Houthis dial it up or down below the threshold of war.",
+    "breaks_if": "Not stated."
+   },
+   {
+    "id": "ukraine",
+    "name": "Ukraine: momentum without substance",
+    "state": "Nine days of ceasefire over the holidays; an exchange of more than 3,400 prisoners this week. An Article 5-style guarantee is on the table (Kushner) with Europeans in the room. Russia still wants all of Donbas; Kyiv refuses; Putin calls foreign troops a 'continuation of war'.",
+    "call": "More local truces, exchanges and talks; no real ceasefire. A real ceasefire looks like 2028, held with low confidence after being a year early.",
+    "structure": "The border is solvable (territory can be divided); the guarantee is the hard part because it needs a power able to enforce it. A Democratic Congress narrows what Trump can offer Moscow on sanctions. Beijing has leverage (Shahed engine and radio-module export licensing on 18-11) but has not used it to force a settlement.",
+    "actors": "Neither pole underwrites a deal.",
+    "breaks_if": "US forces inside a Ukraine guarantee, or Beijing forcing Moscow's hand."
+   },
+   {
+    "id": "europe",
+    "name": "Europe: an election year that peaks in Paris",
+    "state": "Spain 29-11: PP 132 + Vox 52 = 184 against 176 needed; PSOE 116 (verified). Final polls had the right at about 189. French 10y spread 147bp in October, close to the euro-crisis monthly peak; Spain about 57bp (not verified). Le Pen leads round 1 on about a third; Lisnard polls level with her in a runoff but needs the right and centre united behind him to reach it.",
+    "call": "Europe votes right and markets cope. Le Pen remains the favourite; the fallout of her winning is overstated because the risk is already in the spread and an RN president would govern inside the same Brussels rules.",
+    "structure": "Centre-right parties needing the national-conservative right, inside a fiscal framework set in Brussels.",
+    "actors": "Whether the right settles on one candidate decides whether the runoff is a contest.",
+    "breaks_if": "Not stated. Missing from the outlook: the Cour de cassation hearing on 04-03 and ruling in early April can change who is on the ballot (see calendar)."
+   },
+   {
+    "id": "us-politics",
+    "name": "Trump's last two years and the Cuba prize",
+    "state": "From 03-01 nothing passes on Republican votes alone; what remains is executive orders, vetoes and foreign policy. The debt limit is the first test. Cuba: terror list and oil embargo in January, Raul Castro indicted in May; reported military plans await sign-off (per The Atlantic, not verified); Trump 'not thinking about it quite yet'.",
+    "call": "Trump goes abroad for a legacy: Cuba first (Venezuela was the warm-up: remove the leadership, keep the system), signatures with Putin and Xi second. Market impact of Cuba small; signal about how the last two years are run is large.",
+    "structure": "Democrats will want a price for the debt limit: health-care subsidies, limits on tariff authority, Iran war powers.",
+    "actors": "A president who cannot legislate is a motivated seller toward Putin and Xi, and both know it.",
+    "breaks_if": "Not stated."
+   },
+   {
+    "id": "fiscal",
+    "name": "The Ferguson limit (call 5)",
+    "state": "Outlook figures, not verified: US net interest $1,142bn against $917bn for the military in fiscal 2026; his own estimate puts China's interest bill at 2.5-3x its defence budget (IMF augmented debt).",
+    "call": "A great power that spends more on interest than on defence does not stay great for long; neither pole can underwrite a new world order, and the debt-limit fight makes it visible.",
+    "structure": "Interest burden limits what either pole can pay for.",
+    "actors": "n/a",
+    "breaks_if": "The US gets through the debt-limit fight with borrowing costs unchanged against its peers."
+   },
+   {
+    "id": "ai-taiwan",
+    "name": "AI as the front line, and Taiwan (call 8)",
+    "state": "US about three quarters of global AI supercomputing, China about 15% (not verified). Governments end up choosing an AI stack the way they choose an arms supplier. Thinnest part of the outlook: two sentences, and the part that bears most on the book.",
+    "call": "Taiwan base case: grey-zone pressure, no war; Xi secures another term in the autumn and has little reason to gamble before then.",
+    "structure": "Capacity this concentrated makes chips the US's strongest card and rare earths China's.",
+    "actors": "Xi's autumn term.",
+    "breaks_if": "Not stated."
+   }
+  ],
+  "calls": [
+   {
+    "n": 1,
+    "call": "Bipolar Plus hardens: US-China stays the dominant relationship; trade share keeps falling; third countries pushed to pick a supply chain, Southeast Asia first.",
+    "confidence": "not stated"
+   },
+   {
+    "n": 2,
+    "call": "Two wars fizzle and neither ends formally (Iran: both can wait; Ukraine: nobody underwrites the guarantee).",
+    "confidence": "Ukraine ceasefire = 2028, low confidence"
+   },
+   {
+    "n": 3,
+    "call": "Europe votes right, markets cope; France is the stress test.",
+    "confidence": "not stated"
+   },
+   {
+    "n": 4,
+    "call": "Trump goes abroad for his legacy: Cuba first, signatures with Putin and Xi second.",
+    "confidence": "not stated"
+   },
+   {
+    "n": 5,
+    "call": "The Ferguson limit starts to bind (interest above defence).",
+    "confidence": "not stated"
+   },
+   {
+    "n": 6,
+    "call": "Bamboo states get paid: Russia bends to whichever pole offers more (strains NATO); Pakistan, Turkey and the Gulf sell mediation.",
+    "confidence": "not stated"
+   },
+   {
+    "n": 7,
+    "call": "The drone grey zone widens (Red Sea, Hormuz, the Russian drone that landed in eastern Poland in November).",
+    "confidence": "not stated"
+   },
+   {
+    "n": 8,
+    "call": "AI is the front line: governments choose an AI stack like an arms supplier.",
+    "confidence": "not stated"
+   }
+  ],
+  "bags": [
+   {
+    "name": "Elon bag",
+    "touch": "direct",
+    "text": "The truce suspends six Chinese export-control notices on rare earths and batteries (outlook). Those inputs feed Megapack cells and motors (my reading); the Energy ledger test 'cell supply' covers it. Section 301 tariffs and China FSD approval sit here as well. Diesel staying high is mildly supportive of the EV story (my reading, not in the outlook).",
+    "dates": [
+     "10-01 truce expiry"
+    ]
+   },
+   {
+    "name": "AI semis + memory",
+    "touch": "direct",
+    "text": "The AI-chip remote-access rule is suspended only until 10-01 (news, 10-12). The outlook calls chips the US's strongest card and puts about three quarters of AI supercomputing in the US; Taiwan base case is no war. The Section 301 action covers six Southeast Asian economies (assembly and test hubs, my reading). Most exposed bag to a lapse; structure favours the US stack, headline risk runs both ways.",
+    "dates": [
+     "10-01 truce expiry",
+     "autumn: Xi term"
+    ]
+   },
+   {
+    "name": "BTC bag",
+    "touch": "indirect",
+    "text": "The outlook has no crypto call. The channel is liquidity and real yields: the debt-limit fight moves Treasury cash, and the Ferguson-limit call argues for a structurally heavier interest burden. The engine already tracks real 2y (KPI row) and Fed net liquidity (growth x inflation card).",
+    "dates": [
+     "Feb-Mar debt-limit contact",
+     "Aug-Dec X-date window"
+    ]
+   },
+   {
+    "name": "SOL",
+    "touch": "indirect",
+    "text": "Same channel as BTC. No SOL-specific item.",
+    "dates": [
+     "Feb-Mar debt-limit contact"
+    ]
+   },
+   {
+    "name": "Big tech",
+    "touch": "indirect",
+    "text": "No call. Limits on tariff authority are on the Democrats' list for the debt-limit price (outlook), relevant to import-heavy names. The AI-stack call supports the platforms (my reading).",
+    "dates": [
+     "Feb-Mar debt-limit contact"
+    ]
+   },
+   {
+    "name": "Gold",
+    "touch": "none",
+    "text": "Not mentioned. Closest themes: the interest burden and bamboo states selling alignment (my reading). No dated item.",
+    "dates": []
+   }
+  ],
+  "checks": [
+   {
+    "claim": "Truce runs to 10 January; Miami dinner on 15-12 ended without an extension",
+    "status": "confirmed",
+    "note": "Truce date and the dinner (fourth Trump-Xi meeting this year) confirmed. On 17-12 China and the US said they would work to extend; Trump had said 10-12 'we'll extend it'. No signed text found.",
+    "src": "Korea Times 17-12; Al Jazeera 10-12"
+   },
+   {
+    "claim": "Which measures the truce suspends",
+    "status": "added",
+    "note": "News adds that the AI-chip remote-access rule is suspended through 10-01 and that internal opposition to an extension is growing (10-12). Not in the outlook.",
+    "src": "roic.ai 10-12"
+   },
+   {
+    "claim": "SPR 267mb on 4 December, lowest since 1982",
+    "status": "confirmed",
+    "note": "267.1 million barrels, week to 04-12.",
+    "src": "engine.online 11-12"
+   },
+   {
+    "claim": "Spain: PP 132, Vox 52, right 184 against 176",
+    "status": "confirmed",
+    "note": "PSOE 116. Also confirmed: Sanchez conceded.",
+    "src": "Gulf News; Xinhua 30-11"
+   },
+   {
+    "claim": "Le Pen remains the favourite and the first-round leader",
+    "status": "partly",
+    "note": "Eligible since the July appeal, but the Cour de cassation hears her appeal on 04-03 with a ruling about four weeks later. The outlook does not mention it.",
+    "src": "Reuters via ThePrint 17-12; Al Jazeera 17-12"
+   },
+   {
+    "claim": "Suez return: Maersk and Hapag-Lloyd back one service at a time; full return in Q1",
+    "status": "confirmed",
+    "note": "Hapag CEO 01-12: full return in Q1 2027. More Gemini services return between December and January. Weekly crossing counts and rates not verified.",
+    "src": "Hurriyet Daily News 01-12; gCaptain 16-11"
+   },
+   {
+    "claim": "Debt limit binds between late winter and mid-summer",
+    "status": "partly",
+    "note": "Limit ($41.1tn) contact is Feb-Mar (BPC) or Feb (NTU). The X-date is Aug-Dec 2027. 'Binds' is true of contact, not of default risk.",
+    "src": "stockanalysis.com 18-11 (BPC); NTU; Fortune 09-11 (BofA)"
+   },
+   {
+    "claim": "Arithmetic",
+    "status": "confirmed",
+    "note": "6.6% / 1.1% = 6x (his 'six times more entangled'); 132 + 52 = 184; 1,142 / 917 = 1.25.",
+    "src": "recomputed"
+   },
+   {
+    "claim": "China trade share series, Taiwan out-shipping China, Section 301 20% proposal, net interest vs defence, China interest 2.5-3x, freight and tanker rates, Suez crossing counts, French spread and runoff polls, Cuba details, diesel $6.53, Shahed export licensing",
+    "status": "not verified",
+    "note": "Author's figures. Treat as his claims, not checked facts.",
+    "src": "outlook only"
+   }
+  ],
+  "plan_hooks": [
+   {
+    "id": "rules",
+    "text": "No rule changes. Geo items are information; R6, R7 and the non-action default stand. A geo event becomes an action only through an existing rule (R2 margin, R6 macro phase)."
+   },
+   {
+    "id": "c2-truce",
+    "text": "Applied 20-12 (Sander): MU-SWAP leg C2 (sell 3 TSLA, buy 1 MU, Mon 11-01) is the first session after the truce deadline (Sun 10-01), and both names are exposed to a lapse. If no official extension has been announced by the Fri 08-01 close, C2 moves to Tue 19-01 (Mon 18-01 is a US holiday). One move per leg in total (this stop or R6). No other leg changes."
+   },
+   {
+    "id": "t1",
+    "text": "T1 (Mon 04-01, placed Sun 03-01) falls the day after the new Congress convenes and six days before the truce deadline. No geo link."
+   },
+   {
+    "id": "energy",
+    "text": "Energy ledger: the 'cell supply' test now has a dated trigger (the six export-control notices on rare earths and batteries stay suspended or not on 10-01). The Friday sweep already checks cell supply; its prompt is unchanged."
+   },
+   {
+    "id": "watchboard",
+    "text": "Watchboard events: 03-01, 10-01, 04-03, 18-04, 02-05 added. Debt-limit contact has no date yet, so it lives on this page only."
+   },
+   {
+    "id": "feeds",
+    "text": "macro_status.json now carries 'geo' with the next dated event. The Saturday weekly review already reads that file; the market-open bulletin does not."
+   }
+  ],
+  "not_covered": [
+   "No crypto, gold, oil-price or rates-path call; no single stock.",
+   "No probabilities except one 'low confidence' (Ukraine ceasefire 2028).",
+   "No dates for Section 301 finalisation, Cuba action, or a Putin or Xi signing.",
+   "AI and Taiwan, the part that bears most on the book, get two sentences."
+  ],
+  "limits": [
+   "One author, one framework, a 3-of-5 record on his own scoring; the miss (Iran) was the largest market event of his year.",
+   "Not testable on price history the way the engine's other rules are, so it is shown as dated events and tripwires, never scored into regime, phase or posture."
+  ],
+  "next": {
+   "date": "2027-01-03",
+   "event": "New Congress: Democrats hold the House and the Senate",
+   "days": 13
+  }
+ },
  "health_bad": []
 }
