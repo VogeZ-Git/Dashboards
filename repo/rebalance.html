@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rebalance: bag weights against the bands and the dated trades of the current plan">
+<title>Rebalance</title>
+<style>
+:root{color-scheme:dark;--bg:#10141a;--panel:#171c24;--line:#262d39;--ink:#dfe6ee;--muted:#98a1af;--band:#2b3443;
+--now:#3987e5;--after:#d95926;--good:#3cc47c;--warn:#e0a23c;--bad:#ff6b6b}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f5f6f8;--panel:#fff;--line:#dde1e7;--ink:#18202b;--muted:#5b6574;--band:#e1e5ec;
+--now:#2a78d6;--after:#eb6834;--good:#0f7a41;--warn:#96610c;--bad:#c23636}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--line:#dde1e7;--ink:#18202b;--muted:#5b6574;--band:#e1e5ec;--now:#2a78d6;--after:#eb6834;--good:#0f7a41;--warn:#96610c;--bad:#c23636}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+h1{margin:0;font-size:22px;letter-spacing:-.01em}
+h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+a{color:var(--now)}
+.sub,.note{color:var(--muted);font-size:12.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.next{border-left:3px solid var(--now);margin-top:14px}
+.next.late{border-left-color:var(--warn)}
+.next b{font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.kpi .v{font-size:23px;font-weight:650}
+.bag{display:grid;grid-template-columns:170px 1fr 120px 74px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.bag:first-of-type{border-top:0}
+.bag .act{grid-column:1/-1;color:var(--warn);font-size:12.5px}
+.track{position:relative;height:18px}
+.track .base{position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line)}
+.track .band{position:absolute;top:2px;height:14px;background:var(--band);border-radius:4px}
+.dot{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--panel)}
+.dot.now{background:var(--now)}.dot.after{background:var(--after)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.chip.ok{color:var(--good);border-color:var(--good)}.chip.warn{color:var(--warn);border-color:var(--warn)}.chip.bad{color:var(--bad);border-color:var(--bad)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th.num{text-align:right}
+tr.grp td{background:color-mix(in srgb,var(--band) 45%,transparent);font-weight:600}
+tr.grp span{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:8px}
+tr.done td{opacity:.55}
+ul{margin:0;padding-left:18px}li{margin:5px 0}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:620px){.bag{grid-template-columns:1fr auto auto;gap:4px 10px}.bag .track{grid-column:1/-1;grid-row:2}}
+@media(max-width:520px){.br{display:none}td,th{padding:6px 5px}td .chip{white-space:normal}.card{padding:12px}}
+</style></head><body>
+<main>
+<h1>Rebalance</h1>
+<div class="sub" id="sub"></div>
+<div id="next"></div>
+<div class="kpis" id="kpis"></div>
+
+<h2>Bags against the bands</h2>
+<div class="card">
+<div class="legend"><span><span class="sw" style="background:var(--now)"></span>now</span><span><span class="sw" style="background:var(--after)"></span>after all dated trades, flat prices</span><span>shaded = allowed band · scale 0–60% of book, by exposure</span></div>
+<div id="bags"></div>
+</div>
+
+<h2>Check</h2>
+<div class="card"><ul id="flags"></ul></div>
+
+<h2>Dated trades</h2>
+<div class="card scroll"><table><thead><tr><th>Side</th><th class="num">Qty</th><th>Ticker</th><th class="br">Broker</th><th class="num">≈ €</th><th>Status</th></tr></thead><tbody id="legs"></tbody></table></div>
+
+<h2>Where each date leaves you</h2>
+<div class="card scroll"><table id="path"></table></div>
+
+<h2>Stops and limits</h2>
+<div class="card"><ul id="rules"></ul></div>
+
+<footer class="note" id="foot"></footer>
+</main>
+<script>
+const D={"built": "22-12-2026 19:55", "plan": "Full review 11-12-2026, with amendments to 20-12", "live_url": "https://script.google.com/macros/s/AKfycbwP1ie25ufM2-9Yx0G7sviGakPJUmRlAip4KtjfyZf5kkASHbC4aJu3Sdde4AmhOhAz/exec", "price_date": "2026-12-22", "tx_through": "2026-12-14", "state_date": "2026-12-19", "total": 257700.0, "cash": 11800.0, "cash_pct": 4.6, "cash_cfg": {"min": 8, "target": 10, "max": 15, "crcl_earmark_eur": 5800}, "after_cash_pct": 14.3, "earmark_pct": 12.1, "fx": 1.0701, "spots": {"EOSE": 1.34, "SOL": 56.84, "MU": 766.56, "MARA": 4.28, "ARDX": 3.26, "LAC": 1.16, "NPPTF": 0.24, "TSLA": 388.48, "NVDA": 134.25}, "bags": [{"name": "Elon", "now": 52.7, "after": 46.3, "eur": 135700.0, "min": null, "max": 55, "action": null}, {"name": "Bitcoin", "now": 25.7, "after": 25.6, "eur": 66200.0, "min": 20, "max": 32, "action": null}, {"name": "Solana + small crypto", "now": 7.4, "after": 5.3, "eur": 19000.0, "min": null, "max": 8, "action": null}, {"name": "AI chips + memory", "now": 20.9, "after": 20.1, "eur": 53900.0, "min": null, "max": 24, "action": null}, {"name": "Big tech", "now": 6.5, "after": 6.5, "eur": 16700.0, "min": null, "max": null, "action": null}, {"name": "Small lines", "now": 3.9, "after": 3.4, "eur": 10100.0, "min": null, "max": null, "action": null}, {"name": "CRCL options", "now": 1.6, "after": 1.6, "eur": 4100.0, "min": null, "max": null, "action": null}], "legs": [{"id": "MS1-TSLA", "date": "2026-12-21", "side": "SELL", "ticker": "TSLA", "qty": 9, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "MS1-MU", "date": "2026-12-21", "side": "BUY", "ticker": "MU", "qty": 2, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "MS3-TSLA", "date": "2027-01-04", "side": "SELL", "ticker": "TSLA", "qty": 3, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR1-ARDX", "date": "2027-01-04", "side": "SELL", "ticker": "ARDX", "qty": 50, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR1-EOSE", "date": "2027-01-04", "side": "SELL", "ticker": "EOSE", "qty": 115, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR1-LAC", "date": "2027-01-04", "side": "SELL", "ticker": "LAC", "qty": 301, "broker": "SAXO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR1-MARA", "date": "2027-01-04", "side": "SELL", "ticker": "MARA", "qty": 175, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR1-NPPTF", "date": "2027-01-04", "side": "SELL", "ticker": "NPPTF", "qty": 650, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR1-NVDA", "date": "2027-01-04", "side": "SELL", "ticker": "NVDA", "qty": 10, "broker": "SAXO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR1-SOL", "date": "2027-01-04", "side": "SELL", "ticker": "SOL", "qty": 20, "broker": "WALLET", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR1-TSLA", "date": "2027-01-04", "side": "SELL", "ticker": "TSLA", "qty": 6, "broker": "SAXO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "MS3-MU", "date": "2027-01-04", "side": "BUY", "ticker": "MU", "qty": 1, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "MS4-TSLA", "date": "2027-01-11", "side": "SELL", "ticker": "TSLA", "qty": 3, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "MS4-MU", "date": "2027-01-11", "side": "BUY", "ticker": "MU", "qty": 1, "broker": "DEGIRO", "status": "waiting", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "MS2-MU", "date": "2027-01-29", "side": "BUY", "ticker": "MU", "qty": 2, "broker": "DEGIRO", "status": "waiting", "limit": 725.0, "fill_date": null, "fill_px": null}, {"id": "TR2-NVDA", "date": "2027-02-08", "side": "SELL", "ticker": "NVDA", "qty": 10, "broker": "SAXO", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR2-SOL", "date": "2027-02-08", "side": "SELL", "ticker": "SOL", "qty": 20, "broker": "WALLET", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR2-TSLA", "date": "2027-02-08", "side": "SELL", "ticker": "TSLA", "qty": 6, "broker": "SAXO", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR3-NVDA", "date": "2027-03-08", "side": "SELL", "ticker": "NVDA", "qty": 10, "broker": "SAXO", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR3-SOL", "date": "2027-03-08", "side": "SELL", "ticker": "SOL", "qty": 20, "broker": "WALLET", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR3-TSLA", "date": "2027-03-08", "side": "SELL", "ticker": "TSLA", "qty": 6, "broker": "SAXO", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR4-NVDA", "date": "2027-04-05", "side": "SELL", "ticker": "NVDA", "qty": 10, "broker": "SAXO", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR4-SOL", "date": "2027-04-05", "side": "SELL", "ticker": "SOL", "qty": 20, "broker": "WALLET", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR4-TSLA", "date": "2027-04-05", "side": "SELL", "ticker": "TSLA", "qty": 6, "broker": "SAXO", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR5-NVDA", "date": "2027-05-03", "side": "SELL", "ticker": "NVDA", "qty": 10, "broker": "SAXO", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR5-SOL", "date": "2027-05-03", "side": "SELL", "ticker": "SOL", "qty": 20, "broker": "WALLET", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}, {"id": "TR5-TSLA", "date": "2027-05-03", "side": "SELL", "ticker": "TSLA", "qty": 6, "broker": "SAXO", "status": "planned", "limit": 0, "fill_date": null, "fill_px": null}], "notes": {"2026-12-21": "MU swap A. Sells first, then buy MU once filled. Day limits at the Fri 18-12 close -3% / +3%.", "2027-01-04": "T1 (place Sun 03-01) and MU swap C1. Day limits at the Thu 31-12 close -3% / +3%.", "2027-01-11": "MU swap C2. No official US-China truce extension by the Fri 08-01 close: moves to Tue 19-01.", "2027-01-29": "MU dip order $725, good until this date. Unfilled on 29-01: lapses; buy 1 MU on 01-02 and 1 on 08-02.", "2027-02-08": "T2 (place Sun 07-02). MSTR rung check the same day.", "2027-03-08": "T3 (place Sun 07-03).", "2027-04-05": "T4 (place Sun 04-04).", "2027-05-03": "T5 (place Sun 02-05)."}, "path": [{"date": "2026-12-21", "cash": 13600.0, "cash_pct": 5.3, "pct": {"Elon": 51.4, "Bitcoin": 25.7, "Solana + small crypto": 7.4, "AI chips + memory": 21.5, "Big tech": 6.5, "Small lines": 3.9, "CRCL options": 1.6}}, {"date": "2027-01-04", "cash": 19900.0, "cash_pct": 7.7, "pct": {"Elon": 50.1, "Bitcoin": 25.6, "Solana + small crypto": 7.0, "AI chips + memory": 21.2, "Big tech": 6.5, "Small lines": 3.4, "CRCL options": 1.6}}, {"date": "2027-01-11", "cash": 20300.0, "cash_pct": 7.9, "pct": {"Elon": 49.7, "Bitcoin": 25.6, "Solana + small crypto": 7.0, "AI chips + memory": 21.5, "Big tech": 6.5, "Small lines": 3.4, "CRCL options": 1.6}}, {"date": "2027-01-29", "cash": 19000.0, "cash_pct": 7.4, "pct": {"Elon": 49.7, "Bitcoin": 25.6, "Solana + small crypto": 7.0, "AI chips + memory": 22.1, "Big tech": 6.5, "Small lines": 3.4, "CRCL options": 1.6}}, {"date": "2027-02-08", "cash": 23500.0, "cash_pct": 9.1, "pct": {"Elon": 48.8, "Bitcoin": 25.6, "Solana + small crypto": 6.6, "AI chips + memory": 21.6, "Big tech": 6.5, "Small lines": 3.4, "CRCL options": 1.6}}, {"date": "2027-03-08", "cash": 28000.0, "cash_pct": 10.8, "pct": {"Elon": 48.0, "Bitcoin": 25.6, "Solana + small crypto": 6.1, "AI chips + memory": 21.1, "Big tech": 6.5, "Small lines": 3.4, "CRCL options": 1.6}}, {"date": "2027-04-05", "cash": 32500.0, "cash_pct": 12.6, "pct": {"Elon": 47.2, "Bitcoin": 25.6, "Solana + small crypto": 5.7, "AI chips + memory": 20.6, "Big tech": 6.5, "Small lines": 3.4, "CRCL options": 1.6}}, {"date": "2027-05-03", "cash": 36900.0, "cash_pct": 14.3, "pct": {"Elon": 46.3, "Bitcoin": 25.6, "Solana + small crypto": 5.3, "AI chips + memory": 20.1, "Big tech": 6.5, "Small lines": 3.4, "CRCL options": 1.6}}], "flags": ["At today's prices cash passes 10% (not counting the CRCL earmark) on 05-04, before the last tranche. The plan still runs to the end; stopping early would be a change you decide.", "About EUR 5,800 of cash is earmarked for the CRCL short put and does not count toward the 10%.", "The Elon bag passes 55% at TSLA about $432 (now $388).", "Cash may be about EUR 2k higher than shown: the broker pages rolled forward to about EUR 13.7k (13-12) against EUR 11.8k here. A fresh Saxo export settles it."], "guardrails": ["Dates, not prices: no resting bounce orders. A sell that doesn't fill is not chased.", "Saxo margin, every Sunday and the day TSLA closes below $275: above 50% move cash to Saxo; above 55% close the CRCL synthetic, then the TSLA one.", "Macro phase LIQUIDATION: move that leg one week, once.", "Dip buys only with cash at 10% or more. No borrowed money (except Degiro margin for an assignment or margin defence).", "No new options. MSTR: hold, rungs at 1.20x / 1.35x net NAV."], "phase": "STABILISING", "tripwires": [{"id": "AI-T1", "state": "NEAR", "what": "AI-T1 · Builders delay data centers and push out chip / memory orders"}, {"id": "AI-T2", "state": "quiet", "what": "AI-T2 · Return on compute falls toward the cost of borrowing"}, {"id": "AI-T3", "state": "NEAR", "what": "AI-T3 · Large builders take over small ones, and capacity from rivals that cannot borrow"}], "saxo": 0.3343, "saxo_asof": "2026-12-16"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=v=>'€'+Math.round(v).toLocaleString('en-US').replace(/,/g,'\u202f');
+const dm=s=>s.slice(8,10)+'-'+s.slice(5,7);
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const day=s=>WD[new Date(s+'T12:00:00').getDay()]+' '+dm(s);
+const t0=new Date();const TODAY=t0.getFullYear()+'-'+String(t0.getMonth()+1).padStart(2,'0')+'-'+String(t0.getDate()).padStart(2,'0');
+let LIVE=null;
+function price(sym){const alts={BTC:['BTC','BTC-USD','BTCUSD'],SOL:['SOL','SOL-USD','SOLUSD']}[sym]||[sym];
+ if(LIVE)for(const a of alts){const q=LIVE.q[a];if(q&&q.p)return +q.p}return D.spots[sym]}
+const legEur=l=>{let p=price(l.ticker);if(l.status==='filled'&&l.fill_px)p=l.fill_px;else if(l.limit)p=l.side==='BUY'?Math.min(l.limit,p):Math.max(l.limit,p);return l.qty*p/D.fx};
+function status(l){if(l.status==='filled')return['ok','filled'+(l.fill_date?' '+dm(l.fill_date):'')];
+ const resting=l.id.startsWith('MS2');
+ if(l.date<TODAY)return['bad',l.status==='open'?'placed, no fill recorded':'date passed, no fill recorded'];
+ if(l.date===TODAY)return['warn','today'];
+ if(resting)return l.status==='open'?['','resting until '+dm(l.date)]:['warn','not marked placed'];
+ return['',l.status==='open'?'placed':'scheduled']}
+function renderNext(){
+ const open=D.legs.filter(l=>l.status!=='filled');
+ const late=open.filter(l=>l.date<TODAY);
+ const nd=open.filter(l=>l.date>=TODAY&&!l.id.startsWith('MS2')).map(l=>l.date)[0];
+ const line=ls=>{const m=new Map();for(const l of ls){const k=l.side+' '+l.ticker;m.set(k,{side:l.side,t:l.ticker,q:(m.get(k)?m.get(k).q:0)+l.qty,v:(m.get(k)?m.get(k).v:0)+legEur(l)})}
+  return[...m.values()].sort((a,b)=>(a.side!=='SELL')-(b.side!=='SELL')||b.v-a.v).map(x=>x.side+' '+x.q+' '+esc(x.t)).join(' · ')};
+ let h='';
+ if(late.length)h+='<div class="card next late"><b>Confirm: '+line(late)+'</b><div class="note">Due '+[...new Set(late.map(l=>day(l.date)))].join(', ')+'. No fill recorded. If filled, mark it on <a href="orders.html">orders</a>; if not placed, decide whether to place it.</div></div>';
+ if(nd){const ls=open.filter(l=>l.date===nd&&!l.id.startsWith('MS2'));const n=Math.round((new Date(nd+'T12:00:00')-new Date(TODAY+'T12:00:00'))/864e5);
+  h+='<div class="card next"><b>Next, '+day(nd)+(n?' (in '+n+' days)':' (today)')+': '+line(ls)+'</b><div class="note">'+esc(D.notes[nd]||'')+'</div></div>'}
+ const dip=open.find(l=>l.id.startsWith('MS2')&&l.status!=='open'&&l.date>=TODAY&&TODAY>='2026-12-21');
+ if(dip)h+='<div class="card next late"><b>Place or confirm: BUY '+dip.qty+' '+esc(dip.ticker)+' limit $'+dip.limit+', good until '+dm(dip.date)+'</b><div class="note">Not marked as placed on <a href="orders.html">orders</a>.</div></div>';
+ if(!nd&&!late.length)h='<div class="card next"><b>All dated trades are done.</b></div>';
+ $('#next').innerHTML=h}
+function render(){
+ $('#sub').innerHTML='Plan: '+esc(D.plan)+' · built '+D.built+' · weights at closes of '+dm(D.price_date)+(LIVE?' · <span class="chip ok">live trade prices</span>':'')+' · <a href="watch.html">watchboard</a> · <a href="orders.html">orders</a>';
+ renderNext();
+ const c=D.cash_cfg;
+ $('#kpis').innerHTML=[['Book',eur(D.total),'estimate'],['Cash',D.cash_pct+'%',eur(D.cash)+' · target '+c.target+'%'],
+  ['Cash after all trades',D.after_cash_pct+'%',D.earmark_pct!=null?'≈'+D.earmark_pct+'% without CRCL earmark':'flat prices'],['Macro phase',esc((D.phase||'?').toLowerCase()),D.phase==='LIQUIDATION'?'move legs one week':'legs run']]
+  .map(k=>'<div class="card kpi"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="note">'+k[2]+'</div></div>').join('');
+ const S=60,at=v=>Math.max(0,Math.min(100,v/S*100));
+ const rows=D.bags.concat([{name:'Cash',now:D.cash_pct,after:D.after_cash_pct,eur:D.cash,min:c.min,max:c.max,action:D.cash_pct<c.min?'Below the band. The tranches are the plan\'s answer; nothing extra.':D.cash_pct>c.max?'Above the band.':null}]);
+ $('#bags').innerHTML=rows.map(b=>{const has=b.min!=null||b.max!=null,lo=b.min||0,hi=b.max==null?S:b.max;
+  const out=has&&(b.now>hi||b.now<lo);const chip=has?'<span class="chip '+(out?'warn':'ok')+'">'+(out?(b.now>hi?'▲ above':'▼ below'):'✓ inside')+'</span>':'';
+  const range=b.min!=null?b.min+'–'+b.max+'%':b.max!=null?'≤ '+b.max+'%':'no band';
+  return '<div class="bag" title="'+esc(b.name)+': now '+b.now+'%, after '+b.after+'%, '+range+'"><div><b>'+esc(b.name)+'</b><div class="note">'+eur(b.eur)+' · '+range+'</div></div>'+
+   '<div class="track"><div class="base"></div>'+(has?'<div class="band" style="left:'+at(lo)+'%;width:'+(at(hi)-at(lo))+'%"></div>':'')+
+   '<div class="dot after" style="left:'+at(b.after)+'%"></div><div class="dot now" style="left:'+at(b.now)+'%"></div></div>'+
+   '<div class="num">'+b.now+'% → '+b.after+'%</div><div>'+chip+'</div>'+(b.action?'<div class="act">'+esc(b.action)+'</div>':'')+'</div>'}).join('');
+ $('#flags').innerHTML=D.flags.map(f=>'<li>'+esc(f)+'</li>').join('')||'<li>Nothing to flag.</li>';
+ let last='';
+ $('#legs').innerHTML=D.legs.map(l=>{let h='';if(l.date!==last){last=l.date;h='<tr class="grp"><td colspan="6">'+day(l.date)+'<span>'+esc(D.notes[l.date]||'')+'</span></td></tr>'}
+  const s=status(l);return h+'<tr class="'+(l.status==='filled'?'done':'')+'"><td>'+l.side+'</td><td class="num">'+l.qty+'</td><td><b>'+esc(l.ticker)+'</b>'+(l.limit?' <span class="note">limit $'+l.limit+'</span>':'')+'</td><td class="br">'+esc(l.broker)+'</td><td class="num">'+eur(legEur(l))+'</td><td><span class="chip '+s[0]+'">'+s[1]+'</span></td></tr>'}).join('');
+ const names=['Elon','Bitcoin','Solana + small crypto','AI chips + memory'];
+ $('#path').innerHTML='<thead><tr><th>After</th>'+['Elon','Bitcoin','Solana','AI + memory','Cash %','Cash €'].map(h=>'<th class="num">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+  D.path.map(p=>'<tr><td>'+dm(p.date)+'</td>'+names.map(n=>'<td class="num">'+p.pct[n]+'%</td>').join('')+'<td class="num">'+p.cash_pct+'%</td><td class="num">'+eur(p.cash)+'</td></tr>').join('')+'</tbody>';
+ const ts=price('TSLA');
+ let r=['<li><b>TSLA $'+ts.toFixed(0)+'</b> · margin lines $275 and $260 '+(ts<275?'<span class="chip bad">below $275: read Saxo today</span>':'<span class="chip ok">clear</span>')+'</li>'];
+ if(D.saxo!=null)r.push('<li>Saxo margin '+(D.saxo*100).toFixed(1)+'% at last reading ('+esc(D.saxo_asof)+')</li>');
+ r=r.concat(D.guardrails.map(g=>'<li>'+esc(g)+'</li>'));
+ if(D.tripwires.length)r.push('<li>AI tripwires (watch only, no sale without your yes): '+D.tripwires.map(t=>'<span class="chip '+(t.state==='TRIGGERED'?'bad':t.state==='NEAR'?'warn':'')+'" title="'+esc(t.what)+'">'+esc(t.id)+' '+esc(t.state.toLowerCase())+'</span>').join(' ')+'</li>');
+ $('#rules').innerHTML=r.join('');
+ $('#foot').innerHTML='Holdings: weekly state of '+dm(D.state_date)+', broker transactions to '+dm(D.tx_through)+', plus fills recorded in the order book. Option values are estimates (fixed delta between weekly runs). Percentages are exposure as % of book, so bags add to more than 100%. Not financial advice.';
+}
+async function loadLive(){if(!D.live_url)return;try{const r=await fetch(D.live_url+(D.live_url.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'});const j=await r.json();LIVE=(j&&j.q)?j:null}catch(e){LIVE=null}render()}
+render();loadLive();setInterval(loadLive,120000);
+</script>
+</body></html>
