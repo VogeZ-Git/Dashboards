@@ -1,7 +1,7 @@
 {
  "version": "1.1 (20-12-2026)",
  "synthetic": false,
- "built": "2026-12-22 19:55",
+ "built": "2026-12-23 10:55",
  "asof": "2026-12-22",
  "regime": "OFF",
  "count200": 0.0,
@@ -20,8 +20,8 @@
  "growth": 0.26,
  "inflation": -0.33,
  "stress": {
-  "composite": -0.66,
-  "chg5": 0.63,
+  "composite": -0.65,
+  "chg5": 0.64,
   "label": "STRESS",
   "pillars": [
    {
@@ -156,8 +156,8 @@
    },
    {
     "name": "FX, commodities & crypto",
-    "score": -0.59,
-    "chg5": 0.57,
+    "score": -0.55,
+    "chg5": 0.6,
     "state": "WATCH",
     "indicators": [
      {
@@ -174,7 +174,7 @@
      },
      {
       "name": "Yen carry (USDJPY, 20d)",
-      "value": 0.0172,
+      "value": 0.0174,
       "z": 0.57,
       "state": "OK"
      },
@@ -186,14 +186,14 @@
      },
      {
       "name": "Copper (20d)",
-      "value": -0.0319,
-      "z": -0.6,
+      "value": -0.0424,
+      "z": -0.75,
       "state": "WATCH"
      },
      {
       "name": "BTC vs S&P (20d) - smoke alarm",
-      "value": -0.2678,
-      "z": -1.99,
+      "value": -0.2187,
+      "z": -1.63,
       "state": "FLASH"
      }
     ]
@@ -229,8 +229,8 @@
     },
     {
      "name": "Copper / gold (63d)",
-     "value": -0.0233,
-     "z": -0.12
+     "value": -0.034,
+     "z": -0.21
     },
     {
      "name": "Cyclicals vs defensives (XLY/XLP, 63d)",
@@ -267,8 +267,8 @@
     },
     {
      "name": "Oil (WTI, 63d)",
-     "value": -0.0884,
-     "z": -0.55
+     "value": -0.0849,
+     "z": -0.53
     }
    ],
    "direction": "decelerating",
@@ -399,10 +399,10 @@
   "rsi14": 50.1
  },
  "btc": {
-  "price": 44966.34,
-  "ma200": 68636.1,
-  "ma100": 70104.99,
-  "below_days": 41,
+  "price": 47234.85,
+  "ma200": 68583.02,
+  "ma100": 69825.88,
+  "below_days": 42,
   "above200": false,
   "lead": {
    "episodes": 8,
@@ -438,11 +438,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 44966.34,
-   "ma200": 68636.1,
-   "dist200": -0.3449,
+   "price": 47234.85,
+   "ma200": 68583.02,
+   "dist200": -0.3113,
    "why": [
-    "below 200d (-34%)",
+    "below 200d (-31%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -457,7 +457,7 @@
     "growth"
    ],
    "light": "red",
-   "price": 437.77,
+   "price": 437.76,
    "ma200": 528.78,
    "dist200": -0.1721,
    "why": [
@@ -476,11 +476,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 56.87,
+   "price": 59.08,
    "ma200": 85.01,
-   "dist200": -0.331,
+   "dist200": -0.305,
    "why": [
-    "below 200d (-33%)",
+    "below 200d (-31%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.3449,
-   "level": 68636.1,
+   "value": -0.3113,
+   "level": 68583.02,
    "met": false,
-   "text": "reclaim at 68,636; 100d (earlier signal) at 70,105",
+   "text": "reclaim at 68,583; 100d (earlier signal) at 69,826",
    "unit": "pct"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "name": "Stress composite",
-   "value": -0.6561,
+   "value": -0.6499,
    "level": "-1.0 panic / -0.5 stress",
    "met": false,
    "text": "panic window at -1 sigma; normal above -0.5",
@@ -602,7 +602,7 @@
    "value": null,
    "level": "S&P -4% and 2 of 3 havens down",
    "met": false,
-   "text": "Gold -4.7%, BTC -4.9%, Long Treasuries -0.5%",
+   "text": "Gold -4.7%, BTC +1.5%, Long Treasuries -0.5%",
    "unit": ""
   },
   {
@@ -805,7 +805,7 @@
    "median": 0.2866,
    "worst": -0.3536,
    "base_hit": 0.596,
-   "base_median": 0.0882,
+   "base_median": 0.0881,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -831,7 +831,7 @@
    "median": 0.2866,
    "worst": 0.0735,
    "base_hit": 0.596,
-   "base_median": 0.0882,
+   "base_median": 0.0881,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -850,7 +850,7 @@
    "median": 0.223,
    "worst": -0.4564,
    "base_hit": 0.596,
-   "base_median": 0.0882,
+   "base_median": 0.0881,
    "dates": [
     "2021-07-30",
     "2022-03-22",
@@ -1406,7 +1406,7 @@
   "next": {
    "date": "2027-01-03",
    "event": "New Congress: Democrats hold the House and the Senate",
-   "days": 12
+   "days": 11
   }
  },
  "health_bad": []

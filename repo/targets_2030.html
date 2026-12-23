@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2030 Targets</title>
+<meta name="description" content="2030 bear, base and bull targets per asset and source, with the distance from today's price.">
+<meta name="claude:search" content="Table of 2030 bear, base and bull price targets for stocks and crypto, with the distance from the current price or the yearly return needed. Compare sources side by side, filter and sort.">
+<style>
+:root{--bg:#fafafa;--card:#fff;--ink:#191919;--mute:#666;--line:#e3e3e3;--blue:#257de0;--neg:#c22f30;--band:#f1f1f1;--warn:#8a5a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--card:#191919;--ink:#efefef;--mute:#9c9c9c;--line:#333;--blue:#338ced;--neg:#eb6263;--band:#222;--warn:#e0b25a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
+main{max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin:0 0 2px}
+.sub,.mute{color:var(--mute)}
+.first{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px 10px 30px;margin:14px 0}
+.first li{margin:4px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--mute);padding:6px 11px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.row{display:grid;grid-template-columns:minmax(210px,1.5fr) repeat(3,minmax(78px,.55fr)) minmax(230px,1.4fr);gap:0 10px;align-items:center;padding:7px 12px;border-top:1px solid var(--line)}
+.colhead{position:sticky;top:0;z-index:2;background:var(--bg);border-top:0;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.asset{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow:hidden}
+.ahead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;background:var(--band)}
+.ahead b{font-size:15px}
+.src{font-weight:600;font-size:13px}
+.note{font-size:12px;color:var(--mute)}
+.note.w{color:var(--warn)}
+.v{display:block;font-weight:600}
+.d{display:block;font-size:12px;color:var(--mute)}
+.d.neg{color:var(--neg)}
+svg{width:100%;height:30px;display:block}
+.scale svg{height:16px}
+footer{font-size:12px;color:var(--mute);margin:18px 0}
+@media (max-width:760px){
+ .row{grid-template-columns:repeat(3,1fr)}
+ .row>.c0,.row>.c4{grid-column:1/-1}
+ .colhead>.c0,.colhead>.c4{display:none}
+}
+</style></head><body><main>
+<h1>2030 targets</h1>
+<div class="sub">Bear, base and bull for 31-12-2030, against today's price. <span id="stamp"></span></div>
+<ul class="first">
+<li><b>James's bear is not a downside case.</b> For all 12 listed stocks in his table, even “bear” is above today's price.</li>
+<li><b>His Tesla and SpaceX prices do not match his own market caps</b> (in your image). At today's share count, his market caps give Tesla $505 / $1,137 / $2,779 and SpaceX $132 / $257 / $441.</li>
+<li><b>Most of our own models were built before the fall</b> and have not been re-run. Each row shows the price then. The Bitcoin and MSTR/ASST model starts from BTC $84.6k and has $72k as its worst case for end-2026.</li>
+</ul>
+<div class="bar">
+ <div class="seg" data-k="mode"><button data-v="d">Distance from today</button><button data-v="c">Per year (CAGR)</button></div>
+ <div class="seg" data-k="src"><button data-v="all">All sources</button><button data-v="own">Our models</button><button data-v="james">James</button><button data-v="other">Others</button></div>
+ <div class="seg" data-k="sort"><button data-v="bag">By bag</button><button data-v="up">Most base upside</button></div>
+</div>
+<div class="row colhead"><div class="c0">Source</div><div class="num">Bear</div><div class="num">Base</div><div class="num">Bull</div>
+<div class="c4 scale">Range vs today (log): tick bear, dot base, tick bull<svg id="axis"></svg></div></div>
+<div id="list"></div>
+<footer>
+<p><b>No 2030 figure on file:</b> EchoStar, Metaplanet, MARA (model has no dated 2030 price), STRC and the other Bitcoin preferreds, Cerebras, SanDisk, SK Hynix, Samsung, Seagate, Lam, META, Amazon, Nebius, ServiceNow, Robinhood, Rocket Lab, Rivian, Unusual Machines, Ondas, Baidu, Sea, Celsius, Intuitive Surgical, Xiaomi, copper, rare earths, Upexi and the other Solana treasuries, the small tokens and the remaining case folders. HIMS has only an old corridor to about 2031 ($28 / $55 / $92).</p>
+<p><b>Left out:</b> the James-derived SpaceX corridor (P50 $902 for end-2030), which the research log marks as no longer used. Single price points are shown in the column that fits and are not scenario sets.</p>
+<p><b>James's table versions:</b> rows use the 18-12 version. Your image carries the header “27 Jul”, but its prices match about 9 October. It differs from 18-12 only on NVDA bear and on SpaceX. It also has two unit typos in market cap (ALAB expected/bull, ASML bear).</p>
+<p>Not advice. No averaging across sources. “Today” for TSM is the 21-12 close; other prices are from the live quote sheet on 23-12, or from the quote feed when this page can reach it. Anduril is a company valuation, not a share price.</p>
+</footer>
+</main>
+<script>
+const LIVE_URL='https://script.google.com/macros/s/AKfycbwP1ie25ufM2-9Yx0G7sviGakPJUmRlAip4KtjfyZf5kkASHbC4aJu3Sdde4AmhOhAz/exec';
+const R=(src,kind,bear,base,bull,note,x={})=>({src,kind,bear,base,bull,note,...x});
+const J=(bear,base,bull,note,x)=>R('James — AI13 table, 18-12','james',bear,base,bull,note,x);
+const O=(bear,base,bull,note,x)=>R('Our model','own',bear,base,bull,note,x);
+const A=[
+['TSLA','Tesla','Elon',392.16,[
+ O(96.6,990.42,8411.82,'Built 22-10 at $375. The model’s second method gives base $647.'),
+ J(1200,1980,3450,'His image’s market caps imply $505 / $1,137 / $2,779.'),
+ R('James — video, “sandbagged”','james',null,2530,null,'Heard 23-12. 2.6× our base.')]],
+['SPCX','SpaceX','Elon',150.35,[
+ O(33,287,923,'Model of 23-12, corridor anchored at $145 (22-10).'),
+ R('Google sheet scenarios','other',22.4,293.8,1805.6,'As written. Sheet prices 2027 only; later years assume that price holds.'),
+ J(245,449,950,'Your image: $184 / $369 / $700. Its market caps imply $132 / $257 / $441.'),
+ R('James — video, “sandbagged”','james',null,1105,null,'Heard 23-12. About 4× our base.')]],
+['BTC','Bitcoin','Bitcoin',47143,[
+ O(60000,215000,600000,'Treasury model 26-09, built at BTC $84.6k.',{stale:1}),
+ R('Matt Cole (Strive)','other',null,424000,null,'About 50% a year from 3-10; range $400–500k.'),
+ R('Brian Armstrong (Coinbase)','other',null,400000,null,'Single figure.'),
+ R('Arthur Hayes','other',null,null,1000000,'Relayed headline only.')]],
+['MSTR','Strategy','Bitcoin',61.51,[O(49.82,539.88,2871.46,'Built 26-09 at $159. Uses our BTC price path.',{stale:1})]],
+['ASST','Strive','Bitcoin',10.8,[O(0.87,106.76,598.4,'Built 26-09 at $29. Uses our BTC price path.',{stale:1})]],
+['IREN','IREN','Miners',12.34,[O(0,402,910,'Built 04-10 at $41.76. Bear wipes out the equity.',{stale:1})]],
+['NVDA','NVIDIA','AI chips and memory',134.93,[J(299,575,890,'Your image: bear $350.')]],
+['AMD','AMD','AI chips and memory',475.64,[J(750,1500,2300,'')]],
+['AVGO','Broadcom','AI chips and memory',388.94,[
+ O(219.9,676.21,1125,'Built 11-10 at $362.'),J(550,950,1300,'His bear is 2.5× our bear.')]],
+['MRVL','Marvell','AI chips and memory',161.53,[J(505,1050,1500,''),
+ R('James — “5× by 2030”','james',null,1110,null,'Said mid-August, at $222.')]],
+['ALAB','Astera Labs','AI chips and memory',208.36,[J(650,1050,1480,'')]],
+['ASML','ASML','AI chips and memory',1350,[J(2000,3000,4200,'')]],
+['TSM','TSMC','AI chips and memory',358.04,[J(600,1000,1500,'')]],
+['MU','Micron','AI chips and memory',773.92,[
+ O(473,1830,3745,'Built 11-10 at $1,029.',{stale:1}),
+ J(1400,2450,3950,''),
+ R('James on BofA’s 2030 EPS','james',2360,3540,5900,'P/E 10× / 15× / 25× on $236 EPS (mid-August).')]],
+['GOOGL','Alphabet','Platforms and software',289.92,[
+ R('Your workbook: web forecasts','other',420.87,479.51,631.5,'Average of third-party forecasts, CoinCodex removed (11-10).'),
+ J(450,750,1100,'')]],
+['PLTR','Palantir','Platforms and software',205.75,[J(250,650,1000,'')]],
+['Anduril','Anduril (private)','Platforms and software',89e9,[
+ J(150e9,300e9,500e9,'Company valuation; bull is “500B+”. Reference is a ~$89B private mark from July.')]],
+['SOL','Solana','Crypto',58.87,[
+ R('James — “$1,000 if demand plays out”','james',null,1000,null,'Target date about May 2031.',{date:'2031-05-21'}),
+ R('James — implied 2030','james',null,null,8839,'The research log calls this extreme.')]],
+['CRCL','Circle','Crypto',46.59,[O(5.42,34.83,403.36,'Built 04-10 at $81.',{stale:1})]],
+['PURR','Hyperliquid Strategies','Crypto',8.28,[R('Artemis','other',3.32,10.59,20.84,'HYPE at $27 / $76 / $127 (20-09).')]],
+['EOSE','Eos Energy','Energy',1.31,[O(0,1.15,7.34,'Built 11-10 at $2.52. Probability-weighted $1.62.',{stale:1})]],
+].map((a,i)=>({t:a[0],n:a[1],bag:a[2],px:a[3],px0:a[3],rows:a[4],i}));
+
+const S={mode:'d',src:'all',sort:'bag'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('t2030')||'{}'))}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function money(v){
+  if(v>=1e9)return '$'+Math.round(v/1e9)+'B';
+  if(v>=1e6)return '$'+(v/1e6).toFixed(v%1e6?1:0)+'M';
+  if(v>=1e4)return '$'+(v/1000).toFixed(v%1000?1:0)+'k';
+  if(v>=1000)return '$'+Math.round(v).toLocaleString('en-US');
+  if(v>=100)return '$'+Math.round(v);
+  if(v===0)return '$0';
+  return '$'+v.toFixed(2);
+}
+const years=d=>(new Date(d||'2030-12-31')-new Date('2026-12-23'))/(365.25*864e5);
+function change(v,a,r){
+  const k=v/a.px;
+  const p=S.mode==='d'?(k-1)*100:(Math.pow(k,1/years(r.date))-1)*100;
+  return {p,txt:(p>0?'+':p<0?'−':'')+Math.round(Math.abs(p)).toLocaleString('en-US')+'%'+(S.mode==='c'?'/yr':'')};
+}
+const LO=Math.log10(0.05),HI=Math.log10(200);
+const X=k=>Math.max(0,Math.min(1,(Math.log10(Math.max(k,0.0001))-LO)/(HI-LO)))*96+2;
+function bar(a,r){
+  const pts=[['bear',r.bear],['base',r.base],['bull',r.bull]].filter(p=>p[1]!=null);
+  const xs=pts.map(p=>X(p[1]/a.px));
+  let g=`<line x1="${X(1)}%" x2="${X(1)}%" y1="0" y2="30" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+  if(pts.length>1)g+=`<line x1="${Math.min(...xs)}%" x2="${Math.max(...xs)}%" y1="15" y2="15" stroke="var(--blue)" stroke-width="2" opacity=".55"/>`;
+  pts.forEach((p,j)=>{const tip=`<title>${p[0]} ${money(p[1])} = ${(p[1]/a.px).toFixed(2)}× today</title>`;
+    g+=p[0]==='base'?`<circle cx="${xs[j]}%" cy="15" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2">${tip}</circle>`
+      :`<line x1="${xs[j]}%" x2="${xs[j]}%" y1="8" y2="22" stroke="var(--blue)" stroke-width="3">${tip}</line>`});
+  return `<svg aria-hidden="true">${g}</svg>`;
+}
+function cell(v,a,r){
+  if(v==null)return '<div class="num mute">–</div>';
+  const c=change(v,a,r);
+  return `<div class="num"><span class="v">${money(v)}</span><span class="d${c.p<0?' neg':''}">${c.txt}</span></div>`;
+}
+function main(a,rows){const r=rows.find(r=>r.kind==='own'&&r.base!=null)||rows.find(r=>r.base!=null);return r?r.base/a.px:-1}
+function render(){
+  document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[s.dataset.k]===b.dataset.v)));
+  let list=A.map(a=>({a,rows:a.rows.filter(r=>S.src==='all'||r.kind===S.src)})).filter(x=>x.rows.length);
+  if(S.sort==='up')list.sort((x,y)=>main(y.a,y.rows)-main(x.a,x.rows));
+  let bag='';
+  document.getElementById('list').innerHTML=list.map(({a,rows})=>{
+    let h='';
+    if(S.sort==='bag'&&a.bag!==bag){bag=a.bag;h=`<h2 style="font-size:13px;margin:18px 0 0;color:var(--mute)">${bag}</h2>`}
+    return h+`<section class="asset"><div class="ahead"><span><b>${a.t}</b> <span class="mute">${a.n===a.t?'':a.n}</span></span><span>today <b>${money(a.px)}</b></span></div>`+
+     rows.map(r=>`<div class="row"><div class="c0"><div class="src">${esc(r.src)}</div><div class="note${r.stale?' w':''}">${esc(r.note)}</div></div>${cell(r.bear,a,r)}${cell(r.base,a,r)}${cell(r.bull,a,r)}<div class="c4">${bar(a,r)}</div></div>`).join('')+'</section>';
+  }).join('');
+}
+document.getElementById('axis').innerHTML=[0.1,0.3,1,3,10,30,100].map(k=>`<text x="${X(k)}%" y="12" text-anchor="middle" font-size="10" fill="var(--mute)">${k===1?'today':k+'×'}</text>`).join('');
+document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[b.parentNode.dataset.k]=b.dataset.v;
+  try{localStorage.setItem('t2030',JSON.stringify(S))}catch(x){}render()});
+const stamp=document.getElementById('stamp');stamp.textContent='Prices of 23-12-2026.';
+render();
+(async()=>{try{const j=await (await fetch(LIVE_URL+'?t='+Date.now(),{cache:'no-store'})).json();let n=0;
+  A.forEach(a=>{const q=j.q&&j.q[a.t];if(q&&q.p>0){const k=q.p/a.px0;if(k>0.5&&k<2){a.px=q.p;n++}}});
+  if(n){stamp.textContent=`Live prices for ${n} of ${A.length-1} names; the rest are 23-12.`;render()}}catch(e){}})();
+</script></body></html>
