@@ -1,15 +1,15 @@
 {
- "version": "1.1 (20-12-2026)",
+ "version": "1.2 (23-12-2026)",
  "synthetic": false,
- "built": "2026-12-23 10:55",
- "asof": "2026-12-22",
+ "built": "2026-12-24 09:36",
+ "asof": "2026-12-23",
  "regime": "OFF",
  "count200": 0.0,
- "count50": 0.0,
+ "count50": 1.0,
  "banks_above200": false,
  "phase": "STABILISING",
  "phase_since": "2026-12-17",
- "phase_days": 4,
+ "phase_days": 5,
  "posture": {
   "head": "Prepare",
   "text": "Panic is fading, trend still down. Write the rotation list now; act only on a trigger: a thrust day, or SPY/QQQ/IWM back above their 200-day (BTC: its own 200-day).",
@@ -17,183 +17,183 @@
  },
  "quadrant": "Goldilocks",
  "quadrant_text": "growth up, inflation down - historically best for equities, tech and BTC",
- "growth": 0.26,
- "inflation": -0.33,
+ "growth": 0.24,
+ "inflation": -0.37,
  "stress": {
-  "composite": -0.65,
-  "chg5": 0.64,
-  "label": "STRESS",
+  "composite": -0.42,
+  "chg5": 0.7,
+  "label": "NORMAL",
   "pillars": [
    {
     "name": "Credit",
-    "score": -1.11,
-    "chg5": 0.81,
-    "state": "FLASH",
+    "score": -0.74,
+    "chg5": 0.97,
+    "state": "WATCH",
     "indicators": [
      {
       "name": "HY vs Treasuries (HYG/IEF, 20d)",
-      "value": 0.0029,
-      "z": 0.15,
+      "value": 0.0068,
+      "z": 0.43,
       "state": "OK"
      },
      {
       "name": "HY spread (OAS, level)",
-      "value": 3.91,
-      "z": -2.56,
+      "value": 3.58,
+      "z": -1.57,
       "state": "FLASH"
      },
      {
       "name": "IG vs Treasuries (LQD/IEF, 20d)",
-      "value": 0.0,
-      "z": 0.02,
+      "value": 0.0024,
+      "z": 0.39,
       "state": "OK"
      },
      {
       "name": "Banks vs S&P (KBE/SPY, 20d)",
-      "value": -0.1156,
-      "z": -2.04,
+      "value": -0.1263,
+      "z": -2.22,
       "state": "FLASH"
      }
     ]
    },
    {
     "name": "Equity volatility",
-    "score": -0.2,
-    "chg5": 1.36,
+    "score": 0.25,
+    "chg5": 1.64,
     "state": "OK",
     "indicators": [
      {
       "name": "VIX (level)",
-      "value": 17.92,
-      "z": -0.05,
+      "value": 15.68,
+      "z": 0.45,
       "state": "OK"
      },
      {
       "name": "VIX term structure (VIX/VIX3M)",
-      "value": 0.8754,
-      "z": 0.32,
+      "value": 0.8184,
+      "z": 1.16,
       "state": "OK"
      },
      {
       "name": "S&P realised vol (20d)",
-      "value": 21.0898,
-      "z": -0.89,
+      "value": 20.9027,
+      "z": -0.86,
       "state": "WATCH"
      }
     ]
    },
    {
     "name": "Dispersion & correlation",
-    "score": -1.52,
-    "chg5": 0.22,
+    "score": -1.18,
+    "chg5": 0.55,
     "state": "FLASH",
     "indicators": [
      {
       "name": "Sector correlation (9 SPDRs, 20d)",
-      "value": 0.4956,
-      "z": -0.86,
-      "state": "WATCH"
+      "value": 0.5319,
+      "z": -1.08,
+      "state": "FLASH"
      },
      {
       "name": "Sectors above 50d",
-      "value": 0.1111,
-      "z": -2.18,
+      "value": 0.3333,
+      "z": -1.27,
       "state": "FLASH"
      }
     ]
    },
    {
     "name": "Rates",
-    "score": -0.1,
-    "chg5": 0.12,
+    "score": -0.33,
+    "chg5": -0.31,
     "state": "OK",
     "indicators": [
      {
       "name": "Rate vol (MOVE)",
-      "value": 86.8811,
-      "z": 0.23,
+      "value": 85.05,
+      "z": 0.34,
       "state": "OK"
      },
      {
       "name": "Real 2y yield, 20d change",
-      "value": 0.09,
-      "z": -0.43,
-      "state": "OK"
+      "value": 0.21,
+      "z": -1.0,
+      "state": "WATCH"
      }
     ]
    },
    {
     "name": "Factor & breadth",
-    "score": -0.42,
-    "chg5": 0.74,
+    "score": 0.01,
+    "chg5": 0.62,
     "state": "OK",
     "indicators": [
      {
       "name": "High beta vs low vol (SPHB/SPLV, 20d)",
-      "value": 0.0692,
-      "z": 0.81,
+      "value": 0.1512,
+      "z": 1.96,
       "state": "OK"
      },
      {
       "name": "Small caps vs S&P (IWM/SPY, 20d)",
-      "value": -0.0067,
-      "z": -0.16,
-      "state": "OK"
+      "value": -0.0227,
+      "z": -0.65,
+      "state": "WATCH"
      },
      {
       "name": "Large caps above 50d (breadth set)",
-      "value": 0.3119,
-      "z": -1.67,
-      "state": "FLASH"
+      "value": 0.422,
+      "z": -0.95,
+      "state": "WATCH"
      },
      {
       "name": "52w highs minus lows (breadth set)",
-      "value": 0.0092,
-      "z": -0.64,
-      "state": "WATCH"
+      "value": 0.0275,
+      "z": -0.33,
+      "state": "OK"
      }
     ]
    },
    {
     "name": "FX, commodities & crypto",
-    "score": -0.55,
-    "chg5": 0.6,
+    "score": -0.51,
+    "chg5": 0.77,
     "state": "WATCH",
     "indicators": [
      {
       "name": "Dollar (DXY, 20d)",
-      "value": 0.0177,
-      "z": -1.0,
-      "state": "WATCH"
+      "value": 0.0247,
+      "z": -1.4,
+      "state": "FLASH"
      },
      {
       "name": "EM currencies (CEW, 20d)",
-      "value": 0.0015,
-      "z": -0.02,
+      "value": 0.0031,
+      "z": 0.07,
       "state": "OK"
      },
      {
       "name": "Yen carry (USDJPY, 20d)",
-      "value": 0.0174,
-      "z": 0.57,
+      "value": 0.0164,
+      "z": 0.53,
       "state": "OK"
      },
      {
       "name": "Commodities (DBC, 20d)",
-      "value": -0.0184,
-      "z": -0.49,
-      "state": "OK"
-     },
-     {
-      "name": "Copper (20d)",
-      "value": -0.0424,
-      "z": -0.75,
+      "value": -0.0203,
+      "z": -0.53,
       "state": "WATCH"
      },
      {
+      "name": "Copper (20d)",
+      "value": 0.009,
+      "z": -0.04,
+      "state": "OK"
+     },
+     {
       "name": "BTC vs S&P (20d) - smoke alarm",
-      "value": -0.2187,
-      "z": -1.63,
+      "value": -0.2302,
+      "z": -1.71,
       "state": "FLASH"
      }
     ]
@@ -203,8 +203,8 @@
  "cycles": [
   {
    "name": "Growth",
-   "score": 0.19,
-   "chg20": -0.26,
+   "score": 0.15,
+   "chg20": -0.35,
    "label": "Neutral",
    "components": [
     {
@@ -215,7 +215,7 @@
     {
      "name": "Industrial production, yoy acceleration",
      "value": 0.0053,
-     "z": 0.39
+     "z": 0.4
     },
     {
      "name": "Payrolls, 3m vs 12m growth",
@@ -225,50 +225,50 @@
     {
      "name": "Housing starts, yoy",
      "value": -0.097,
-     "z": -1.15
+     "z": -1.14
     },
     {
      "name": "Copper / gold (63d)",
-     "value": -0.034,
-     "z": -0.21
+     "value": -0.0434,
+     "z": -0.29
     },
     {
      "name": "Cyclicals vs defensives (XLY/XLP, 63d)",
-     "value": -0.0034,
-     "z": -0.17
+     "value": -0.0078,
+     "z": -0.22
     }
    ]
   },
   {
    "name": "Inflation",
-   "score": -0.47,
-   "chg20": -0.73,
+   "score": -0.43,
+   "chg20": -0.65,
    "label": "Tailwind",
    "components": [
     {
      "name": "Core CPI, 3m annualised minus 12m",
      "value": 0.0063,
-     "z": 1.19
+     "z": 1.18
     },
     {
      "name": "Headline CPI yoy, 3m change",
      "value": 0.0002,
-     "z": -0.04
+     "z": -0.05
     },
     {
      "name": "5y breakeven, 63d change",
-     "value": -0.19,
-     "z": -0.86
+     "value": -0.18,
+     "z": -0.82
     },
     {
      "name": "Commodities (DBC, 63d)",
-     "value": -0.1309,
-     "z": -1.65
+     "value": -0.1429,
+     "z": -1.77
     },
     {
      "name": "Oil (WTI, 63d)",
-     "value": -0.0849,
-     "z": -0.53
+     "value": -0.1408,
+     "z": -0.8
     }
    ],
    "direction": "decelerating",
@@ -276,98 +276,98 @@
   },
   {
    "name": "Monetary policy",
-   "score": -0.56,
-   "chg20": 1.11,
+   "score": -0.79,
+   "chg20": 0.82,
    "label": "Headwind",
    "components": [
     {
      "name": "2y yield, 63d change",
-     "value": -0.04,
-     "z": 0.05
+     "value": 0.0,
+     "z": -0.03
     },
     {
      "name": "2y minus fed funds (path priced)",
-     "value": 0.53,
-     "z": -1.31
+     "value": 0.71,
+     "z": -1.59
     },
     {
      "name": "Real 2y yield, 63d change",
-     "value": 0.15,
-     "z": -0.41
+     "value": 0.18,
+     "z": -0.48
     }
    ]
   },
   {
    "name": "Fiscal policy",
-   "score": 1.72,
+   "score": 1.71,
    "chg20": 0.01,
    "label": "Tailwind",
    "components": [
     {
      "name": "12m federal deficit, 6m change",
-     "value": 464350.3,
+     "value": 464349.5704,
      "z": 1.7
     }
    ]
   },
   {
    "name": "Liquidity",
-   "score": -1.48,
-   "chg20": -0.15,
+   "score": -1.27,
+   "chg20": 0.1,
    "label": "Headwind",
    "components": [
     {
      "name": "Fed net liquidity (WALCL-TGA-RRP), 13w",
-     "value": 0.0041,
-     "z": 0.25
+     "value": 0.0223,
+     "z": 0.89
     },
     {
      "name": "Financial conditions (NFCI), 13w change",
-     "value": 0.088,
-     "z": -1.6
+     "value": 0.082,
+     "z": -1.5
     },
     {
      "name": "Dollar (DXY, 63d)",
-     "value": 0.0501,
-     "z": -1.59
+     "value": 0.0502,
+     "z": -1.58
     },
     {
      "name": "HY spread, 63d change",
-     "value": 1.23,
-     "z": -2.54
+     "value": 0.85,
+     "z": -1.77
     }
    ]
   },
   {
    "name": "Positioning (contrarian)",
-   "score": 0.8,
-   "chg20": -1.19,
+   "score": 0.47,
+   "chg20": -1.53,
    "label": "Tailwind",
    "components": [
     {
      "name": "VIX (level)",
-     "value": 17.92,
-     "z": 0.05
+     "value": 15.68,
+     "z": -0.45
     },
     {
      "name": "VIX term structure",
-     "value": 0.8754,
-     "z": -0.32
+     "value": 0.8184,
+     "z": -1.16
     },
     {
      "name": "S&P RSI(14)",
-     "value": 50.0529,
-     "z": 0.57
+     "value": 54.3408,
+     "z": 0.18
     },
     {
      "name": "S&P distance from 52w high",
-     "value": -0.0698,
-     "z": 1.68
+     "value": -0.0573,
+     "z": 1.24
     },
     {
      "name": "Consumer sentiment (UMich)",
      "value": 51.5,
-     "z": 0.96
+     "z": 0.95
     }
    ]
   }
@@ -384,25 +384,25 @@
   }
  },
  "real2y": {
-  "level": 2.54,
-  "chg63_bp": 15.0,
-  "dfii5": 2.71
+  "level": 2.69,
+  "chg63_bp": 18.0,
+  "dfii5": 2.7
  },
  "context": {
   "deficit_pct_gdp": 6.42,
   "umich": 51.5,
-  "netliq_bn": 5893.0,
+  "netliq_bn": 5899.0,
   "fed_funds": 4.14,
-  "dgs2": 4.67,
-  "vix": 17.92,
-  "spy_dd52": -0.0698,
-  "rsi14": 50.1
+  "dgs2": 4.85,
+  "vix": 15.68,
+  "spy_dd52": -0.0573,
+  "rsi14": 54.3
  },
  "btc": {
-  "price": 47234.85,
-  "ma200": 68583.02,
-  "ma100": 69825.88,
-  "below_days": 42,
+  "price": 48148.81,
+  "ma200": 68506.39,
+  "ma100": 69548.88,
+  "below_days": 43,
   "above200": false,
   "lead": {
    "episodes": 8,
@@ -419,16 +419,16 @@
     "growth"
    ],
    "light": "green",
-   "price": 388.63,
-   "ma200": 379.0,
-   "dist200": 0.0254,
+   "price": 394.02,
+   "ma200": 378.99,
+   "dist200": 0.0397,
    "why": [
-    "above 200d (+3%)",
+    "above 200d (+4%)",
     "50d rising",
     "equity regime against",
-    "growth cycle supportive"
+    "growth cycle neutral"
    ],
-   "score": 0.45
+   "score": 0.44
   },
   {
    "name": "BTC bag",
@@ -438,16 +438,16 @@
     "real2y"
    ],
    "light": "red",
-   "price": 47234.85,
-   "ma200": 68583.02,
-   "dist200": -0.3113,
+   "price": 48148.81,
+   "ma200": 68506.39,
+   "dist200": -0.2972,
    "why": [
-    "below 200d (-31%)",
+    "below 200d (-30%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
    ],
-   "score": -0.92
+   "score": -0.94
   },
   {
    "name": "AI semis + memory",
@@ -457,16 +457,16 @@
     "growth"
    ],
    "light": "red",
-   "price": 437.76,
-   "ma200": 528.78,
-   "dist200": -0.1721,
+   "price": 451.68,
+   "ma200": 529.09,
+   "dist200": -0.1463,
    "why": [
-    "below 200d (-17%)",
+    "below 200d (-15%)",
     "50d falling",
     "equity regime against",
-    "growth cycle supportive"
+    "growth cycle neutral"
    ],
-   "score": -0.75
+   "score": -0.76
   },
   {
    "name": "SOL",
@@ -476,16 +476,16 @@
     "real2y"
    ],
    "light": "red",
-   "price": 59.08,
-   "ma200": 85.01,
-   "dist200": -0.305,
+   "price": 60.32,
+   "ma200": 84.98,
+   "dist200": -0.2902,
    "why": [
-    "below 200d (-31%)",
+    "below 200d (-29%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
    ],
-   "score": -0.92
+   "score": -0.94
   },
   {
    "name": "Big tech",
@@ -494,11 +494,11 @@
     "equity"
    ],
    "light": "red",
-   "price": 663.56,
-   "ma200": 687.81,
-   "dist200": -0.0353,
+   "price": 677.26,
+   "ma200": 688.19,
+   "dist200": -0.0159,
    "why": [
-    "below 200d (-4%)",
+    "below 200d (-2%)",
     "50d falling",
     "equity regime against"
    ],
@@ -512,62 +512,62 @@
     "dollar"
    ],
    "light": "red",
-   "price": 328.54,
-   "ma200": 392.03,
-   "dist200": -0.1619,
+   "price": 331.31,
+   "ma200": 391.3,
+   "dist200": -0.1533,
    "why": [
-    "below 200d (-16%)",
+    "below 200d (-15%)",
     "50d falling",
     "real 2y direction against",
     "dollar against"
    ],
-   "score": -0.92
+   "score": -0.94
   }
  ],
  "watch": [
   {
    "name": "SPY vs 200-day",
-   "value": -0.0159,
-   "level": 736.41,
+   "value": -0.0031,
+   "level": 736.72,
    "met": false,
-   "text": "reclaim at 736.41",
+   "text": "reclaim at 736.72",
    "unit": "pct"
   },
   {
    "name": "QQQ vs 200-day",
-   "value": -0.0353,
-   "level": 687.81,
+   "value": -0.0159,
+   "level": 688.19,
    "met": false,
-   "text": "reclaim at 687.81",
+   "text": "reclaim at 688.19",
    "unit": "pct"
   },
   {
    "name": "IWM vs 200-day",
-   "value": -0.0549,
-   "level": 280.23,
+   "value": -0.0483,
+   "level": 280.3,
    "met": false,
-   "text": "reclaim at 280.23",
+   "text": "reclaim at 280.30",
    "unit": "pct"
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.3113,
-   "level": 68583.02,
+   "value": -0.2972,
+   "level": 68506.39,
    "met": false,
-   "text": "reclaim at 68,583; 100d (earlier signal) at 69,826",
+   "text": "reclaim at 68,506; 100d (earlier signal) at 69,549",
    "unit": "pct"
   },
   {
    "name": "Real 2y yield, 63-day change",
-   "value": 0.15,
+   "value": 0.18,
    "level": "< 0 bp",
    "met": false,
-   "text": "tailwind when falling; worst bucket above +25bp (now +15bp)",
+   "text": "tailwind when falling; worst bucket above +25bp (now +18bp)",
    "unit": "pp"
   },
   {
    "name": "Stress composite",
-   "value": -0.6499,
+   "value": -0.4172,
    "level": "-1.0 panic / -0.5 stress",
    "met": false,
    "text": "panic window at -1 sigma; normal above -0.5",
@@ -583,10 +583,10 @@
   },
   {
    "name": "Breadth thrust",
-   "value": 0.5686,
+   "value": 0.6333,
    "level": "Zweig EMA <0.40 then >0.615 in 10d, or 90% up day",
-   "met": false,
-   "text": "last 27-05-2025",
+   "met": true,
+   "text": "last 23-12-2026",
    "unit": "ratio"
   },
   {
@@ -602,12 +602,12 @@
    "value": null,
    "level": "S&P -4% and 2 of 3 havens down",
    "met": false,
-   "text": "Gold -4.7%, BTC +1.5%, Long Treasuries -0.5%",
+   "text": "Gold -6.1%, BTC -6.8%, Long Treasuries -1.5%",
    "unit": ""
   },
   {
    "name": "Fed pivot priced? (2y minus fed funds)",
-   "value": 0.53,
+   "value": 0.71,
    "level": "< 0 = cuts priced",
    "met": false,
    "text": "negative = market prices cuts",
@@ -617,7 +617,7 @@
    "name": "Equities <200d, 10y yield >50/200d, oil <200d",
    "value": null,
    "level": "Visser: rare, deflation vs hawkish Fed",
-   "met": false,
+   "met": true,
    "text": "",
    "unit": ""
   }
@@ -727,7 +727,7 @@
    "median": -0.0885,
    "worst": -0.4441,
    "base_hit": 0.585,
-   "base_median": 0.0797,
+   "base_median": 0.0795,
    "dates": [
     "2015-07-08",
     "2015-12-11",
@@ -781,7 +781,6 @@
    "base_hit": 0.751,
    "base_median": 0.0596,
    "dates": [
-    "2020-03-02",
     "2020-05-18",
     "2020-10-05",
     "2021-03-01",
@@ -792,7 +791,8 @@
     "2023-11-02",
     "2024-08-08",
     "2025-04-09",
-    "2025-05-27"
+    "2025-05-27",
+    "2026-12-23"
    ],
    "verdict": "weak edge"
   },
@@ -911,19 +911,19 @@
    "bucket": "rising (>+25bp)",
    "share": 0.266,
    "SPY": {
-    "median": 0.0097,
-    "hit": 0.554,
-    "n": 1488
+    "median": 0.0096,
+    "hit": 0.553,
+    "n": 1489
    },
    "BTC": {
-    "median": -0.0886,
-    "hit": 0.398,
-    "n": 865
+    "median": -0.0889,
+    "hit": 0.397,
+    "n": 866
    },
    "Gold": {
-    "median": 0.0197,
+    "median": 0.0195,
     "hit": 0.601,
-    "n": 1417
+    "n": 1418
    }
   }
  ],
@@ -934,8 +934,8 @@
    "episodes": 35,
    "spy_median": 0.0262,
    "spy_hit": 0.664,
-   "btc_median": 0.092,
-   "btc_hit": 0.586
+   "btc_median": 0.0913,
+   "btc_hit": 0.585
   },
   {
    "phase": "WEAKENING",
@@ -966,7 +966,7 @@
   },
   {
    "phase": "STABILISING",
-   "days": 1134,
+   "days": 1135,
    "episodes": 42,
    "spy_median": 0.0454,
    "spy_hit": 0.683,
@@ -986,7 +986,7 @@
  "quad_table": [
   {
    "quad": "Goldilocks",
-   "days": 759,
+   "days": 760,
    "SPY": 0.0333,
    "BTC": 0.2526,
    "Gold": 0.0392,
@@ -996,9 +996,9 @@
    "quad": "Reflation",
    "days": 1678,
    "SPY": 0.041,
-   "BTC": 0.0549,
+   "BTC": 0.0548,
    "Gold": 0.0136,
-   "TLT": -0.0047
+   "TLT": -0.0046
   },
   {
    "quad": "Stagflation",
@@ -1406,8 +1406,161 @@
   "next": {
    "date": "2027-01-03",
    "event": "New Congress: Democrats hold the House and the Senate",
-   "days": 11
+   "days": 10
   }
+ },
+ "korea": {
+  "claim": {
+   "who": "Steno Research",
+   "date": "chart with September 2026 exports (+83.5% y/y), passed on 23-12-2026",
+   "claim": "Korea is a coincident indicator for semiconductor stocks; value gap above 100% (fair value more than 2x current).",
+   "check": "Checked 23-12: the 'more than 2x' comes from how the two axes are scaled. A fit on the same data gives a smaller number, the ETF has tended to move about 3 months before exports, and the gap has not predicted SMH returns out of sample. Use it to watch export momentum, not as a price target."
+  },
+  "latest_print": {
+   "period": "1-20 December 2026",
+   "released": "2026-12-21",
+   "total_yoy": 83.5,
+   "chips_yoy": 237.3,
+   "chips_usd_bn": 39.28,
+   "chips_share": 49.8
+  },
+  "next_release": {
+   "date": "2027-01-01",
+   "what": "December full month"
+  },
+  "overdue": false,
+  "month": "2026-11",
+  "exports_yoy": 100.2,
+  "exports_chg3m": 0.2169717741284758,
+  "smh": 451.67999267578125,
+  "smh_date": "2026-12-23",
+  "smh_yoy": 24.374929143017177,
+  "smh_off_high": -0.3247522197668128,
+  "fit": {
+   "slope": 0.8833227510566141,
+   "intercept": 26.20744818068043,
+   "r2": 0.3271620682748799,
+   "sd": 27.31193057743779,
+   "from": "2015-01",
+   "to": "2026-11",
+   "max_exports_before_2026": 44.271360028147086
+  },
+  "reads": [
+   {
+    "exports_yoy": 100.2,
+    "fitted_smh_yoy": 114.71638783655317,
+    "price": 779.7640340672265,
+    "gap": 0.7263639007959026,
+    "gap_low": 0.5067703640146102,
+    "gap_high": 0.9459574375771953,
+    "label": "full month 2026-11"
+   },
+   {
+    "exports_yoy": 83.5,
+    "fitted_smh_yoy": 99.9648978939077,
+    "price": 726.1925231915153,
+    "gap": 0.6077588889636316,
+    "gap_low": 0.38816535218233894,
+    "gap_high": 0.8273524257449238,
+    "label": "1-20 December 2026"
+   }
+  ],
+  "lead": [
+   {
+    "lead": 0,
+    "corr": 0.5719808285903294
+   },
+   {
+    "lead": 3,
+    "corr": 0.7331946445789848
+   },
+   {
+    "lead": 6,
+    "corr": 0.648044573156287
+   }
+  ],
+  "test": [
+   {
+    "months": 3,
+    "n": 105,
+    "corr": -0.02830978844728019,
+    "n_big": 22,
+    "median_big": 0.06467115108770505,
+    "up_big": 0.7272727272727273,
+    "median_all": 0.06801033591731254,
+    "up_all": 0.6952380952380952
+   },
+   {
+    "months": 6,
+    "n": 102,
+    "corr": 0.02379991233873287,
+    "n_big": 21,
+    "median_big": 0.26237396883593034,
+    "up_big": 0.7142857142857143,
+    "median_all": 0.1501274330527036,
+    "up_all": 0.7352941176470589
+   },
+   {
+    "months": 12,
+    "n": 96,
+    "corr": 0.11433566203152544,
+    "n_big": 21,
+    "median_big": 0.46866081809533866,
+    "up_big": 0.9047619047619048,
+    "median_all": 0.41666796481964763,
+    "up_all": 0.8125
+   }
+  ],
+  "path": [
+   {
+    "month": "2026-12",
+    "exports_yoy": 86.68115981981188
+   },
+   {
+    "month": "2027-01",
+    "exports_yoy": 71.15824297206616
+   },
+   {
+    "month": "2027-02",
+    "exports_yoy": 66.0110884958686
+   },
+   {
+    "month": "2027-03",
+    "exports_yoy": 43.78490302751321
+   },
+   {
+    "month": "2027-04",
+    "exports_yoy": 42.58197165029518
+   },
+   {
+    "month": "2027-05",
+    "exports_yoy": 38.59616330656481
+   },
+   {
+    "month": "2027-06",
+    "exports_yoy": 21.737560746657714
+   },
+   {
+    "month": "2027-07",
+    "exports_yoy": 24.346146911441345
+   },
+   {
+    "month": "2027-08",
+    "exports_yoy": 21.69717741284758
+   },
+   {
+    "month": "2027-09",
+    "exports_yoy": 4.4355943800677755
+   },
+   {
+    "month": "2027-10",
+    "exports_yoy": 5.144880649708994
+   },
+   {
+    "month": "2027-11",
+    "exports_yoy": 0.0
+   }
+  ]
  },
  "health_bad": []
 }
