@@ -1,7 +1,7 @@
 {
  "version": "1.2 (23-12-2026)",
  "synthetic": false,
- "built": "2026-12-25 06:01",
+ "built": "2026-12-26 09:24",
  "asof": "2026-12-24",
  "regime": "MIXED",
  "count200": 1.0,
@@ -156,8 +156,8 @@
    },
    {
     "name": "FX, commodities & crypto",
-    "score": -0.46,
-    "chg5": 0.26,
+    "score": -0.44,
+    "chg5": 0.28,
     "state": "OK",
     "indicators": [
      {
@@ -192,8 +192,8 @@
      },
      {
       "name": "BTC vs S&P (20d) - smoke alarm",
-      "value": -0.2279,
-      "z": -1.69,
+      "value": -0.2112,
+      "z": -1.57,
       "state": "FLASH"
      }
     ]
@@ -399,10 +399,10 @@
   "rsi14": 56.8
  },
  "btc": {
-  "price": 49324.91,
-  "ma200": 68437.56,
-  "ma100": 69280.63,
-  "below_days": 44,
+  "price": 49090.41,
+  "ma200": 68382.65,
+  "ma100": 69023.19,
+  "below_days": 45,
   "above200": false,
   "lead": {
    "episodes": 8,
@@ -438,9 +438,9 @@
     "real2y"
    ],
    "light": "red",
-   "price": 49324.91,
-   "ma200": 68437.56,
-   "dist200": -0.2793,
+   "price": 49090.41,
+   "ma200": 68382.65,
+   "dist200": -0.2821,
    "why": [
     "below 200d (-28%)",
     "50d falling",
@@ -476,11 +476,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 61.3,
-   "ma200": 84.95,
-   "dist200": -0.2784,
+   "price": 59.81,
+   "ma200": 84.93,
+   "dist200": -0.2958,
    "why": [
-    "below 200d (-28%)",
+    "below 200d (-30%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.2793,
-   "level": 68437.56,
+   "value": -0.2821,
+   "level": 68382.65,
    "met": false,
-   "text": "reclaim at 68,438; 100d (earlier signal) at 69,281",
+   "text": "reclaim at 68,383; 100d (earlier signal) at 69,023",
    "unit": "pct"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "name": "Stress composite",
-   "value": -0.3201,
+   "value": -0.3167,
    "level": "-1.0 panic / -0.5 stress",
    "met": false,
    "text": "panic window at -1 sigma; normal above -0.5",
@@ -583,7 +583,7 @@
   },
   {
    "name": "Breadth thrust",
-   "value": 0.6866,
+   "value": 0.6867,
    "level": "Zweig EMA <0.40 then >0.615 in 10d, or 90% up day",
    "met": true,
    "text": "last 24-12-2026",
@@ -602,7 +602,7 @@
    "value": null,
    "level": "S&P -4% and 2 of 3 havens down",
    "met": false,
-   "text": "Gold -1.7%, BTC +2.7%, Long Treasuries -2.3%",
+   "text": "Gold -1.7%, BTC +4.9%, Long Treasuries -2.3%",
    "unit": ""
   },
   {
@@ -805,7 +805,7 @@
    "median": 0.2866,
    "worst": -0.3536,
    "base_hit": 0.596,
-   "base_median": 0.0881,
+   "base_median": 0.0875,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -831,7 +831,7 @@
    "median": 0.2866,
    "worst": 0.0735,
    "base_hit": 0.596,
-   "base_median": 0.0881,
+   "base_median": 0.0875,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -850,7 +850,7 @@
    "median": 0.223,
    "worst": -0.4564,
    "base_hit": 0.596,
-   "base_median": 0.0881,
+   "base_median": 0.0875,
    "dates": [
     "2021-07-30",
     "2022-03-22",
@@ -1406,7 +1406,7 @@
   "next": {
    "date": "2027-01-03",
    "event": "New Congress: Democrats hold the House and the Senate",
-   "days": 9
+   "days": 8
   }
  },
  "korea": {
