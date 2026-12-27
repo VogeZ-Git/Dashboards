@@ -1,0 +1,1566 @@
+{
+ "version": "1.2 (23-12-2026)",
+ "synthetic": false,
+ "built": "2026-12-27 08:21",
+ "asof": "2026-12-24",
+ "regime": "MIXED",
+ "count200": 1.0,
+ "count50": 2.0,
+ "banks_above200": false,
+ "phase": "STABILISING",
+ "phase_since": "2026-12-17",
+ "phase_days": 6,
+ "posture": {
+  "head": "Prepare",
+  "text": "Panic is fading, trend still down. Write the rotation list now; act only on a trigger: a thrust day, or SPY/QQQ/IWM back above their 200-day (BTC: its own 200-day).",
+  "evidence": "On this history, SPY was higher 63 sessions after a stabilising day 68% of the time (median +4.5%, 42 episodes) vs 71% on any day. So on your data this phase carries no edge either way - the posture rests on the rule, not on evidence."
+ },
+ "quadrant": "Goldilocks",
+ "quadrant_text": "growth up, inflation down - historically best for equities, tech and BTC",
+ "growth": 0.22,
+ "inflation": -0.39,
+ "stress": {
+  "composite": -0.31,
+  "chg5": 0.6,
+  "label": "NORMAL",
+  "pillars": [
+   {
+    "name": "Credit",
+    "score": -0.62,
+    "chg5": 0.78,
+    "state": "WATCH",
+    "indicators": [
+     {
+      "name": "HY vs Treasuries (HYG/IEF, 20d)",
+      "value": 0.0127,
+      "z": 0.88,
+      "state": "OK"
+     },
+     {
+      "name": "HY spread (OAS, level)",
+      "value": 3.55,
+      "z": -1.48,
+      "state": "FLASH"
+     },
+     {
+      "name": "IG vs Treasuries (LQD/IEF, 20d)",
+      "value": 0.0025,
+      "z": 0.41,
+      "state": "OK"
+     },
+     {
+      "name": "Banks vs S&P (KBE/SPY, 20d)",
+      "value": -0.131,
+      "z": -2.29,
+      "state": "FLASH"
+     }
+    ]
+   },
+   {
+    "name": "Equity volatility",
+    "score": 0.44,
+    "chg5": 1.48,
+    "state": "OK",
+    "indicators": [
+     {
+      "name": "VIX (level)",
+      "value": 14.82,
+      "z": 0.64,
+      "state": "OK"
+     },
+     {
+      "name": "VIX term structure (VIX/VIX3M)",
+      "value": 0.7921,
+      "z": 1.54,
+      "state": "OK"
+     },
+     {
+      "name": "S&P realised vol (20d)",
+      "value": 20.9754,
+      "z": -0.87,
+      "state": "WATCH"
+     }
+    ]
+   },
+   {
+    "name": "Dispersion & correlation",
+    "score": -1.22,
+    "chg5": 0.66,
+    "state": "FLASH",
+    "indicators": [
+     {
+      "name": "Sector correlation (9 SPDRs, 20d)",
+      "value": 0.5484,
+      "z": -1.18,
+      "state": "FLASH"
+     },
+     {
+      "name": "Sectors above 50d",
+      "value": 0.3333,
+      "z": -1.27,
+      "state": "FLASH"
+     }
+    ]
+   },
+   {
+    "name": "Rates",
+    "score": -0.12,
+    "chg5": 0.03,
+    "state": "OK",
+    "indicators": [
+     {
+      "name": "Rate vol (MOVE)",
+      "value": 82.73,
+      "z": 0.47,
+      "state": "OK"
+     },
+     {
+      "name": "Real 2y yield, 20d change",
+      "value": 0.15,
+      "z": -0.71,
+      "state": "WATCH"
+     }
+    ]
+   },
+   {
+    "name": "Factor & breadth",
+    "score": 0.07,
+    "chg5": 0.34,
+    "state": "OK",
+    "indicators": [
+     {
+      "name": "High beta vs low vol (SPHB/SPLV, 20d)",
+      "value": 0.1522,
+      "z": 1.97,
+      "state": "OK"
+     },
+     {
+      "name": "Small caps vs S&P (IWM/SPY, 20d)",
+      "value": -0.0347,
+      "z": -1.01,
+      "state": "FLASH"
+     },
+     {
+      "name": "Large caps above 50d (breadth set)",
+      "value": 0.4404,
+      "z": -0.83,
+      "state": "WATCH"
+     },
+     {
+      "name": "52w highs minus lows (breadth set)",
+      "value": 0.055,
+      "z": 0.13,
+      "state": "OK"
+     }
+    ]
+   },
+   {
+    "name": "FX, commodities & crypto",
+    "score": -0.42,
+    "chg5": 0.3,
+    "state": "OK",
+    "indicators": [
+     {
+      "name": "Dollar (DXY, 20d)",
+      "value": 0.0231,
+      "z": -1.3,
+      "state": "FLASH"
+     },
+     {
+      "name": "EM currencies (CEW, 20d)",
+      "value": 0.0078,
+      "z": 0.34,
+      "state": "OK"
+     },
+     {
+      "name": "Yen carry (USDJPY, 20d)",
+      "value": 0.016,
+      "z": 0.51,
+      "state": "OK"
+     },
+     {
+      "name": "Commodities (DBC, 20d)",
+      "value": -0.0331,
+      "z": -0.78,
+      "state": "WATCH"
+     },
+     {
+      "name": "Copper (20d)",
+      "value": 0.0338,
+      "z": 0.29,
+      "state": "OK"
+     },
+     {
+      "name": "BTC vs S&P (20d) - smoke alarm",
+      "value": -0.2112,
+      "z": -1.57,
+      "state": "FLASH"
+     }
+    ]
+   }
+  ]
+ },
+ "cycles": [
+  {
+   "name": "Growth",
+   "score": 0.1,
+   "chg20": -0.39,
+   "label": "Neutral",
+   "components": [
+    {
+     "name": "Jobless claims (4wk avg, 13w change)",
+     "value": -0.0889,
+     "z": 1.63
+    },
+    {
+     "name": "Industrial production, yoy acceleration",
+     "value": 0.0053,
+     "z": 0.4
+    },
+    {
+     "name": "Payrolls, 3m vs 12m growth",
+     "value": -0.0013,
+     "z": 0.02
+    },
+    {
+     "name": "Housing starts, yoy",
+     "value": -0.097,
+     "z": -1.14
+    },
+    {
+     "name": "Copper / gold (63d)",
+     "value": -0.0257,
+     "z": -0.14
+    },
+    {
+     "name": "Cyclicals vs defensives (XLY/XLP, 63d)",
+     "value": -0.0076,
+     "z": -0.22
+    }
+   ]
+  },
+  {
+   "name": "Inflation",
+   "score": -0.41,
+   "chg20": -0.61,
+   "label": "Tailwind",
+   "components": [
+    {
+     "name": "Core CPI, 3m annualised minus 12m",
+     "value": 0.0063,
+     "z": 1.18
+    },
+    {
+     "name": "Headline CPI yoy, 3m change",
+     "value": 0.0002,
+     "z": -0.05
+    },
+    {
+     "name": "5y breakeven, 63d change",
+     "value": -0.15,
+     "z": -0.68
+    },
+    {
+     "name": "Commodities (DBC, 63d)",
+     "value": -0.1324,
+     "z": -1.66
+    },
+    {
+     "name": "Oil (WTI, 63d)",
+     "value": -0.1275,
+     "z": -0.74
+    }
+   ],
+   "direction": "decelerating",
+   "effect_note": "accelerating inflation is a headwind (it keeps policy tight)"
+  },
+  {
+   "name": "Monetary policy",
+   "score": -0.77,
+   "chg20": 0.79,
+   "label": "Headwind",
+   "components": [
+    {
+     "name": "2y yield, 63d change",
+     "value": -0.02,
+     "z": 0.01
+    },
+    {
+     "name": "2y minus fed funds (path priced)",
+     "value": 0.71,
+     "z": -1.59
+    },
+    {
+     "name": "Real 2y yield, 63d change",
+     "value": 0.13,
+     "z": -0.36
+    }
+   ]
+  },
+  {
+   "name": "Fiscal policy",
+   "score": 1.7,
+   "chg20": 0.01,
+   "label": "Tailwind",
+   "components": [
+    {
+     "name": "12m federal deficit, 6m change",
+     "value": 464349.5704,
+     "z": 1.69
+    }
+   ]
+  },
+  {
+   "name": "Liquidity",
+   "score": -1.16,
+   "chg20": 0.24,
+   "label": "Headwind",
+   "components": [
+    {
+     "name": "Fed net liquidity (WALCL-TGA-RRP), 13w",
+     "value": 0.0224,
+     "z": 0.89
+    },
+    {
+     "name": "Financial conditions (NFCI), 13w change",
+     "value": 0.082,
+     "z": -1.5
+    },
+    {
+     "name": "Dollar (DXY, 63d)",
+     "value": 0.0504,
+     "z": -1.58
+    },
+    {
+     "name": "HY spread, 63d change",
+     "value": 0.75,
+     "z": -1.56
+    }
+   ]
+  },
+  {
+   "name": "Positioning (contrarian)",
+   "score": 0.28,
+   "chg20": -1.81,
+   "label": "Neutral",
+   "components": [
+    {
+     "name": "VIX (level)",
+     "value": 14.82,
+     "z": -0.64
+    },
+    {
+     "name": "VIX term structure",
+     "value": 0.7921,
+     "z": -1.54
+    },
+    {
+     "name": "S&P RSI(14)",
+     "value": 56.781,
+     "z": -0.05
+    },
+    {
+     "name": "S&P distance from 52w high",
+     "value": -0.0499,
+     "z": 0.98
+    },
+    {
+     "name": "Consumer sentiment (UMich)",
+     "value": 51.5,
+     "z": 0.95
+    }
+   ]
+  }
+ ],
+ "washout": {
+  "score": 0.0,
+  "items": {
+   "S&P RSI(14) below 30": false,
+   "S&P 10%+ below its 52w high": false,
+   "VIX at or above 30": false,
+   "5-day move worse than -2.5 VIX-sigma": false,
+   "VIX cluster (25+ on 3 of last 5 days)": false,
+   "VIX 30+ while realised vol < 0.8x VIX": false
+  }
+ },
+ "real2y": {
+  "level": 2.67,
+  "chg63_bp": 13.0,
+  "dfii5": 2.7
+ },
+ "context": {
+  "deficit_pct_gdp": 6.42,
+  "umich": 51.5,
+  "netliq_bn": 5899.0,
+  "fed_funds": 4.14,
+  "dgs2": 4.85,
+  "vix": 14.82,
+  "spy_dd52": -0.0499,
+  "rsi14": 56.8
+ },
+ "btc": {
+  "price": 49444.33,
+  "ma200": 68323.65,
+  "ma100": 68710.69,
+  "below_days": 46,
+  "above200": false,
+  "lead": {
+   "episodes": 8,
+   "btc_first": 7,
+   "median_lead_days": 6
+  }
+ },
+ "bags": [
+  {
+   "name": "Elon bag",
+   "lead": "TSLA",
+   "drivers": [
+    "equity",
+    "growth"
+   ],
+   "light": "green",
+   "price": 393.52,
+   "ma200": 378.92,
+   "dist200": 0.0385,
+   "why": [
+    "above 200d (+4%)",
+    "50d rising",
+    "equity regime neutral",
+    "growth cycle neutral"
+   ],
+   "score": 0.63
+  },
+  {
+   "name": "BTC bag",
+   "lead": "BTC",
+   "drivers": [
+    "liquidity",
+    "real2y"
+   ],
+   "light": "red",
+   "price": 49444.33,
+   "ma200": 68323.65,
+   "dist200": -0.2763,
+   "why": [
+    "below 200d (-28%)",
+    "50d falling",
+    "liquidity cycle against",
+    "real 2y direction against"
+   ],
+   "score": -0.9
+  },
+  {
+   "name": "AI semis + memory",
+   "lead": "SMH",
+   "drivers": [
+    "equity",
+    "growth"
+   ],
+   "light": "red",
+   "price": 448.65,
+   "ma200": 529.32,
+   "dist200": -0.1524,
+   "why": [
+    "below 200d (-15%)",
+    "50d falling",
+    "equity regime neutral",
+    "growth cycle neutral"
+   ],
+   "score": -0.57
+  },
+  {
+   "name": "SOL",
+   "lead": "SOL",
+   "drivers": [
+    "liquidity",
+    "real2y"
+   ],
+   "light": "red",
+   "price": 60.1,
+   "ma200": 84.92,
+   "dist200": -0.2923,
+   "why": [
+    "below 200d (-29%)",
+    "50d falling",
+    "liquidity cycle against",
+    "real 2y direction against"
+   ],
+   "score": -0.9
+  },
+  {
+   "name": "Big tech",
+   "lead": "QQQ",
+   "drivers": [
+    "equity"
+   ],
+   "light": "red",
+   "price": 680.84,
+   "ma200": 688.55,
+   "dist200": -0.0112,
+   "why": [
+    "below 200d (-1%)",
+    "50d falling",
+    "equity regime neutral"
+   ],
+   "score": -0.6
+  },
+  {
+   "name": "Gold",
+   "lead": "GLD",
+   "drivers": [
+    "real2y",
+    "dollar"
+   ],
+   "light": "red",
+   "price": 332.44,
+   "ma200": 390.58,
+   "dist200": -0.1489,
+   "why": [
+    "below 200d (-15%)",
+    "50d falling",
+    "real 2y direction against",
+    "dollar against"
+   ],
+   "score": -0.9
+  }
+ ],
+ "watch": [
+  {
+   "name": "SPY vs 200-day",
+   "value": 0.0043,
+   "level": 737.04,
+   "met": true,
+   "text": "reclaim at 737.04",
+   "unit": "pct"
+  },
+  {
+   "name": "QQQ vs 200-day",
+   "value": -0.0112,
+   "level": 688.55,
+   "met": false,
+   "text": "reclaim at 688.55",
+   "unit": "pct"
+  },
+  {
+   "name": "IWM vs 200-day",
+   "value": -0.0439,
+   "level": 280.38,
+   "met": false,
+   "text": "reclaim at 280.38",
+   "unit": "pct"
+  },
+  {
+   "name": "BTC vs 200-day (7-day calendar)",
+   "value": -0.2763,
+   "level": 68323.65,
+   "met": false,
+   "text": "reclaim at 68,324; 100d (earlier signal) at 68,711",
+   "unit": "pct"
+  },
+  {
+   "name": "Real 2y yield, 63-day change",
+   "value": 0.13,
+   "level": "< 0 bp",
+   "met": false,
+   "text": "tailwind when falling; worst bucket above +25bp (now +13bp)",
+   "unit": "pp"
+  },
+  {
+   "name": "Stress composite",
+   "value": -0.3126,
+   "level": "-1.0 panic / -0.5 stress",
+   "met": false,
+   "text": "panic window at -1 sigma; normal above -0.5",
+   "unit": "z"
+  },
+  {
+   "name": "Washout score",
+   "value": 0.0,
+   "level": "4 of 6",
+   "met": false,
+   "text": "none of the six",
+   "unit": "n"
+  },
+  {
+   "name": "Breadth thrust",
+   "value": 0.6866,
+   "level": "Zweig EMA <0.40 then >0.615 in 10d, or 90% up day",
+   "met": true,
+   "text": "last 24-12-2026",
+   "unit": "ratio"
+  },
+  {
+   "name": "30/30 club (last Friday)",
+   "value": null,
+   "level": "VIX>30 and RSI<30",
+   "met": false,
+   "text": "VIX 17.4, RSI 51",
+   "unit": ""
+  },
+  {
+   "name": "Forced selling (havens sold with stocks, 10d)",
+   "value": null,
+   "level": "S&P -4% and 2 of 3 havens down",
+   "met": false,
+   "text": "Gold -1.7%, BTC +4.9%, Long Treasuries -2.3%",
+   "unit": ""
+  },
+  {
+   "name": "Fed pivot priced? (2y minus fed funds)",
+   "value": 0.71,
+   "level": "< 0 = cuts priced",
+   "met": false,
+   "text": "negative = market prices cuts",
+   "unit": "pp"
+  },
+  {
+   "name": "Equities <200d, 10y yield >50/200d, oil <200d",
+   "value": null,
+   "level": "Visser: rare, deflation vs hawkish Fed",
+   "met": false,
+   "text": "",
+   "unit": ""
+  }
+ ],
+ "evidence": [
+  {
+   "signal": "Washout score 4+ of 6",
+   "claim": "Visser: 88% higher 63 sessions later",
+   "horizon": "SPY 63d",
+   "n": 22,
+   "hit": 0.727,
+   "median": 0.0415,
+   "worst": -0.259,
+   "base_hit": 0.706,
+   "base_median": 0.0334,
+   "dates": [
+    "2018-02-05",
+    "2018-12-20",
+    "2020-02-27",
+    "2020-10-30",
+    "2021-12-01",
+    "2022-01-25",
+    "2022-04-26",
+    "2022-06-13",
+    "2022-09-23",
+    "2025-04-04",
+    "2026-03-27",
+    "2026-11-20"
+   ],
+   "verdict": "weak edge"
+  },
+  {
+   "signal": "30/30 club (Fri VIX>30 and RSI<30)",
+   "claim": "Visser: much better than average",
+   "horizon": "SPY 21d",
+   "n": 10,
+   "hit": 0.8,
+   "median": 0.0881,
+   "worst": -0.1168,
+   "base_hit": 0.65,
+   "base_median": 0.0134,
+   "dates": [
+    "2008-10-10",
+    "2009-03-06",
+    "2010-07-02",
+    "2011-08-05",
+    "2018-12-21",
+    "2020-02-28",
+    "2022-09-30",
+    "2025-04-04",
+    "2026-03-27",
+    "2026-11-20"
+   ],
+   "verdict": "holds"
+  },
+  {
+   "signal": "30/30 club while S&P yoy > 0",
+   "claim": "Visser: filter raises returns",
+   "horizon": "SPY 63d",
+   "n": 4,
+   "hit": 1.0,
+   "median": 0.0864,
+   "worst": 0.0272,
+   "base_hit": 0.706,
+   "base_median": 0.0334,
+   "dates": [
+    "2010-07-02",
+    "2011-08-05",
+    "2020-02-28",
+    "2026-03-27",
+    "2026-11-20"
+   ],
+   "verdict": "too few"
+  },
+  {
+   "signal": "Stress composite at -1 sigma (panic window)",
+   "claim": "Visser: windows to start buying",
+   "horizon": "SPY 63d",
+   "n": 25,
+   "hit": 0.72,
+   "median": 0.0559,
+   "worst": -0.259,
+   "base_hit": 0.706,
+   "base_median": 0.0334,
+   "dates": [
+    "2015-07-08",
+    "2015-12-11",
+    "2018-02-08",
+    "2018-10-23",
+    "2018-12-06",
+    "2019-05-31",
+    "2019-08-05",
+    "2020-02-24",
+    "2022-04-26",
+    "2022-09-21",
+    "2025-04-04",
+    "2026-11-19"
+   ],
+   "verdict": "weak edge"
+  },
+  {
+   "signal": "Stress composite at -1 sigma, BTC",
+   "claim": "Visser: major BTC bottoms form in these",
+   "horizon": "BTC 63d",
+   "n": 13,
+   "hit": 0.308,
+   "median": -0.0885,
+   "worst": -0.4441,
+   "base_hit": 0.585,
+   "base_median": 0.0795,
+   "dates": [
+    "2015-07-08",
+    "2015-12-11",
+    "2018-02-08",
+    "2018-10-23",
+    "2018-12-06",
+    "2019-05-31",
+    "2019-08-05",
+    "2020-02-24",
+    "2022-04-26",
+    "2022-09-21",
+    "2025-04-04",
+    "2026-11-19"
+   ],
+   "verdict": "no edge"
+  },
+  {
+   "signal": "SPY+QQQ+IWM all back above 200d after all below",
+   "claim": "Visser: 6/6 higher 6 months later, ~12%",
+   "horizon": "SPY 126d",
+   "n": 21,
+   "hit": 1.0,
+   "median": 0.0896,
+   "worst": 0.0117,
+   "base_hit": 0.751,
+   "base_median": 0.0596,
+   "dates": [
+    "2012-11-28",
+    "2014-10-28",
+    "2016-04-18",
+    "2016-07-01",
+    "2019-02-22",
+    "2019-04-05",
+    "2019-06-18",
+    "2020-06-05",
+    "2023-01-26",
+    "2023-06-02",
+    "2025-06-30",
+    "2026-04-08"
+   ],
+   "verdict": "holds"
+  },
+  {
+   "signal": "Breadth thrust (Zweig or 90% up day, proxy)",
+   "claim": "Visser: 'can't argue with these bottoms'",
+   "horizon": "SPY 126d",
+   "n": 53,
+   "hit": 0.755,
+   "median": 0.0881,
+   "worst": -0.3611,
+   "base_hit": 0.751,
+   "base_median": 0.0596,
+   "dates": [
+    "2020-05-18",
+    "2020-10-05",
+    "2021-03-01",
+    "2022-02-25",
+    "2022-05-04",
+    "2022-09-12",
+    "2023-01-06",
+    "2023-11-02",
+    "2024-08-08",
+    "2025-04-09",
+    "2025-05-27",
+    "2026-12-23"
+   ],
+   "verdict": "weak edge"
+  },
+  {
+   "signal": "BTC back above 200d (after 20+ days below)",
+   "claim": "Visser: 10-11 of 11 higher 120 days later",
+   "horizon": "BTC 120 cal. days",
+   "n": 13,
+   "hit": 0.846,
+   "median": 0.2866,
+   "worst": -0.3536,
+   "base_hit": 0.595,
+   "base_median": 0.0869,
+   "dates": [
+    "2015-10-06",
+    "2019-04-02",
+    "2019-10-26",
+    "2020-01-28",
+    "2020-04-29",
+    "2021-08-09",
+    "2023-01-13",
+    "2023-10-16",
+    "2024-08-23",
+    "2024-09-24",
+    "2025-04-22",
+    "2026-08-19"
+   ],
+   "verdict": "holds"
+  },
+  {
+   "signal": "...same, only after a stress episode (90d)",
+   "claim": "Visser: 11/11 when it follows a liquidity unwind",
+   "horizon": "BTC 120 cal. days",
+   "n": 5,
+   "hit": 1.0,
+   "median": 0.2866,
+   "worst": 0.0735,
+   "base_hit": 0.595,
+   "base_median": 0.0869,
+   "dates": [
+    "2015-10-06",
+    "2019-04-02",
+    "2019-10-26",
+    "2020-04-29",
+    "2025-04-22"
+   ],
+   "verdict": "holds"
+  },
+  {
+   "signal": "BTC back above 100d (after 20+ days below)",
+   "claim": "Visser: the earlier signal, 4-5 of 5",
+   "horizon": "BTC 120 cal. days",
+   "n": 23,
+   "hit": 0.652,
+   "median": 0.2229,
+   "worst": -0.4564,
+   "base_hit": 0.595,
+   "base_median": 0.0869,
+   "dates": [
+    "2021-07-30",
+    "2022-03-22",
+    "2022-09-12",
+    "2022-11-04",
+    "2023-01-11",
+    "2023-10-16",
+    "2024-07-15",
+    "2024-08-23",
+    "2024-09-18",
+    "2025-04-22",
+    "2026-04-16",
+    "2026-08-19"
+   ],
+   "verdict": "weak edge"
+  }
+ ],
+ "real2y_table": [
+  {
+   "bucket": "falling (<0)",
+   "share": 0.441,
+   "SPY": {
+    "median": 0.0455,
+    "hit": 0.773,
+    "n": 2550
+   },
+   "BTC": {
+    "median": 0.1841,
+    "hit": 0.681,
+    "n": 1357
+   },
+   "Gold": {
+    "median": 0.0303,
+    "hit": 0.643,
+    "n": 2513
+   }
+  },
+  {
+   "bucket": "flat (0 to +25bp)",
+   "share": 0.282,
+   "SPY": {
+    "median": 0.0387,
+    "hit": 0.752,
+    "n": 1615
+   },
+   "BTC": {
+    "median": 0.1174,
+    "hit": 0.625,
+    "n": 800
+   },
+   "Gold": {
+    "median": 0.0191,
+    "hit": 0.591,
+    "n": 1565
+   }
+  },
+  {
+   "bucket": "rising (>+25bp)",
+   "share": 0.266,
+   "SPY": {
+    "median": 0.0096,
+    "hit": 0.553,
+    "n": 1490
+   },
+   "BTC": {
+    "median": -0.0892,
+    "hit": 0.397,
+    "n": 867
+   },
+   "Gold": {
+    "median": 0.0194,
+    "hit": 0.6,
+    "n": 1419
+   }
+  }
+ ],
+ "phase_table": [
+  {
+   "phase": "UPTREND",
+   "days": 1859,
+   "episodes": 35,
+   "spy_median": 0.0262,
+   "spy_hit": 0.663,
+   "btc_median": 0.0907,
+   "btc_hit": 0.585
+  },
+  {
+   "phase": "WEAKENING",
+   "days": 712,
+   "episodes": 62,
+   "spy_median": 0.0497,
+   "spy_hit": 0.775,
+   "btc_median": 0.047,
+   "btc_hit": 0.544
+  },
+  {
+   "phase": "BREAKDOWN",
+   "days": 123,
+   "episodes": 19,
+   "spy_median": 0.0411,
+   "spy_hit": 0.623,
+   "btc_median": 0.2742,
+   "btc_hit": 0.686
+  },
+  {
+   "phase": "LIQUIDATION",
+   "days": 468,
+   "episodes": 41,
+   "spy_median": 0.0516,
+   "spy_hit": 0.677,
+   "btc_median": 0.0635,
+   "btc_hit": 0.549
+  },
+  {
+   "phase": "STABILISING",
+   "days": 1136,
+   "episodes": 42,
+   "spy_median": 0.0454,
+   "spy_hit": 0.683,
+   "btc_median": 0.0966,
+   "btc_hit": 0.646
+  },
+  {
+   "phase": "RECOVERY",
+   "days": 1285,
+   "episodes": 26,
+   "spy_median": 0.034,
+   "spy_hit": 0.795,
+   "btc_median": 0.0477,
+   "btc_hit": 0.548
+  }
+ ],
+ "quad_table": [
+  {
+   "quad": "Goldilocks",
+   "days": 761,
+   "SPY": 0.0333,
+   "BTC": 0.2526,
+   "Gold": 0.0392,
+   "TLT": -0.0092
+  },
+  {
+   "quad": "Reflation",
+   "days": 1678,
+   "SPY": 0.041,
+   "BTC": 0.0547,
+   "Gold": 0.0135,
+   "TLT": -0.0046
+  },
+  {
+   "quad": "Stagflation",
+   "days": 1224,
+   "SPY": 0.0183,
+   "BTC": -0.0201,
+   "Gold": 0.0129,
+   "TLT": 0.0115
+  },
+  {
+   "quad": "Deflation",
+   "days": 1804,
+   "SPY": 0.0394,
+   "BTC": 0.1318,
+   "Gold": 0.0362,
+   "TLT": -0.0029
+  }
+ ],
+ "fiscal_note": "",
+ "geo": {
+  "_README": "Geopolitics ledger for macro_regime.py (section 2b of macro.html and the 'geo' block of macro_status.json). Hand-maintained from sourced outlooks; the engine only reads and renders it, it never scores it into the regime, phase or posture. Each 'checks' row says what was verified and where. 'bags' and 'plan_hooks' are Claude's mapping to Sander's book, labelled as such. Update by adding a new source block and editing calendar/themes; keep dates ISO. approx=true means a window or an estimate.",
+  "updated": "2026-12-20",
+  "source": {
+   "author": "Mikkel Rosenvold",
+   "title": "2027 geopolitical outlook, with a scorecard of his 2026 calls",
+   "framework": "Bipolar Plus: two countries trying to be poles, both at or past their structural peak, more room for everyone else",
+   "pasted": "2026-12-20",
+   "written": "Undated. Based on a live session on Wednesday (16-12) and cites events up to Thursday 17-12.",
+   "note": "Pasted text only; the 10 charts are not included (titles only). Single author, his own framework. He says he will score all eight calls publicly in December 2027."
+  },
+  "record": {
+   "tally": "3 held, 1 early, 1 missed entirely",
+   "items": [
+    {
+     "call": "China-US rivalry takes centre stage",
+     "result": "held",
+     "detail": "Trump and Xi met four times (Beijing, Washington, Shenzhen, Miami); trade kept shrinking anyway"
+    },
+    {
+     "call": "2026 is the last chance for Europe's governing parties",
+     "result": "held",
+     "detail": "Spain voted Sanchez out on 29-11"
+    },
+    {
+     "call": "Harder US line in Latin America",
+     "result": "held",
+     "detail": "Venezuela, then a year of pressure on Cuba"
+    },
+    {
+     "call": "\"Be prepared for peace in Ukraine\"",
+     "result": "early",
+     "detail": "Holiday truces and a prisoner exchange, no settlement"
+    },
+    {
+     "call": "No Iran war (judged too costly for Trump)",
+     "result": "missed",
+     "detail": "Cost judgement was right, forecast that he would stay out was wrong"
+    }
+   ],
+   "lesson": "Structure says what is possible and what it costs; the few people in charge decide, and misjudge. So read each theme as two layers: what the structure allows, then what the actors are likely to do. The second layer is the weaker one."
+  },
+  "calendar": [
+   {
+    "date": "2027-01-03",
+    "when": "Sun 03-01",
+    "event": "New Congress: Democrats hold the House and the Senate",
+    "touches": "all bags",
+    "note": "Nothing passes on Republican votes alone; debt limit, tariff authority and Iran war powers become bargaining items (outlook). Democratic control of both chambers confirmed by news."
+   },
+   {
+    "date": "2027-01-10",
+    "when": "Sun 10-01",
+    "event": "US-China trade truce expires",
+    "touches": "AI semis + memory, Elon bag",
+    "note": "Both sides said on 17-12 they would work to extend; no signed extension found as of 20-12. Suspended: China's 24-point tariff and six export-control notices (rare earths, batteries); US affiliates rule, port fees and the AI-chip remote-access rule. First session after the deadline is Mon 11-01 = MU-SWAP leg C2 (truce stop: no official extension by Fri 08-01 moves C2 to Tue 19-01)."
+   },
+   {
+    "date": "2027-02-15",
+    "when": "Feb-Mar",
+    "approx": true,
+    "event": "Debt limit reached ($41.1tn); extraordinary measures start",
+    "touches": "BTC bag, SOL, rates",
+    "note": "Contact estimates: Feb-Mar (Bipartisan Policy Center), Feb (NTU). The X-date, when bills cannot be paid, is later: Aug-Dec 2027 (BPC); BofA central Nov, risk as early as Aug. The outlook's 'binds between late winter and mid-summer' is the contact date, not the default date."
+   },
+   {
+    "date": "2027-03-04",
+    "when": "Thu 04-03",
+    "event": "France: Cour de cassation hears Le Pen's appeal",
+    "touches": "EU risk premium, EUR",
+    "note": "NOT in the outlook. Ruling about four weeks later, likely 2-3 weeks before round 1. Upheld: conviction final. Overturned: retrial; one source says the first-instance ban would apply again. She can also withdraw the appeal. Her eligibility for 2027 was restored on appeal in July."
+   },
+   {
+    "date": "2027-03-15",
+    "when": "March",
+    "approx": true,
+    "event": "Estonia votes (first of the 2027 European calendar)",
+    "touches": "",
+    "note": "Outlook calendar: Estonia (Mar), France (18-04, 02-05), Greece (by Jul), Poland (by Nov), Italy (by Dec), five German state elections."
+   },
+   {
+    "date": "2027-04-01",
+    "when": "early April",
+    "approx": true,
+    "event": "Cour de cassation ruling on Le Pen",
+    "touches": "EU risk premium, EUR",
+    "note": "Court said 'by early April at the latest'; timetable can still move."
+   },
+   {
+    "date": "2027-04-18",
+    "when": "Sun 18-04",
+    "event": "France presidential election, round 1",
+    "touches": "EU risk premium, EUR",
+    "note": "French 10y spread to Bunds was 147bp in October (outlook, not verified). The variable he watches first: does the right settle on one candidate (Lisnard)."
+   },
+   {
+    "date": "2027-05-02",
+    "when": "Sun 02-05",
+    "event": "France presidential runoff",
+    "touches": "EU risk premium, EUR",
+    "note": "Le Pen leads round 1 on about a third of the vote; runoff polls split (Odoxa Lisnard 53, Elabe 50.5, IFOP Le Pen 51-49, per outlook)."
+   },
+   {
+    "date": "2027-08-15",
+    "when": "Aug-Dec",
+    "approx": true,
+    "event": "Debt-limit X-date window",
+    "touches": "BTC bag, SOL, rates",
+    "note": "BPC: Aug-Dec 2027. A summer-recess X-date (Aug) is the awkward case (BofA)."
+   },
+   {
+    "date": "2027-09-01",
+    "when": "H2 2027",
+    "approx": true,
+    "event": "Container freight rates expected to fall as Suez capacity meets new ships",
+    "touches": "goods disinflation (Europe)",
+    "note": "Analyst expectation quoted by the outlook, not verified. Hapag-Lloyd targets a full Suez return in Q1 2027 (CEO, 01-12)."
+   },
+   {
+    "date": "2027-10-15",
+    "when": "autumn",
+    "approx": true,
+    "event": "Xi expected to secure another term",
+    "touches": "Taiwan, AI semis + memory",
+    "note": "Outlook's reason for no Taiwan gamble before then. Base case: grey-zone pressure, no war."
+   }
+  ],
+  "themes": [
+   {
+    "id": "us-china",
+    "name": "US-China: warmer tone, deeper decoupling",
+    "state": "China was 16.3% of US goods trade in 2017, 7.4% in 2025, 6.6% in Jan-Oct 2026. Taiwan out-shipped mainland China to the US in the first seven months. Four leader meetings and a truce did not slow it. Monthly share did rise 5.5% (Feb) to 7.7% (Oct).",
+    "call": "Short truces rolled over at each summit; each side works on the other's strongest card (rare earths for China, chips for the US). The trade share keeps falling.",
+    "structure": "Every measure is suspended, none withdrawn, so planners must assume they return. Washington moves tariffs onto Section 301 (20% proposed on China; 6 of the 14 economies in the action are Southeast Asian).",
+    "actors": "Trump loses Congress and wants signatures abroad. Beijing reportedly floated $1tn of US investment against just over $3bn of Chinese FDI actually completed last year.",
+    "breaks_if": "The monthly China share keeps rising through 2027, or a summit turns suspensions into withdrawals."
+   },
+   {
+    "id": "iran",
+    "name": "Iran: the war that fizzled",
+    "state": "Last direct US-Iran exchange 14-09. Shipping attacks fell from about 1.5 to 0.6 a day after mid-September. SPR 267mb on 04-12, lowest since 1982 (verified). Republicans lost both chambers.",
+    "call": "No attack planned, no deal in sight: gradual improvement without a formal end; blockade and Hormuz restrictions erode. Crude heals faster than refined products, so diesel stays expensive well into the year.",
+    "structure": "The US blockade drained the IRGC's cash faster than extortion refilled it; the US bill at home came due (diesel record $6.53 in September, not verified).",
+    "actors": "Tehran sees a weaker US president from 03-01 and waits; Trump has no appetite for a new round.",
+    "breaks_if": "No Iran-specific condition given. His general one: a pole agrees to underwrite a settlement."
+   },
+   {
+    "id": "suez",
+    "name": "Suez: the reopening nobody noticed (template for Hormuz)",
+    "state": "Weekly container crossings about 35 to 92 (not verified). Maersk and Hapag-Lloyd are returning services one by one (verified); Hapag targets a full return in Q1. Shanghai-Rotterdam $4,244 per container on 10-12, double February (not verified). Gulf-China supertanker rate down about 70% from the October peak (not verified).",
+    "call": "A waterway closed by a grey-zone actor reopens service by service, with no signing ceremony. Rates fall in H2 2027 once the queues clear: goods disinflation for Europe, with a delay.",
+    "structure": "The Houthis' July blockade targets only Saudi-linked ships, so others pass. It rests on one actor's choice and can be reversed at will; half of October's container transits ran with tracking off.",
+    "actors": "Houthis dial it up or down below the threshold of war.",
+    "breaks_if": "Not stated."
+   },
+   {
+    "id": "ukraine",
+    "name": "Ukraine: momentum without substance",
+    "state": "Nine days of ceasefire over the holidays; an exchange of more than 3,400 prisoners this week. An Article 5-style guarantee is on the table (Kushner) with Europeans in the room. Russia still wants all of Donbas; Kyiv refuses; Putin calls foreign troops a 'continuation of war'.",
+    "call": "More local truces, exchanges and talks; no real ceasefire. A real ceasefire looks like 2028, held with low confidence after being a year early.",
+    "structure": "The border is solvable (territory can be divided); the guarantee is the hard part because it needs a power able to enforce it. A Democratic Congress narrows what Trump can offer Moscow on sanctions. Beijing has leverage (Shahed engine and radio-module export licensing on 18-11) but has not used it to force a settlement.",
+    "actors": "Neither pole underwrites a deal.",
+    "breaks_if": "US forces inside a Ukraine guarantee, or Beijing forcing Moscow's hand."
+   },
+   {
+    "id": "europe",
+    "name": "Europe: an election year that peaks in Paris",
+    "state": "Spain 29-11: PP 132 + Vox 52 = 184 against 176 needed; PSOE 116 (verified). Final polls had the right at about 189. French 10y spread 147bp in October, close to the euro-crisis monthly peak; Spain about 57bp (not verified). Le Pen leads round 1 on about a third; Lisnard polls level with her in a runoff but needs the right and centre united behind him to reach it.",
+    "call": "Europe votes right and markets cope. Le Pen remains the favourite; the fallout of her winning is overstated because the risk is already in the spread and an RN president would govern inside the same Brussels rules.",
+    "structure": "Centre-right parties needing the national-conservative right, inside a fiscal framework set in Brussels.",
+    "actors": "Whether the right settles on one candidate decides whether the runoff is a contest.",
+    "breaks_if": "Not stated. Missing from the outlook: the Cour de cassation hearing on 04-03 and ruling in early April can change who is on the ballot (see calendar)."
+   },
+   {
+    "id": "us-politics",
+    "name": "Trump's last two years and the Cuba prize",
+    "state": "From 03-01 nothing passes on Republican votes alone; what remains is executive orders, vetoes and foreign policy. The debt limit is the first test. Cuba: terror list and oil embargo in January, Raul Castro indicted in May; reported military plans await sign-off (per The Atlantic, not verified); Trump 'not thinking about it quite yet'.",
+    "call": "Trump goes abroad for a legacy: Cuba first (Venezuela was the warm-up: remove the leadership, keep the system), signatures with Putin and Xi second. Market impact of Cuba small; signal about how the last two years are run is large.",
+    "structure": "Democrats will want a price for the debt limit: health-care subsidies, limits on tariff authority, Iran war powers.",
+    "actors": "A president who cannot legislate is a motivated seller toward Putin and Xi, and both know it.",
+    "breaks_if": "Not stated."
+   },
+   {
+    "id": "fiscal",
+    "name": "The Ferguson limit (call 5)",
+    "state": "Outlook figures, not verified: US net interest $1,142bn against $917bn for the military in fiscal 2026; his own estimate puts China's interest bill at 2.5-3x its defence budget (IMF augmented debt).",
+    "call": "A great power that spends more on interest than on defence does not stay great for long; neither pole can underwrite a new world order, and the debt-limit fight makes it visible.",
+    "structure": "Interest burden limits what either pole can pay for.",
+    "actors": "n/a",
+    "breaks_if": "The US gets through the debt-limit fight with borrowing costs unchanged against its peers."
+   },
+   {
+    "id": "ai-taiwan",
+    "name": "AI as the front line, and Taiwan (call 8)",
+    "state": "US about three quarters of global AI supercomputing, China about 15% (not verified). Governments end up choosing an AI stack the way they choose an arms supplier. Thinnest part of the outlook: two sentences, and the part that bears most on the book.",
+    "call": "Taiwan base case: grey-zone pressure, no war; Xi secures another term in the autumn and has little reason to gamble before then.",
+    "structure": "Capacity this concentrated makes chips the US's strongest card and rare earths China's.",
+    "actors": "Xi's autumn term.",
+    "breaks_if": "Not stated."
+   }
+  ],
+  "calls": [
+   {
+    "n": 1,
+    "call": "Bipolar Plus hardens: US-China stays the dominant relationship; trade share keeps falling; third countries pushed to pick a supply chain, Southeast Asia first.",
+    "confidence": "not stated"
+   },
+   {
+    "n": 2,
+    "call": "Two wars fizzle and neither ends formally (Iran: both can wait; Ukraine: nobody underwrites the guarantee).",
+    "confidence": "Ukraine ceasefire = 2028, low confidence"
+   },
+   {
+    "n": 3,
+    "call": "Europe votes right, markets cope; France is the stress test.",
+    "confidence": "not stated"
+   },
+   {
+    "n": 4,
+    "call": "Trump goes abroad for his legacy: Cuba first, signatures with Putin and Xi second.",
+    "confidence": "not stated"
+   },
+   {
+    "n": 5,
+    "call": "The Ferguson limit starts to bind (interest above defence).",
+    "confidence": "not stated"
+   },
+   {
+    "n": 6,
+    "call": "Bamboo states get paid: Russia bends to whichever pole offers more (strains NATO); Pakistan, Turkey and the Gulf sell mediation.",
+    "confidence": "not stated"
+   },
+   {
+    "n": 7,
+    "call": "The drone grey zone widens (Red Sea, Hormuz, the Russian drone that landed in eastern Poland in November).",
+    "confidence": "not stated"
+   },
+   {
+    "n": 8,
+    "call": "AI is the front line: governments choose an AI stack like an arms supplier.",
+    "confidence": "not stated"
+   }
+  ],
+  "bags": [
+   {
+    "name": "Elon bag",
+    "touch": "direct",
+    "text": "The truce suspends six Chinese export-control notices on rare earths and batteries (outlook). Those inputs feed Megapack cells and motors (my reading); the Energy ledger test 'cell supply' covers it. Section 301 tariffs and China FSD approval sit here as well. Diesel staying high is mildly supportive of the EV story (my reading, not in the outlook).",
+    "dates": [
+     "10-01 truce expiry"
+    ]
+   },
+   {
+    "name": "AI semis + memory",
+    "touch": "direct",
+    "text": "The AI-chip remote-access rule is suspended only until 10-01 (news, 10-12). The outlook calls chips the US's strongest card and puts about three quarters of AI supercomputing in the US; Taiwan base case is no war. The Section 301 action covers six Southeast Asian economies (assembly and test hubs, my reading). Most exposed bag to a lapse; structure favours the US stack, headline risk runs both ways.",
+    "dates": [
+     "10-01 truce expiry",
+     "autumn: Xi term"
+    ]
+   },
+   {
+    "name": "BTC bag",
+    "touch": "indirect",
+    "text": "The outlook has no crypto call. The channel is liquidity and real yields: the debt-limit fight moves Treasury cash, and the Ferguson-limit call argues for a structurally heavier interest burden. The engine already tracks real 2y (KPI row) and Fed net liquidity (growth x inflation card).",
+    "dates": [
+     "Feb-Mar debt-limit contact",
+     "Aug-Dec X-date window"
+    ]
+   },
+   {
+    "name": "SOL",
+    "touch": "indirect",
+    "text": "Same channel as BTC. No SOL-specific item.",
+    "dates": [
+     "Feb-Mar debt-limit contact"
+    ]
+   },
+   {
+    "name": "Big tech",
+    "touch": "indirect",
+    "text": "No call. Limits on tariff authority are on the Democrats' list for the debt-limit price (outlook), relevant to import-heavy names. The AI-stack call supports the platforms (my reading).",
+    "dates": [
+     "Feb-Mar debt-limit contact"
+    ]
+   },
+   {
+    "name": "Gold",
+    "touch": "none",
+    "text": "Not mentioned. Closest themes: the interest burden and bamboo states selling alignment (my reading). No dated item.",
+    "dates": []
+   }
+  ],
+  "checks": [
+   {
+    "claim": "Truce runs to 10 January; Miami dinner on 15-12 ended without an extension",
+    "status": "confirmed",
+    "note": "Truce date and the dinner (fourth Trump-Xi meeting this year) confirmed. On 17-12 China and the US said they would work to extend; Trump had said 10-12 'we'll extend it'. No signed text found.",
+    "src": "Korea Times 17-12; Al Jazeera 10-12"
+   },
+   {
+    "claim": "Which measures the truce suspends",
+    "status": "added",
+    "note": "News adds that the AI-chip remote-access rule is suspended through 10-01 and that internal opposition to an extension is growing (10-12). Not in the outlook.",
+    "src": "roic.ai 10-12"
+   },
+   {
+    "claim": "SPR 267mb on 4 December, lowest since 1982",
+    "status": "confirmed",
+    "note": "267.1 million barrels, week to 04-12.",
+    "src": "engine.online 11-12"
+   },
+   {
+    "claim": "Spain: PP 132, Vox 52, right 184 against 176",
+    "status": "confirmed",
+    "note": "PSOE 116. Also confirmed: Sanchez conceded.",
+    "src": "Gulf News; Xinhua 30-11"
+   },
+   {
+    "claim": "Le Pen remains the favourite and the first-round leader",
+    "status": "partly",
+    "note": "Eligible since the July appeal, but the Cour de cassation hears her appeal on 04-03 with a ruling about four weeks later. The outlook does not mention it.",
+    "src": "Reuters via ThePrint 17-12; Al Jazeera 17-12"
+   },
+   {
+    "claim": "Suez return: Maersk and Hapag-Lloyd back one service at a time; full return in Q1",
+    "status": "confirmed",
+    "note": "Hapag CEO 01-12: full return in Q1 2027. More Gemini services return between December and January. Weekly crossing counts and rates not verified.",
+    "src": "Hurriyet Daily News 01-12; gCaptain 16-11"
+   },
+   {
+    "claim": "Debt limit binds between late winter and mid-summer",
+    "status": "partly",
+    "note": "Limit ($41.1tn) contact is Feb-Mar (BPC) or Feb (NTU). The X-date is Aug-Dec 2027. 'Binds' is true of contact, not of default risk.",
+    "src": "stockanalysis.com 18-11 (BPC); NTU; Fortune 09-11 (BofA)"
+   },
+   {
+    "claim": "Arithmetic",
+    "status": "confirmed",
+    "note": "6.6% / 1.1% = 6x (his 'six times more entangled'); 132 + 52 = 184; 1,142 / 917 = 1.25.",
+    "src": "recomputed"
+   },
+   {
+    "claim": "China trade share series, Taiwan out-shipping China, Section 301 20% proposal, net interest vs defence, China interest 2.5-3x, freight and tanker rates, Suez crossing counts, French spread and runoff polls, Cuba details, diesel $6.53, Shahed export licensing",
+    "status": "not verified",
+    "note": "Author's figures. Treat as his claims, not checked facts.",
+    "src": "outlook only"
+   }
+  ],
+  "plan_hooks": [
+   {
+    "id": "rules",
+    "text": "No rule changes. Geo items are information; R6, R7 and the non-action default stand. A geo event becomes an action only through an existing rule (R2 margin, R6 macro phase)."
+   },
+   {
+    "id": "c2-truce",
+    "text": "Applied 20-12 (Sander): MU-SWAP leg C2 (sell 3 TSLA, buy 1 MU, Mon 11-01) is the first session after the truce deadline (Sun 10-01), and both names are exposed to a lapse. If no official extension has been announced by the Fri 08-01 close, C2 moves to Tue 19-01 (Mon 18-01 is a US holiday). One move per leg in total (this stop or R6). No other leg changes."
+   },
+   {
+    "id": "t1",
+    "text": "T1 (Mon 04-01, placed Sun 03-01) falls the day after the new Congress convenes and six days before the truce deadline. No geo link."
+   },
+   {
+    "id": "energy",
+    "text": "Energy ledger: the 'cell supply' test now has a dated trigger (the six export-control notices on rare earths and batteries stay suspended or not on 10-01). The Friday sweep already checks cell supply; its prompt is unchanged."
+   },
+   {
+    "id": "watchboard",
+    "text": "Watchboard events: 03-01, 10-01, 04-03, 18-04, 02-05 added. Debt-limit contact has no date yet, so it lives on this page only."
+   },
+   {
+    "id": "feeds",
+    "text": "macro_status.json now carries 'geo' with the next dated event. The Saturday weekly review already reads that file; the market-open bulletin does not."
+   }
+  ],
+  "not_covered": [
+   "No crypto, gold, oil-price or rates-path call; no single stock.",
+   "No probabilities except one 'low confidence' (Ukraine ceasefire 2028).",
+   "No dates for Section 301 finalisation, Cuba action, or a Putin or Xi signing.",
+   "AI and Taiwan, the part that bears most on the book, get two sentences."
+  ],
+  "limits": [
+   "One author, one framework, a 3-of-5 record on his own scoring; the miss (Iran) was the largest market event of his year.",
+   "Not testable on price history the way the engine's other rules are, so it is shown as dated events and tripwires, never scored into regime, phase or posture."
+  ],
+  "next": {
+   "date": "2027-01-03",
+   "event": "New Congress: Democrats hold the House and the Senate",
+   "days": 7
+  }
+ },
+ "korea": {
+  "claim": {
+   "who": "Steno Research",
+   "date": "chart with September 2026 exports (+83.5% y/y), passed on 23-12-2026",
+   "claim": "Korea is a coincident indicator for semiconductor stocks; value gap above 100% (fair value more than 2x current).",
+   "check": "Checked 23-12: the 'more than 2x' comes from how the two axes are scaled. A fit on the same data gives a smaller number, the ETF has tended to move about 3 months before exports, and the gap has not predicted SMH returns out of sample. Use it to watch export momentum, not as a price target."
+  },
+  "latest_print": {
+   "period": "1-20 December 2026",
+   "released": "2026-12-21",
+   "total_yoy": 83.5,
+   "chips_yoy": 237.3,
+   "chips_usd_bn": 39.28,
+   "chips_share": 49.8
+  },
+  "next_release": {
+   "date": "2027-01-01",
+   "what": "December full month"
+  },
+  "overdue": false,
+  "month": "2026-11",
+  "exports_yoy": 100.2,
+  "exports_chg3m": 0.2169717741284758,
+  "smh": 448.6499938964844,
+  "smh_date": "2026-12-24",
+  "smh_yoy": 23.197950779523513,
+  "smh_off_high": -0.3292819483803022,
+  "fit": {
+   "slope": 0.8833227654585668,
+   "intercept": 26.207448196298863,
+   "r2": 0.32716207681762505,
+   "sd": 27.311930492775396,
+   "from": "2015-01",
+   "to": "2026-11",
+   "max_exports_before_2026": 44.271360028147086
+  },
+  "reads": [
+   {
+    "exports_yoy": 100.2,
+    "fitted_smh_yoy": 114.71638929524727,
+    "price": 781.9327037280484,
+    "gap": 0.7428568246196416,
+    "gap_low": 0.5211653896569519,
+    "gap_high": 0.9645482595823314,
+    "label": "full month 2026-11"
+   },
+   {
+    "exports_yoy": 83.5,
+    "fitted_smh_yoy": 99.9648991120892,
+    "price": 728.2121999472507,
+    "gap": 0.6231187113651646,
+    "gap_low": 0.4014272764024749,
+    "gap_high": 0.8448101463278548,
+    "label": "1-20 December 2026"
+   }
+  ],
+  "lead": [
+   {
+    "lead": 0,
+    "corr": 0.5719808360580142
+   },
+   {
+    "lead": 3,
+    "corr": 0.7331946374408108
+   },
+   {
+    "lead": 6,
+    "corr": 0.6480445484015211
+   }
+  ],
+  "test": [
+   {
+    "months": 3,
+    "n": 105,
+    "corr": -0.028513955473464827,
+    "n_big": 22,
+    "median_big": 0.06467113248068734,
+    "up_big": 0.7272727272727273,
+    "median_all": 0.06801035484294249,
+    "up_all": 0.6952380952380952
+   },
+   {
+    "months": 6,
+    "n": 102,
+    "corr": 0.023867527696111845,
+    "n_big": 21,
+    "median_big": 0.26237398998808037,
+    "up_big": 0.7142857142857143,
+    "median_all": 0.15012747159553053,
+    "up_all": 0.7352941176470589
+   },
+   {
+    "months": 12,
+    "n": 96,
+    "corr": 0.11440643401189149,
+    "n_big": 21,
+    "median_big": 0.468660776364473,
+    "up_big": 0.9047619047619048,
+    "median_all": 0.4166680177185067,
+    "up_all": 0.8125
+   }
+  ],
+  "path": [
+   {
+    "month": "2026-12",
+    "exports_yoy": 86.68115981981188
+   },
+   {
+    "month": "2027-01",
+    "exports_yoy": 71.15824297206616
+   },
+   {
+    "month": "2027-02",
+    "exports_yoy": 66.0110884958686
+   },
+   {
+    "month": "2027-03",
+    "exports_yoy": 43.78490302751321
+   },
+   {
+    "month": "2027-04",
+    "exports_yoy": 42.58197165029518
+   },
+   {
+    "month": "2027-05",
+    "exports_yoy": 38.59616330656481
+   },
+   {
+    "month": "2027-06",
+    "exports_yoy": 21.737560746657714
+   },
+   {
+    "month": "2027-07",
+    "exports_yoy": 24.346146911441345
+   },
+   {
+    "month": "2027-08",
+    "exports_yoy": 21.69717741284758
+   },
+   {
+    "month": "2027-09",
+    "exports_yoy": 4.4355943800677755
+   },
+   {
+    "month": "2027-10",
+    "exports_yoy": 5.144880649708994
+   },
+   {
+    "month": "2027-11",
+    "exports_yoy": 0.0
+   }
+  ]
+ },
+ "health_bad": []
+}

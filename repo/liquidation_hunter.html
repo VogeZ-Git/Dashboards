@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquidation Hunter</title>
+<style>
+:root{
+  --bg:#0a0d12; --bg2:#0f141b; --panel:#121923; --panel2:#171f2b; --line:#232e3d;
+  --txt:#dfe7f1; --dim:#8695a8; --dim2:#5d6b7d;
+  --grn:#2ecc71; --grn2:#0f3d26; --red:#ff4d5e; --red2:#3d1218;
+  --yel:#ffc93c; --blu:#4da3ff; --pur:#a97bff; --cyan:#3fe0d0;
+  --mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:var(--mono);font-size:13px}
+body{padding:0 0 60px}
+a{color:var(--blu)}
+.wrap{max-width:1680px;margin:0 auto;padding:0 16px}
+
+/* ---------- top bar ---------- */
+header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,#0a0d12 70%,rgba(10,13,18,.85));border-bottom:1px solid var(--line);padding:10px 0 8px}
+.hdr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--cyan);white-space:nowrap}
+.brand b{color:var(--txt)}
+.tickers{display:flex;gap:10px;flex-wrap:wrap;flex:1;min-width:280px}
+.tk{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 9px;min-width:104px}
+.tk .k{font-size:9.5px;letter-spacing:.09em;color:var(--dim2);text-transform:uppercase}
+.tk .v{font-size:14px;font-weight:600;margin-top:1px;font-variant-numeric:tabular-nums}
+.tk .s{font-size:9.5px;color:var(--dim)}
+.pos{color:var(--grn)} .neg{color:var(--red)} .neu{color:var(--yel)}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 11px;font-family:var(--mono);font-size:11.5px;cursor:pointer}
+.btn:hover{border-color:var(--blu);color:#fff}
+.btn.on{background:#10304d;border-color:var(--blu);color:#fff}
+.btn.sm{padding:3px 7px;font-size:10.5px}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:1fr 388px;gap:14px;margin-top:14px}
+@media(max-width:1180px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.card>h3{margin:0;padding:8px 12px;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);background:var(--bg2);display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.card>h3 .rt{color:var(--dim2);letter-spacing:.04em;text-transform:none;font-weight:400}
+.pad{padding:12px}
+
+/* ---------- chart ---------- */
+#chartwrap{position:relative;background:#080b10}
+#chart{display:block;width:100%;height:520px}
+#tip{position:absolute;pointer-events:none;background:rgba(8,11,16,.96);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:11px;line-height:1.55;display:none;z-index:5;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.6)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:7px 12px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim);background:var(--bg2)}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+/* ---------- verdict ---------- */
+#verdict{padding:14px;border-radius:9px;border:1px solid var(--line);text-align:center;margin-bottom:12px}
+#verdict .big{font-size:30px;font-weight:800;letter-spacing:.06em;line-height:1}
+#verdict .sub{font-size:11px;color:var(--dim);margin-top:6px}
+.v-go{background:linear-gradient(180deg,#0f3d26,#0c2a1b);border-color:#1f7a4d!important}
+.v-go .big{color:var(--grn)}
+.v-wait{background:linear-gradient(180deg,#3a3010,#241e0a);border-color:#7a6320!important}
+.v-wait .big{color:var(--yel)}
+.v-no{background:linear-gradient(180deg,#3d1218,#270c10);border-color:#7a2530!important}
+.v-no .big{color:var(--red)}
+
+/* ---------- gates ---------- */
+.gate{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed #1c2532;font-size:11.5px}
+.gate:last-child{border-bottom:0}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:4px}
+.d-ok{background:var(--grn);box-shadow:0 0 7px #2ecc7188}
+.d-no{background:var(--red);box-shadow:0 0 7px #ff4d5e88}
+.d-mid{background:var(--yel);box-shadow:0 0 7px #ffc93c88}
+.gate .gt{flex:1}
+.gate .gv{color:var(--dim);font-size:10.5px;margin-top:1px}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);text-align:right;padding:5px 6px;border-bottom:1px solid var(--line);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px;border-bottom:1px solid #18202b;font-size:11.5px;text-align:right}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:#0f1d16}
+.copy{cursor:pointer;border-bottom:1px dotted var(--dim2)}
+.copy:hover{color:var(--cyan);border-color:var(--cyan)}
+
+/* ---------- misc ---------- */
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #1c2532;font-size:11.5px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--dim)}
+.kv .v{font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:10.5px;color:var(--dim2);line-height:1.6}
+.warn{background:#2a1a08;border:1px solid #6b4413;color:#ffcf8a;border-radius:7px;padding:9px 11px;font-size:11px;line-height:1.6;margin-bottom:12px}
+.err{background:#2a0c11;border:1px solid #7a2530;color:#ff9aa5}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:8px 12px;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);user-select:none}
+summary:hover{color:var(--txt)}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:11px;padding:4px 12px 14px}
+label.f{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim2);margin-bottom:3px}
+input[type=number],select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:5px;padding:5px 7px;font-family:var(--mono);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--blu)}
+.rowv{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
+.feeds{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 12px}
+.feed{font-size:10px;border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:var(--dim)}
+.feed.ok{border-color:#1f7a4d;color:var(--grn)}
+.feed.bad{border-color:#7a2530;color:var(--red)}
+.clist div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #1c2532;font-size:11px;cursor:pointer}
+.clist div:hover{color:var(--cyan)}
+.clist div.sel{color:var(--cyan);font-weight:700}
+.bar{height:5px;border-radius:3px;background:#1c2532;overflow:hidden;margin-top:3px}
+.bar>i{display:block;height:100%}
+#liqtape{max-height:150px;overflow:auto;font-size:10.5px;line-height:1.75}
+#liqtape .l{color:var(--red)} #liqtape .s{color:var(--grn)}
+.mini{font-size:10px;color:var(--dim2)}
+.dz{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.dz{grid-template-columns:1fr}}
+.dzc{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:var(--bg2)}
+.dzc.sel{border-color:var(--cyan)}
+.dzc h4{margin:0 0 2px;font-size:12px;cursor:pointer;color:var(--txt)}
+.dzc h4:hover{color:var(--cyan)}
+.dzc tr.side td{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;padding-top:9px}
+</style>
+</head>
+<body>
+<header><div class="wrap hdr">
+  <div class="brand">LIQUIDATION&nbsp;<b>HUNTER</b></div>
+  <div class="tickers" id="tickers"></div>
+  <button class="btn" id="btnRefresh">↻ Refresh</button>
+  <button class="btn on" id="btnAuto">Auto 60s</button>
+</div></header>
+
+<div class="wrap">
+  <div id="banner"></div>
+  <div class="card" style="margin-top:14px">
+    <h3>DCA zones — liquidation levels per timeframe <span class="rt">click a column title to draw it on the chart · click a price to copy</span></h3>
+    <div class="pad">
+      <div class="dz" id="zones"><div class="mini">loading levels…</div></div>
+      <div class="note" style="margin-top:10px">
+        Levels are fixed at the start of each day, week (Monday) and month, in UTC. Split the tranche evenly over them; buy or sell whatever is unfilled at market when the period ends.<br>
+        <b style="color:#ffcf8a">Tested on 2021–2026: price reached these levels about as often as random prices the same distance away, and they saved nothing measurable.
+        They are a consistent way to set limits, not a forecast.</b> In a strong move away from you, the unfilled rest gets a much worse price.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Liquidation heatmap — reconstructed <span class="rt" id="chartMeta"></span></h3>
+    <div id="chartwrap"><canvas id="chart"></canvas><div id="tip"></div></div>
+    <div class="legend">
+      <span><i class="sw" style="background:linear-gradient(90deg,#1b2a3a,#2d6cae,#4da3ff)"></i>long-liq density (below price)</span>
+      <span><i class="sw" style="background:linear-gradient(90deg,#3a2a1b,#ae6c2d,#ffc93c)"></i>short-liq density (above price)</span>
+      <span><i class="sw" style="background:#2ecc71"></i>buy zone</span>
+      <span><i class="sw" style="background:#ff4d5e"></i>sell zone</span>
+      <span class="mini">scroll = zoom · drag = pan</span>
+    </div>
+    <details><summary>Model settings — heatmap only (the zones use fixed, tested settings)</summary>
+      <div class="ctrls" id="modelCtrls"></div>
+    </details>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Live liquidations <span class="rt" id="tapeMeta">bybit + okx websockets</span></h3>
+    <div class="pad" id="liqtape"><div class="mini">waiting for the first print…</div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Feeds</h3>
+    <div class="feeds" id="feeds" style="padding-top:12px"></div>
+    <div class="pad" style="padding-top:0"><div class="note" id="diag"></div></div>
+  </div>
+</div>
+<script>
+"use strict";
+/* ============================================================================
+   LIQUIDATION HUNTER
+   Data: Bybit v5 (primary), OKX v5, Hyperliquid  — all CORS-open, no API key.
+   Binance is geo-blocked in NL, so it is deliberately absent.
+   A map and DCA limit zones. Not a trading signal: no tested edge (26-12-2026).
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- config */
+const DEF = {
+  tf:'4h',              // model resolution
+  bars:200,             // history depth (200 x 4h = 33 days)
+  preset:'all',
+  kappa:0.06,           // volume seeding: what share of a bar's volume opens new leveraged positions when OI is flat
+  halflife:7,           // days; position turnover decay
+  bins:260,             // price bins
+  span:0.28,            // map covers spot +/- 28%
+  minDist:0.012,        // ignore clusters closer than 1.2% to spot
+  maxDist:0.20,         // ignore clusters further than 20%
+  account:10000,
+  riskPct:1.0,
+  holdDays:3,
+  tp3Pct:10,            // the .docx target
+  overshoot:0.6,        // % below cluster bottom for the deepest ladder rung
+  maxStopPct:4.0,       // hard ceiling on how far the stop may sit below the average fill
+  reach:6.0             // %; how quickly a cluster's score decays with distance from spot
+};
+const LEV_BUCKETS=[10,25,50,100];
+const PRESETS = {                       // Kingfisher "flavours"
+  all:    [0.34,0.30,0.22,0.14],
+  low:    [0.62,0.38,0.00,0.00],
+  medium: [0.12,0.46,0.42,0.00],
+  high:   [0.00,0.00,0.38,0.62]
+};
+const TF = { '1h':{bybit:'60',ms:3600e3,oi:'1h'}, '4h':{bybit:'240',ms:14400e3,oi:'4h'}, '1d':{bybit:'D',ms:86400e3,oi:'1d'} };
+
+let CFG = Object.assign({}, DEF);
+try{ const s=JSON.parse(localStorage.getItem('liqhunter.cfg')||'{}'); CFG=Object.assign(CFG,s); }catch(e){}
+const saveCfg=()=>{ try{localStorage.setItem('liqhunter.cfg',JSON.stringify(CFG));}catch(e){} };
+
+const S = {                            // runtime state
+  bars:[], oi:[], lsr:[], daily:[], mmr:0.005,
+  spot:0, mark:0, funding:{}, oiNow:{}, lsrNow:0,
+  map:null, clusters:{below:[],above:[]}, target:null, plan:null, gates:null,
+  feeds:{}, tape:[], view:null, lastErr:''
+};
+
+/* ----------------------------------------------------------------- utils */
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>(n==null||!isFinite(n))?'—':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=n=>(n==null||!isFinite(n))?'—':'$'+fmt(n,0);
+const big=n=>{ if(n==null||!isFinite(n))return'—'; const a=Math.abs(n);
+  if(a>=1e9)return '$'+(n/1e9).toFixed(2)+'B'; if(a>=1e6)return '$'+(n/1e6).toFixed(1)+'M';
+  if(a>=1e3)return '$'+(n/1e3).toFixed(0)+'K'; return '$'+n.toFixed(0); };
+const pct=(n,d=2)=>(n==null||!isFinite(n))?'—':(n>=0?'+':'')+n.toFixed(d)+'%';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const median=a=>{ if(!a.length)return 0; const b=[...a].sort((x,y)=>x-y); const m=b.length>>1; return b.length%2?b[m]:(b[m-1]+b[m])/2; };
+
+async function jget(url,ms=12000){
+  const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms);
+  try{ const r=await fetch(url,{signal:c.signal}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }
+  finally{ clearTimeout(t); }
+}
+async function jpost(url,body,ms=12000){
+  const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms);
+  try{ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});
+       if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }
+  finally{ clearTimeout(t); }
+}
+
+/* ------------------------------------------------------------ data layer */
+const BYBIT='https://api.bybit.com', OKX='https://www.okx.com', HL='https://api.hyperliquid.xyz/info';
+
+async function loadAll(){
+  const tf=TF[CFG.tf], n=CFG.bars;
+  const jobs = {
+    kline:   jget(`${BYBIT}/v5/market/kline?category=linear&symbol=BTCUSDT&interval=${tf.bybit}&limit=${n}`),
+    oi:      jget(`${BYBIT}/v5/market/open-interest?category=linear&symbol=BTCUSDT&intervalTime=${tf.oi==='1d'?'1d':tf.oi==='4h'?'4h':'1h'}&limit=200`),
+    tick:    jget(`${BYBIT}/v5/market/tickers?category=linear&symbol=BTCUSDT`),
+    lsr:     jget(`${BYBIT}/v5/market/account-ratio?category=linear&symbol=BTCUSDT&period=${CFG.tf==='1d'?'1d':CFG.tf==='4h'?'4h':'1h'}&limit=200`),
+    risk:    jget(`${BYBIT}/v5/market/risk-limit?category=linear&symbol=BTCUSDT`),
+    okxF:    jget(`${OKX}/api/v5/public/funding-rate?instId=BTC-USDT-SWAP`),
+    okxOI:   jget(`${OKX}/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP`),
+    hl:      jpost(HL,{type:'metaAndAssetCtxs'})
+  };
+  const res={}, feeds={};
+  await Promise.all(Object.entries(jobs).map(async ([k,p])=>{
+    try{ res[k]=await p; feeds[k]=true; }catch(e){ res[k]=null; feeds[k]=false; S.lastErr=k+': '+e.message; }
+  }));
+  S.feeds=feeds;
+
+  /* --- klines: bybit returns newest-first [start,o,h,l,c,vol,turnover] */
+  if(res.kline?.result?.list){
+    S.bars = res.kline.result.list.map(r=>({
+      t:+r[0], o:+r[1], h:+r[2], l:+r[3], c:+r[4], v:+r[5], q:+r[6]
+    })).sort((a,b)=>a.t-b.t);
+  }
+  /* --- open interest history, in BTC */
+  if(res.oi?.result?.list){
+    S.oi = res.oi.result.list.map(r=>({t:+r.timestamp, oi:+r.openInterest})).sort((a,b)=>a.t-b.t);
+  }
+  /* --- long/short account ratio */
+  if(res.lsr?.result?.list){
+    S.lsr = res.lsr.result.list.map(r=>({t:+r.timestamp, r:(+r.buyRatio)/((+r.sellRatio)||1e-9)})).sort((a,b)=>a.t-b.t);
+    S.lsrNow = S.lsr.length? S.lsr[S.lsr.length-1].r : 0;
+  }
+  /* --- maintenance margin rate, tier 1 */
+  if(res.risk?.result?.list?.length){
+    const t1=res.risk.result.list.sort((a,b)=>(+a.riskLimitValue)-(+b.riskLimitValue))[0];
+    S.mmr = +t1.maintenanceMargin || 0.005;
+  }
+  /* --- spot / funding / OI across venues */
+  const bt = res.tick?.result?.list?.[0];
+  if(bt){
+    S.spot=+bt.lastPrice; S.mark=+bt.markPrice;
+    S.funding.bybit=+bt.fundingRate;                      // per 8h
+    S.oiNow.bybit=(+bt.openInterest)*(+bt.lastPrice);
+    S.nextFunding=+bt.nextFundingTime;
+    S.chg24=+bt.price24hPcnt*100; S.vol24=+bt.turnover24h;
+    S.high24=+bt.highPrice24h; S.low24=+bt.lowPrice24h;
+  }
+  if(res.okxF?.data?.[0]) S.funding.okx=+res.okxF.data[0].fundingRate;
+  if(res.okxOI?.data?.[0]) S.oiNow.okx=+res.okxOI.data[0].oiUsd;
+  if(Array.isArray(res.hl)&&res.hl[1]){
+    const idx=res.hl[0].universe.findIndex(u=>u.name==='BTC');
+    const c=res.hl[1][idx];
+    if(c){ S.funding.hl=(+c.funding)*8; S.oiNow.hl=(+c.openInterest)*(+c.markPx); }  // HL funding is hourly
+  }
+  if(!S.spot && S.bars.length) S.spot=S.bars[S.bars.length-1].c;
+  if(!S.bars.length) throw new Error('no price data — every venue refused. Check your connection or a blocker.');
+}
+
+/* funding aggregate, OI-weighted, expressed per 8h */
+function aggFunding(){
+  const parts=[]; let wsum=0, fsum=0;
+  for(const k of ['bybit','okx','hl']){
+    if(S.funding[k]==null) continue;
+    const w=S.oiNow[k]||1; parts.push([k,S.funding[k],w]); fsum+=S.funding[k]*w; wsum+=w;
+  }
+  return { rate: wsum? fsum/wsum : 0, parts, oi: sum(Object.values(S.oiNow)) };
+}
+
+/* ==========================================================================
+   MODEL — reconstructing the liquidation map
+   --------------------------------------------------------------------------
+   No exchange publishes open positions, so every liquidation map on the
+   market (CoinGlass, Kingfisher) is a MODEL of them. This is that model,
+   written out explicitly so you can see and change every assumption:
+
+   1. New leveraged positions opened in bar i  ~  max(ΔOpenInterest,0)
+      + kappa * volume   (kappa covers churn when OI is flat)
+   2. Their direction is split by where the bar closed inside its range.
+   3. They were opened around the bar's typical price (H+L+C)/3.
+   4. They are spread over leverage buckets 10x/25x/50x/100x by the preset.
+   5. Liquidation price:  long  = entry * (1 - 1/L + MMR)
+                          short = entry * (1 + 1/L - MMR)
+      MMR is pulled live from Bybit's tier-1 risk limit.
+   6. SURVIVAL: if price has already traded through that level since the
+      position was opened, the position is gone — it is removed from the map.
+      This is the step that makes the map mean anything.
+   7. Remaining size decays with a half-life (position turnover).
+   ========================================================================== */
+function alignOI(bars){
+  const out=new Array(bars.length).fill(null);
+  if(!S.oi.length) return out;
+  let j=0;
+  for(let i=0;i<bars.length;i++){
+    while(j+1<S.oi.length && S.oi[j+1].t<=bars[i].t) j++;
+    out[i] = (S.oi[j].t<=bars[i].t+TF[CFG.tf].ms) ? S.oi[j].oi : null;
+  }
+  return out;
+}
+
+function buildMap(){
+  const bars=S.bars, n=bars.length;
+  if(n<20) return null;
+  const spot=S.spot, bins=CFG.bins;
+  const lo=spot*(1-CFG.span), hi=spot*(1+CFG.span), binW=(hi-lo)/bins;
+  const idxOf=p=>Math.floor((p-lo)/binW);
+  const weights=PRESETS[CFG.preset]||PRESETS.all;
+  const oiAt=alignOI(bars);
+  const hlMs=CFG.halflife*86400e3;
+
+  /* running extremes, to resolve "already swept" fast */
+  const pos=[];
+  for(let i=1;i<n;i++){
+    const b=bars[i];
+    const dOI=(oiAt[i]!=null&&oiAt[i-1]!=null)?(oiAt[i]-oiAt[i-1]):0;
+    const opened=Math.max(dOI,0)+CFG.kappa*b.v;          // BTC of new positions
+    if(opened<=0) continue;
+    const rng=(b.h-b.l)||1;
+    const longShare=clamp(0.5+0.42*Math.tanh(((b.c-b.o)/rng)*2.2),0.12,0.88);
+    const entry=(b.h+b.l+b.c)/3;
+    for(let k=0;k<LEV_BUCKETS.length;k++){
+      const w=weights[k]; if(w<=0) continue;
+      const L=LEV_BUCKETS[k];
+      const notL=opened*longShare*w*entry, notS=opened*(1-longShare)*w*entry;
+      const pl=entry*(1-1/L+S.mmr), ps=entry*(1+1/L-S.mmr);
+      let dL=-1; for(let j=i+1;j<n;j++){ if(bars[j].l<=pl){dL=j;break;} }
+      let dS=-1; for(let j=i+1;j<n;j++){ if(bars[j].h>=ps){dS=j;break;} }
+      if(notL>0) pos.push({side:1,birth:i,death:dL,liq:pl,not:notL,L});
+      if(notS>0) pos.push({side:-1,birth:i,death:dS,liq:ps,not:notS,L});
+    }
+  }
+
+  const heatL=new Float64Array(n*bins), heatS=new Float64Array(n*bins);
+  let alive=0;
+  for(const p of pos){
+    const bi=idxOf(p.liq); if(bi<0||bi>=bins) continue;
+    const end=(p.death<0)?n-1:p.death-1;
+    const H=p.side===1?heatL:heatS;
+    for(let j=p.birth;j<=end;j++){
+      const age=(bars[j].t-bars[p.birth].t)/hlMs;
+      H[j*bins+bi]+=p.not*Math.pow(0.5,age);
+    }
+    if(p.death<0) alive+=p.not*Math.pow(0.5,(bars[n-1].t-bars[p.birth].t)/hlMs);
+  }
+
+  const smooth=(arr,off,w=3)=>{
+    const out=new Float64Array(bins);
+    for(let b=0;b<bins;b++){ let s=0,c=0;
+      for(let d=-w;d<=w;d++){ const q=b+d; if(q<0||q>=bins)continue; const g=Math.exp(-(d*d)/(2*(w/1.6)**2)); s+=arr[off+q]*g; c+=g; }
+      out[b]=s/c; }
+    return out;
+  };
+  const off=(n-1)*bins;
+  const densL=smooth(heatL,off), densS=smooth(heatS,off);
+  return {n,bins,lo,hi,binW,heatL,heatS,densL,densS,pos,alive,
+          priceOf:b=>lo+(b+0.5)*binW, idxOf};
+}
+
+/* ==========================================================================
+   DCA ZONES — levels fixed at the start of each day / week / month
+   Same code and settings as the 2021-2026 test; do not tune one without the other.
+   ========================================================================== */
+const DZ=[
+ {k:'day',  label:'Day',  ms:36e5,  win:336,  w:[0,0,0.38,0.62],       hl:1,  dmin:0.005,dmax:0.03,reach:0.015},
+ {k:'week', label:'Week', ms:36e5,  win:1000, w:[0.34,0.30,0.22,0.14], hl:3,  dmin:0.02, dmax:0.08,reach:0.04},
+ {k:'month',label:'Month',ms:144e5, win:1000, w:[0.34,0.30,0.22,0.14], hl:14, dmin:0.05, dmax:0.20,reach:0.10}];
+const DZSTEP=0.001, DZHALF=300;
+
+/* change in open interest over each bar */
+function dzOIchange(bars,oi,ms){ let j=0;
+  const at=bars.map(b=>{ while(j+1<oi.length&&oi[j+1].t<=b.t+ms) j++; return oi[j]&&oi[j].t<=b.t+ms?oi[j].oi:null; });
+  return at.map((v,i)=>(i&&v!=null&&at[i-1]!=null)?v-at[i-1]:0); }
+
+/* up to three levels each side of `spot`, from closed bars */
+function dzLevels(bars,dOI,spot,c){
+  const mmr=0.005, hist={1:new Float64Array(2*DZHALF+1),'-1':new Float64Array(2*DZHALF+1)};
+  let minL=Infinity,maxH=-Infinity; const t1=bars[bars.length-1].t, hlms=c.hl*864e5;
+  for(let i=bars.length-1;i>=0;i--){ const b=bars[i];
+    const opened=Math.max(dOI[i],0)+0.06*b.v, rng=(b.h-b.l)||1;
+    const ls=clamp(0.5+0.42*Math.tanh((b.c-b.o)/rng*2.2),0.12,0.88), e=(b.h+b.l+b.c)/3, dec=Math.pow(0.5,(t1-b.t)/hlms);
+    for(let k=0;k<4;k++){ if(!c.w[k]) continue;
+      for(const s of [1,-1]){
+        const liq=s===1?e*(1-1/LEV_BUCKETS[k]+mmr):e*(1+1/LEV_BUCKETS[k]-mmr);
+        if(s===1? liq>=minL : liq<=maxH) continue;               /* already swept */
+        const q=Math.round(Math.log(liq/spot)/DZSTEP)+DZHALF; if(q<0||q>2*DZHALF) continue;
+        hist[s][q]+=opened*(s===1?ls:1-ls)*c.w[k]*e*dec; } }
+    if(b.l<minL) minL=b.l; if(b.h>maxH) maxH=b.h; }
+  const px=q=>spot*Math.exp((q-DZHALF)*DZSTEP), out={};
+  for(const s of [1,-1]){
+    const h=hist[s], n=h.length, d=new Float64Array(n);
+    for(let q=0;q<n;q++){ let v=0,g=0; for(let j=-3;j<=3;j++){ if(q+j<0||q+j>=n) continue; const w=Math.exp(-j*j/7); v+=h[q+j]*w; g+=w; } d[q]=v/g; }
+    const dist=p=>(p/spot-1)*-s, inBand=q=>{ const x=dist(px(q)); return x>=c.dmin&&x<=c.dmax; };
+    let mx=0; for(let q=0;q<n;q++) if(inBand(q)) mx=Math.max(mx,d[q]);
+    const cand=[];
+    for(let q=2;q<n-2;q++){
+      if(!mx||d[q]<0.10*mx||!(d[q]>=d[q-1]&&d[q]>=d[q+1]&&d[q]>d[q-2]&&d[q]>d[q+2])) continue;
+      const cutoff=0.32*d[q]; let a=q,z=q;
+      while(a>0&&d[a-1]>cutoff&&d[a-1]<=d[a]) a--; while(z<n-1&&d[z+1]>cutoff&&d[z+1]<=d[z]) z++;
+      let tot=0,ws=0; for(let j=a;j<=z;j++){ tot+=d[j]; ws+=d[j]*px(j); }
+      const com=ws/tot, x=dist(com); if(x<c.dmin||x>c.dmax) continue;
+      cand.push({price:com,score:tot*Math.exp(-x/c.reach)}); }
+    cand.sort((a,b)=>b.score-a.score);
+    const pick=[]; for(const k of cand){ if(pick.length<3 && !pick.some(p=>Math.abs(p.price/k.price-1)<c.dmin*0.6)) pick.push(k); }
+    if(pick.length) pick[0].top=true;
+    out[s===1?'buy':'sell']=pick.sort((a,b)=>s===1?b.price-a.price:a.price-b.price);
+  }
+  return out;
+}
+
+const ZS={tf:'week',data:{},since:[],busy:false};
+try{ ZS.tf=localStorage.getItem('liqhunter.dz')||'week'; }catch(e){}
+if(!DZ.some(c=>c.k===ZS.tf)) ZS.tf='week';
+
+function dzStart(k,now){ const d=new Date(now), day=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
+  if(k==='day') return day;
+  if(k==='week') return day-((d.getUTCDay()+6)%7)*864e5;
+  return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1); }
+function dzEnd(k,start){ if(k==='day') return start+864e5; if(k==='week') return start+7*864e5;
+  const d=new Date(start); return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1); }
+
+async function dzKlines(interval,q){
+  const r=await jget(`${BYBIT}/v5/market/kline?category=linear&symbol=BTCUSDT&interval=${interval}&limit=1000${q}`);
+  const l=r?.result?.list; if(!l||!l.length) throw new Error('no candles');
+  return l.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]})).sort((a,b)=>a.t-b.t); }
+async function dzOI(from,to){
+  let out=[], end=to;
+  for(let i=0;i<8&&end>from;i++){
+    const r=await jget(`${BYBIT}/v5/market/open-interest?category=linear&symbol=BTCUSDT&intervalTime=4h&startTime=${from}&endTime=${end}&limit=200`);
+    const l=(r?.result?.list||[]).map(x=>({t:+x.timestamp,oi:+x.openInterest}));
+    if(!l.length) break;
+    out=out.concat(l); const first=Math.min(...l.map(x=>x.t)); if(l.length<200) break; end=first-1; }
+  if(!out.length) throw new Error('no open interest');
+  return out.sort((a,b)=>a.t-b.t); }
+async function dzBuild(c,start){
+  const bars=(await dzKlines(c.ms===36e5?'60':'240',`&end=${start-1}`)).filter(b=>b.t+c.ms<=start).slice(-c.win);
+  const oi=await dzOI(bars[0].t-144e5,start);
+  const ref=bars[bars.length-1].c;
+  return {start,ref,L:dzLevels(bars,dzOIchange(bars,oi,c.ms),ref,c)}; }
+
+async function dzRefresh(){
+  if(ZS.busy) return; ZS.busy=true;
+  try{
+    const now=Date.now();
+    for(const c of DZ){ const st=dzStart(c.k,now); if(ZS.data[c.k]?.start===st) continue;
+      try{ ZS.data[c.k]=await dzBuild(c,st); }catch(e){ ZS.data[c.k]={error:e.message}; } }
+    try{ ZS.since=await dzKlines('60',`&start=${Math.min(dzStart('week',now),dzStart('month',now))}`); }catch(e){}
+    renderZones(); draw();
+  } finally { ZS.busy=false; }
+}
+const dzHit=(side,price,start)=>ZS.since.some(b=>b.t>=start&&(side==='buy'?b.l<=price:b.h>=price));
+
+function renderZones(){
+  const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'});
+  $('zones').innerHTML=DZ.map(c=>{
+    const d=ZS.data[c.k]; let body='<div class="mini">loading…</div>', when='';
+    if(d&&d.error) body=`<div class="mini" style="color:var(--red)">could not load: ${d.error}</div>`;
+    else if(d){
+      when=c.k==='day'?day(d.start):`${day(d.start)} – ${day(dzEnd(c.k,d.start)-1)}`;
+      const rows=(side,col,title)=>`<tr class="side"><td colspan="3" style="color:${col};text-align:left">${title}</td></tr>`+
+        (d.L[side].map(z=>{ const hit=dzHit(side,z.price,d.start);
+          return `<tr style="opacity:${hit?0.45:1}"><td style="color:${col};font-weight:700">${copyable(z.price.toFixed(0),fmt(z.price,0))}${z.top?' ★':''}</td><td>${pct((z.price/S.spot-1)*100,1)}</td><td class="${hit?'':'mini'}">${hit?'✓ hit':'open'}</td></tr>`; }).join('')
+        ||'<tr><td colspan="3" class="mini">no level in range</td></tr>');
+      body=`<table><tbody>${rows('sell','var(--red)','sell zones')}${rows('buy','var(--grn)','buy zones')}</tbody></table>`; }
+    return `<div class="dzc${c.k===ZS.tf?' sel':''}"><h4 data-k="${c.k}">${c.label}</h4><div class="mini">${when||'&nbsp;'}${d&&d.ref?' · set at '+fmt(d.ref,0):''}<br>% = distance from price now</div>${body}</div>`;
+  }).join('');
+  $('zones').querySelectorAll('h4[data-k]').forEach(h=>h.onclick=()=>{ ZS.tf=h.dataset.k;
+    try{ localStorage.setItem('liqhunter.dz',ZS.tf); }catch(e){} renderZones(); draw(); });
+}
+
+function recompute(){ S.map=buildMap(); }
+
+/* ==========================================================================
+   CHART — candles + 2D liquidation heat + density histogram, plain canvas
+   ========================================================================== */
+const cv=$('chart'), ctx=cv.getContext('2d');
+const AXW=64, HISTW=104, BOTH=24;
+let CH={};   // chart geometry cache
+
+function heatColor(v,side){            // v in 0..1
+  const t=Math.pow(clamp(v,0,1),0.55);
+  if(side===1){ // long liq -> blue
+    const r=Math.round(20+ 57*t), g=Math.round(32+131*t), b=Math.round(48+207*t);
+    return `rgba(${r},${g},${b},${0.10+0.90*t})`;
+  }
+  const r=Math.round(48+207*t), g=Math.round(38+163*t), b=Math.round(22+38*t);
+  return `rgba(${r},${g},${b},${0.10+0.90*t})`;
+}
+
+function draw(){
+  const map=S.map; if(!map) return;
+  const dpr=window.devicePixelRatio||1;
+  const W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const bars=S.bars, n=bars.length;
+  if(!S.view) S.view={i0:Math.max(0,n-120),i1:n-1};
+  const v=S.view; v.i0=clamp(v.i0,0,n-10); v.i1=clamp(v.i1,v.i0+9,n-1);
+  const vis=v.i1-v.i0+1;
+
+  const cw=W-AXW-HISTW, ch=H-BOTH;
+  CH={W,H,cw,ch};
+
+  /* price range */
+  let lo=Infinity,hi=-Infinity;
+  for(let i=v.i0;i<=v.i1;i++){ lo=Math.min(lo,bars[i].l); hi=Math.max(hi,bars[i].h); }
+  const zd=ZS.data[ZS.tf];
+  if(zd&&zd.L) [...zd.L.buy,...zd.L.sell].forEach(z=>{ lo=Math.min(lo,z.price*0.995); hi=Math.max(hi,z.price*1.005); });
+  const padp=(hi-lo)*0.05; lo-=padp; hi+=padp;
+  lo=Math.max(lo,map.lo); hi=Math.min(hi,map.hi);
+  CH.lo=lo; CH.hi=hi;
+  const Y=p=>ch-((p-lo)/(hi-lo))*ch;
+  const P=y=>lo+((ch-y)/ch)*(hi-lo);
+  const X=i=>((i-v.i0)/vis)*cw;
+  CH.Y=Y; CH.P=P; CH.X=X;
+
+  ctx.fillStyle='#080b10'; ctx.fillRect(0,0,W,H);
+
+  /* ---- heat normalisation over the visible window */
+  const b0=Math.max(0,map.idxOf(lo)), b1=Math.min(map.bins-1,map.idxOf(hi));
+  const vals=[];
+  for(let j=v.i0;j<=v.i1;j++) for(let b=b0;b<=b1;b++){
+    const a=map.heatL[j*map.bins+b], c=map.heatS[j*map.bins+b];
+    if(a>0)vals.push(a); if(c>0)vals.push(c);
+  }
+  vals.sort((a,b)=>a-b);
+  const norm=vals.length? vals[Math.floor(vals.length*0.985)]||vals[vals.length-1] : 1;
+  CH.norm=norm;
+
+  const colW=cw/vis, binH=Math.abs(Y(map.priceOf(1))-Y(map.priceOf(0)));
+  for(let j=v.i0;j<=v.i1;j++){
+    const x=X(j);
+    for(let b=b0;b<=b1;b++){
+      const a=map.heatL[j*map.bins+b], c=map.heatS[j*map.bins+b];
+      const val=Math.max(a,c); if(val<=0) continue;
+      ctx.fillStyle=heatColor(val/norm, a>=c?1:-1);
+      const y=Y(map.priceOf(b));
+      ctx.fillRect(x,y-binH/2-0.4,colW+0.6,binH+0.8);
+    }
+  }
+
+  /* ---- grid + price axis */
+  ctx.strokeStyle='rgba(255,255,255,.055)'; ctx.lineWidth=1;
+  ctx.fillStyle='#8695a8'; ctx.font='10px ui-monospace,monospace'; ctx.textAlign='left';
+  const step=niceStep((hi-lo)/7);
+  for(let p=Math.ceil(lo/step)*step;p<hi;p+=step){
+    const y=Math.round(Y(p))+.5;
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W-AXW,y); ctx.stroke();
+    ctx.fillText(fmt(p,0),W-AXW+6,y+3);
+  }
+  /* ---- time axis */
+  ctx.textAlign='center';
+  const tstep=Math.max(1,Math.round(vis/7));
+  for(let i=v.i0;i<=v.i1;i+=tstep){
+    const x=X(i)+colW/2; const d=new Date(bars[i].t);
+    ctx.strokeStyle='rgba(255,255,255,.04)';
+    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,ch); ctx.stroke();
+    ctx.fillStyle='#5d6b7d';
+    ctx.fillText(d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),x,H-8);
+  }
+
+  /* ---- candles */
+  const bw=Math.max(1,Math.min(colW*0.62,14));
+  for(let i=v.i0;i<=v.i1;i++){
+    const b=bars[i], x=X(i)+colW/2, up=b.c>=b.o;
+    ctx.strokeStyle=up?'rgba(120,230,170,.85)':'rgba(255,120,135,.85)';
+    ctx.fillStyle=up?'rgba(46,204,113,.5)':'rgba(255,77,94,.5)';
+    ctx.beginPath(); ctx.moveTo(x,Y(b.h)); ctx.lineTo(x,Y(b.l)); ctx.stroke();
+    const y1=Y(Math.max(b.o,b.c)), y2=Y(Math.min(b.o,b.c));
+    ctx.fillRect(x-bw/2,y1,bw,Math.max(1,y2-y1));
+    ctx.strokeRect(x-bw/2+.5,y1+.5,bw-1,Math.max(1,y2-y1)-1);
+  }
+
+  /* ---- density histogram (Kingfisher style, rotated) */
+  const hx0=W-AXW-HISTW;
+  ctx.fillStyle='rgba(255,255,255,.02)'; ctx.fillRect(hx0,0,HISTW,ch);
+  ctx.strokeStyle='rgba(255,255,255,.08)'; ctx.beginPath(); ctx.moveTo(hx0+.5,0); ctx.lineTo(hx0+.5,ch); ctx.stroke();
+  let dmax=0;
+  for(let b=b0;b<=b1;b++) dmax=Math.max(dmax,map.densL[b],map.densS[b]);
+  if(dmax>0) for(let b=b0;b<=b1;b++){
+    const y=Y(map.priceOf(b));
+    for(const [arr,col] of [[map.densL,'rgba(77,163,255,.80)'],[map.densS,'rgba(255,201,60,.80)']]){
+      const w=(arr[b]/dmax)*(HISTW-8); if(w<0.5) continue;
+      ctx.fillStyle=col; ctx.fillRect(hx0+3,y-Math.max(1,binH/2),w,Math.max(1.2,binH));
+    }
+  }
+
+  /* ---- plan overlays */
+  const line=(p,col,lbl,dash)=>{
+    if(!isFinite(p)||p<lo||p>hi) return;
+    const y=Math.round(Y(p))+.5;
+    ctx.save(); ctx.setLineDash(dash||[]); ctx.strokeStyle=col; ctx.lineWidth=1.3;
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W-AXW,y); ctx.stroke(); ctx.restore();
+    ctx.fillStyle=col; ctx.textAlign='left'; ctx.font='10px ui-monospace,monospace';
+    const tw=ctx.measureText(lbl).width;
+    ctx.fillStyle='rgba(8,11,16,.85)'; ctx.fillRect(4,y-11,tw+8,13);
+    ctx.fillStyle=col; ctx.fillText(lbl,8,y-1);
+  };
+  if(zd&&zd.L){
+    const nm=DZ.find(c=>c.k===ZS.tf).label.toUpperCase();
+    zd.L.buy.forEach(z=>line(z.price,'rgba(46,204,113,.95)',nm+' BUY '+fmt(z.price,0),[5,4]));
+    zd.L.sell.forEach(z=>line(z.price,'#ff4d5e',nm+' SELL '+fmt(z.price,0),[5,4]));
+  }
+  line(S.spot,'rgba(255,255,255,.95)','SPOT '+fmt(S.spot,0),[]);
+
+  /* ---- crosshair */
+  if(CH.mx!=null && CH.mx<W-AXW && CH.my<ch){
+    ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle='rgba(255,255,255,.35)';
+    ctx.beginPath(); ctx.moveTo(0,CH.my+.5); ctx.lineTo(W-AXW,CH.my+.5);
+    ctx.moveTo(CH.mx+.5,0); ctx.lineTo(CH.mx+.5,ch); ctx.stroke(); ctx.restore();
+    const p=P(CH.my);
+    ctx.fillStyle='#1b2431'; ctx.fillRect(W-AXW,CH.my-8,AXW,16);
+    ctx.fillStyle='#fff'; ctx.textAlign='left'; ctx.fillText(fmt(p,0),W-AXW+6,CH.my+4);
+  }
+  $('chartMeta').textContent=`${CFG.tf} · ${n} bars · ${PRESETS[CFG.preset]?CFG.preset:'all'} leverage mix · MMR ${(S.mmr*100).toFixed(2)}%`;
+}
+function niceStep(x){ const e=Math.pow(10,Math.floor(Math.log10(x))); const m=x/e;
+  return (m<1.5?1:m<3?2:m<7?5:10)*e; }
+
+/* chart interaction */
+cv.addEventListener('mousemove',e=>{
+  const r=cv.getBoundingClientRect(); CH.mx=e.clientX-r.left; CH.my=e.clientY-r.top;
+  if(CH.drag!=null){
+    const dx=CH.mx-CH.drag; const per=CH.cw/(S.view.i1-S.view.i0+1);
+    const sh=Math.round(-dx/per);
+    if(sh){ const n=S.bars.length;
+      let i0=S.view.i0+sh,i1=S.view.i1+sh;
+      if(i0>=0&&i1<=n-1){S.view.i0=i0;S.view.i1=i1;CH.drag=CH.mx;} }
+  }
+  draw(); tip(e);
+});
+cv.addEventListener('mouseleave',()=>{CH.mx=null;$('tip').style.display='none';draw();});
+cv.addEventListener('mousedown',e=>{const r=cv.getBoundingClientRect();CH.drag=e.clientX-r.left;});
+window.addEventListener('mouseup',()=>{CH.drag=null;});
+cv.addEventListener('wheel',e=>{
+  e.preventDefault(); const n=S.bars.length; const v=S.view;
+  const k=e.deltaY>0?1.15:0.87; const mid=(v.i0+v.i1)/2;
+  let half=((v.i1-v.i0)/2)*k; half=clamp(half,6,n/2);
+  v.i0=Math.max(0,Math.round(mid-half)); v.i1=Math.min(n-1,Math.round(mid+half));
+  draw();
+},{passive:false});
+
+function tip(e){
+  const t=$('tip'), map=S.map; if(!map||CH.mx==null||CH.mx>CH.W-AXW||CH.my>CH.ch){t.style.display='none';return;}
+  const p=CH.P(CH.my), b=map.idxOf(p);
+  const i=clamp(S.view.i0+Math.floor((CH.mx/CH.cw)*(S.view.i1-S.view.i0+1)),0,S.bars.length-1);
+  const bar=S.bars[i];
+  const dl=b>=0&&b<map.bins?map.densL[b]:0, ds=b>=0&&b<map.bins?map.densS[b]:0;
+  t.innerHTML=`<b>${fmt(p,0)}</b> <span style="color:#8695a8">(${pct((p/S.spot-1)*100,2)} from spot)</span><br>
+  <span style="color:#4da3ff">long liq here ${big(dl)}</span><br>
+  <span style="color:#ffc93c">short liq here ${big(ds)}</span><br>
+  <span style="color:#5d6b7d">${new Date(bar.t).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})} · O ${fmt(bar.o,0)} H ${fmt(bar.h,0)} L ${fmt(bar.l,0)} C ${fmt(bar.c,0)}</span>`;
+  t.style.display='block';
+  const wrap=cv.parentElement.getBoundingClientRect();
+  let x=CH.mx+16, y=CH.my+14;
+  if(x+210>wrap.width) x=CH.mx-212;
+  if(y+90>wrap.height) y=CH.my-92;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+window.addEventListener('resize',()=>draw());
+
+/* ==========================================================================
+   PANELS
+   ========================================================================== */
+function copyable(txt,label){ return `<span class="copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('${txt}')" title="click to copy">${label}</span>`; }
+
+function renderTickers(){
+  const f=aggFunding();
+  const oL=S.oi[S.oi.length-1], oP=oL&&[...S.oi].reverse().find(x=>x.t<=oL.t-864e5);
+  const oi24=oP?(oL.oi/oP.oi-1)*100:null;
+  const fAPR=f.rate*3*365*100;
+  const mins=S.nextFunding?Math.max(0,Math.round((S.nextFunding-Date.now())/60000)):null;
+  const oiT=sum(Object.values(S.oiNow));
+  const cells=[
+    ['BTC perp', usd(S.spot), pct(S.chg24,2), S.chg24>=0?'pos':'neg'],
+    ['funding 8h', (f.rate*100).toFixed(4)+'%', fAPR.toFixed(1)+'% APR'+(mins!=null?' · '+Math.floor(mins/60)+'h'+String(mins%60).padStart(2,'0'):''), f.rate>0?'neu':'pos'],
+    ['long/short', S.lsrNow?S.lsrNow.toFixed(3):'—', S.lsrNow>1?'crowd long':'crowd short', S.lsrNow>1.05?'neg':S.lsrNow<0.95?'pos':'neu'],
+    ['open interest', big(oiT), (oi24!=null?pct(oi24,2)+' / 24h':'—'), oi24>0?'neu':''],
+    ['24h range', fmt(S.low24,0)+' – '+fmt(S.high24,0), big(S.vol24)+' vol',''],
+    ['map', S.map?big(S.map.alive):'—', 'surviving leveraged notional','']
+  ];
+  $('tickers').innerHTML=cells.map(c=>`<div class="tk"><div class="k">${c[0]}</div><div class="v ${c[3]||''}">${c[1]}</div><div class="s">${c[2]}</div></div>`).join('');
+}
+
+function renderFeeds(){
+  const names={kline:'bybit klines',oi:'bybit OI',tick:'bybit ticker',lsr:'bybit L/S',risk:'bybit MMR',okxF:'okx funding',okxOI:'okx OI',hl:'hyperliquid'};
+  $('feeds').innerHTML=Object.entries(names).map(([k,v])=>
+    `<span class="feed ${S.feeds[k]===true?'ok':S.feeds[k]===false?'bad':''}">${v}</span>`).join('');
+  $('diag').innerHTML=`Binance is geo-blocked from the Netherlands, so it is not used. Everything above is key-free and CORS-open.
+    ${S.lastErr?'<br>last error: '+S.lastErr:''}`;
+}
+
+function renderAll(){ renderTickers(); renderZones(); renderFeeds(); draw(); }
+
+/* ==========================================================================
+   CONTROLS
+   ========================================================================== */
+function ctrl(host,defs){
+  host.innerHTML=defs.map(d=>{
+    if(d.type==='select') return `<div><label class="f">${d.label}</label><select id="c_${d.k}">${d.opts.map(o=>`<option value="${o[0]}" ${CFG[d.k]==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><div class="mini">${d.hint||''}</div></div>`;
+    if(d.type==='range') return `<div><label class="f">${d.label}</label><input type="range" id="c_${d.k}" min="${d.min}" max="${d.max}" step="${d.step}" value="${CFG[d.k]}"><div class="rowv"><span class="mini">${d.hint||''}</span><span id="v_${d.k}">${CFG[d.k]}</span></div></div>`;
+    return `<div><label class="f">${d.label}</label><input type="number" id="c_${d.k}" value="${CFG[d.k]}" step="${d.step||1}" min="${d.min!=null?d.min:0}"><div class="mini">${d.hint||''}</div></div>`;
+  }).join('');
+  defs.forEach(d=>{
+    const el=$('c_'+d.k); if(!el) return;
+    el.addEventListener(d.type==='range'?'input':'change',()=>{
+      CFG[d.k]=(d.type==='select'&&isNaN(+el.value))?el.value:(d.type==='select'?el.value:+el.value);
+      if(d.type==='select') CFG[d.k]=el.value;
+      const lab=$('v_'+d.k); if(lab) lab.textContent=CFG[d.k];
+      saveCfg();
+      if(d.reload) refresh(); else { recompute(); renderAll(); }
+    });
+  });
+}
+ctrl($('modelCtrls'),[
+ {k:'tf',type:'select',label:'resolution',opts:[['1h','1h — 8 days'],['4h','4h — 33 days'],['1d','1d — 200 days']],hint:'bar size the map is built from',reload:true},
+ {k:'preset',type:'select',label:'leverage mix',opts:[['all','all leverage'],['high','high 50–100x'],['medium','medium 25–50x'],['low','low 10–25x']],hint:'Kingfisher-style flavours'},
+ {k:'kappa',type:'range',label:'volume seeding κ',min:0,max:0.2,step:0.01,hint:'new positions per unit of volume when OI is flat'},
+ {k:'halflife',type:'range',label:'position half-life (days)',min:1,max:21,step:1,hint:'how fast old positions are assumed closed'},
+ {k:'span',type:'range',label:'map span ±',min:0.1,max:0.5,step:0.02,hint:'price range covered'}
+]);
+/* ==========================================================================
+   LIVE LIQUIDATION TAPE — Bybit + OKX websockets
+   ========================================================================== */
+function pushTape(ex,side,px,usdv,ts){
+  S.tape.unshift({ex,side,px,usdv,ts}); if(S.tape.length>120) S.tape.pop();
+  const el=$('liqtape');
+  el.innerHTML=S.tape.slice(0,60).map(t=>
+    `<div><span class="${t.side==='long'?'l':'s'}">${t.side==='long'?'▼ LONG ':'▲ SHORT'}</span>
+     ${big(t.usdv)} @ ${fmt(t.px,0)} <span class="mini">${t.ex} ${new Date(t.ts).toLocaleTimeString('en-GB')}</span></div>`).join('');
+  const w=S.tape.filter(t=>Date.now()-t.ts<3600e3);
+  $('tapeMeta').textContent=`${w.length} in the last hour · ${big(sum(w.map(t=>t.usdv)))}`;
+}
+function startTape(){
+  try{
+    const b=new WebSocket('wss://stream.bybit.com/v5/public/linear');
+    b.onopen=()=>b.send(JSON.stringify({op:'subscribe',args:['allLiquidation.BTCUSDT']}));
+    b.onmessage=e=>{ const m=JSON.parse(e.data); if(m.topic&&m.data)
+      m.data.forEach(d=>pushTape('bybit', d.S==='Buy'?'short':'long', +d.p, (+d.v)*(+d.p), +d.T||Date.now())); };
+    b.onclose=()=>setTimeout(startTape,15000);
+  }catch(e){}
+  try{
+    const o=new WebSocket('wss://ws.okx.com:8443/ws/v5/public');
+    o.onopen=()=>o.send(JSON.stringify({op:'subscribe',args:[{channel:'liquidation-orders',instType:'SWAP'}]}));
+    o.onmessage=e=>{ const m=JSON.parse(e.data); if(!m.data) return;
+      m.data.forEach(x=>{ if(!/^BTC-USD/.test(x.instId||x.instFamily||'')) return;
+        (x.details||[]).forEach(d=>pushTape('okx', d.posSide==='long'?'long':'short', +d.bkPx, (+d.sz)*0.01*(+d.bkPx), +d.ts)); }); };
+  }catch(e){}
+}
+
+/* ==========================================================================
+   BOOT
+   ========================================================================== */
+let timer=null, auto=true;
+async function refresh(){
+  $('btnRefresh').textContent='…';
+  try{
+    await loadAll(); recompute(); renderAll(); $('banner').innerHTML='';
+    dzRefresh();
+  }catch(e){
+    $('banner').innerHTML=`<div class="warn err"><b>Data load failed.</b> ${e.message}<br>
+      If every feed is red: an ad-blocker or privacy extension is usually blocking api.bybit.com / okx.com. Whitelist them, or open this file in a clean browser profile.</div>`;
+  }
+  $('btnRefresh').textContent='↻ Refresh';
+}
+$('btnRefresh').onclick=refresh;
+$('btnAuto').onclick=()=>{ auto=!auto; $('btnAuto').classList.toggle('on',auto);
+  $('btnAuto').textContent=auto?'Auto 60s':'Auto off';
+  if(timer){clearInterval(timer);timer=null;} if(auto) timer=setInterval(refresh,60000); };
+timer=setInterval(refresh,60000);
+refresh().then(startTape);
+</script>
+</body>
+</html>
