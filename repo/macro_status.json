@@ -1073,7 +1073,7 @@
     "when": "Sun 10-01",
     "event": "US-China trade truce expires",
     "touches": "AI semis + memory, Elon bag",
-    "note": "Both sides said on 17-12 they would work to extend; no signed extension found as of 20-12. Suspended: China's 24-point tariff and six export-control notices (rare earths, batteries); US affiliates rule, port fees and the AI-chip remote-access rule. First session after the deadline is Mon 11-01 = MU-SWAP leg C2 (truce stop: no official extension by Fri 08-01 moves C2 to Tue 19-01)."
+    "note": "Both sides said on 17-12 they would work to extend; no signed extension found as of 20-12. Suspended: China's 24-point tariff and six export-control notices (rare earths, batteries); US affiliates rule, port fees and the AI-chip remote-access rule."
    },
    {
     "date": "2027-02-15",
@@ -1365,32 +1365,6 @@
     "status": "not verified",
     "note": "Author's figures. Treat as his claims, not checked facts.",
     "src": "outlook only"
-   }
-  ],
-  "plan_hooks": [
-   {
-    "id": "rules",
-    "text": "No rule changes. Geo items are information; R6, R7 and the non-action default stand. A geo event becomes an action only through an existing rule (R2 margin, R6 macro phase)."
-   },
-   {
-    "id": "c2-truce",
-    "text": "Applied 20-12 (Sander): MU-SWAP leg C2 (sell 3 TSLA, buy 1 MU, Mon 11-01) is the first session after the truce deadline (Sun 10-01), and both names are exposed to a lapse. If no official extension has been announced by the Fri 08-01 close, C2 moves to Tue 19-01 (Mon 18-01 is a US holiday). One move per leg in total (this stop or R6). No other leg changes."
-   },
-   {
-    "id": "t1",
-    "text": "T1 (Mon 04-01, placed Sun 03-01) falls the day after the new Congress convenes and six days before the truce deadline. No geo link."
-   },
-   {
-    "id": "energy",
-    "text": "Energy ledger: the 'cell supply' test now has a dated trigger (the six export-control notices on rare earths and batteries stay suspended or not on 10-01). The Friday sweep already checks cell supply; its prompt is unchanged."
-   },
-   {
-    "id": "watchboard",
-    "text": "Watchboard events: 03-01, 10-01, 04-03, 18-04, 02-05 added. Debt-limit contact has no date yet, so it lives on this page only."
-   },
-   {
-    "id": "feeds",
-    "text": "macro_status.json now carries 'geo' with the next dated event. The Saturday weekly review already reads that file; the market-open bulletin does not."
    }
   ],
   "not_covered": [

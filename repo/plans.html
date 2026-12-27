@@ -1,21 +1,44 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Plans</title><style>:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--pos:#3fb950;--neg:#f85149;--amb:#d29922;--blue:#58a6ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 50px}h1{font-size:17px;margin:0 0 4px;letter-spacing:.05em}
-h2{font-size:12px;margin:24px 0 8px;color:var(--dim);letter-spacing:.09em;text-transform:uppercase}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin:8px 0}
-.dim{color:var(--dim)}table{border-collapse:collapse;width:100%;font-size:12px}
-th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--dim);font-weight:500}
-.k{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:600;border:1px solid var(--line)}
-.k.BUILD{background:#0f2f1a;color:#9ae6b4;border-color:#1f6f3d}.k.EXIT{background:#3d1114;color:#ffb4ab;border-color:#7d2027}
-.k.DE-RISK{background:#3d2a00;color:#f2cc60;border-color:#6b4f12}.k.RE-ARM{background:#0c2d4a;color:#a5d6ff;border-color:#1f6feb}
-.k.REMINDER{background:#21262d}.k.CALL{background:#2a1f3d;color:#d2a8ff;border-color:#6e40c9}
-.scroll{overflow-x:auto}code{background:#0b0f14;padding:1px 5px;border-radius:4px}
-@media(max-width:700px){.wrap{padding:10px 10px 30px}}</style></head><body><div class=wrap><h1>PLANS &middot; builds, exits, de-risk</h1><div class=dim>built 2026-12-27 07:20 UTC &middot; 0 active plans &middot; 0 actions due</div><h2>due now</h2><div class='card dim'>Nothing due. Active plans are waiting for a trigger or their time stop.</div><h2>active plans</h2><div class=card><div class=scroll><table><tr><th>id</th><th>type</th><th>tranches</th><th>state</th><th>next time stop</th><th>funding</th><th>note</th></tr><tr><td colspan=7 class=dim>No active plans. Add one with <code>python plans.py --add-build SYM EUR</code> or through the weekly review.</td></tr></table></div></div><h2>margin-funded exposure (de-risk applies to these only)</h2><div class=card><span class=dim>None recorded. Debit-funded build tranches count automatically; record older margin lots with <code>python plans.py --margin-lot SYM EUR</code>.</span></div><h2>the rules (13-10-2026)</h2><div class=card>
-<p><b>BUILD</b> 1/3 now. Next 1/3 on the first buy trigger, else at 3 months. Last 1/3 on the next trigger, else at 6 months.
-Trigger: daily CONFL 20/2.0 hard buy. Measured +1.6% more shares than weekly DCA, ahead in 60% of windows.
-The time stops are part of the rule: waiting for a signal with idle cash, or requiring the trend gate, did worse than DCA.</p>
-<p><b>EXIT</b> (a sale already decided) 1/3 on each daily sell signal, the rest on the deadline. +1.0 to +1.4% better price than selling evenly.
-<b>A sell signal is never the reason to sell</b> - trim-and-buy-back on sell signals cost 16-40% against holding.</p>
-<p><b>DE-RISK</b> daily optimised trend FLAT on a name with margin-funded lots: repay that part, keep the core; buy back on the flip to LONG. Insurance, not alpha.</p>
-<p><b>CALL WINDOW</b> daily CONFL 90/1.7 hard sell on a held name: a slightly better day to write a short call (17.6% vs 18.7% ITM). The options rules still decide.</p>
-<p class=dim>Evidence: signal_value.html and the Investor project doc fit-scan-walk-forward-13-10-2026.md. Not financial advice.</p></div></div></body></html>
+<!DOCTYPE html>
+<!--vogez-locked-->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plans</title>
+<style>body{font:16px system-ui,sans-serif;background:#111;color:#eee;display:flex;justify-content:center;padding:15vh 16px}
+form{max-width:320px;width:100%}input,button{font:inherit;padding:10px;width:100%;box-sizing:border-box;margin-top:10px}
+label{font-size:14px;display:block;margin-top:12px}label input{width:auto}#m{color:#f88;min-height:1.4em}</style></head><body>
+<form id="f"><b>Plans</b><input type="password" id="p" placeholder="Page password" autocomplete="current-password">
+<label><input type="checkbox" id="k" checked> remember on this device</label><button>Open</button><p id="m"></p></form>
+<script>
+(()=>{const D={"s":"FvbY9hN5FSwGEwFk10pTeA==","n":"ByOmOw2sdxXV0kPrq1dQCA==","c":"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","t":"4IUOzxPurFXvYeXfXw8kS0o6Platvj0IlQQNg2tqAvc=","i":600000},K="vogezPagePw",m=document.getElementById("m");
+const b=s=>{const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u},te=new TextEncoder();
+const join=l=>{const u=new Uint8Array(l.reduce((t,x)=>t+x.length,0));let o=0;for(const x of l){u.set(x,o);o+=x.length}return u};
+async function xor(ek,n,c,pk){
+ const out=new Uint8Array(c.length),blocks=Math.ceil(c.length/32),first=D.k?1:0;
+ if(pk)try{const ks=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:n,iterations:1},pk,c.length*8));
+  for(let i=0;i<c.length;i++)out[i]=c[i]^ks[i];return out}catch(e){}
+ for(let s=0;s<blocks;s+=256){const jobs=[];
+  for(let i=s;i<Math.min(s+256,blocks);i++){const x=new Uint8Array(n.length+4);x.set(n);new DataView(x.buffer).setUint32(n.length,i+first);
+   jobs.push(crypto.subtle.sign("HMAC",ek,x).then(r=>{const ks=new Uint8Array(r);for(let j=0;j<32&&i*32+j<c.length;j++)out[i*32+j]=c[i*32+j]^ks[j];}));}
+  await Promise.all(jobs);}
+ return out;}
+async function open_(pw){
+ const base=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveBits"]);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b(D.s),iterations:D.i},base,512));
+ const hk=(r,u)=>crypto.subtle.importKey("raw",r,{name:"HMAC",hash:"SHA-256"},false,u);
+ const pk=D.k?await crypto.subtle.importKey("raw",bits.slice(0,32),"PBKDF2",false,["deriveBits"]):null;
+ const ek=await hk(bits.slice(0,32),["sign"]),mk=await hk(bits.slice(32),["verify"]);
+ const parts=(D.k||[[D.n,D.c]]).map(p=>[b(p[0]),b(p[1])]);
+ if(!await crypto.subtle.verify("HMAC",mk,b(D.t),join(parts.flat())))throw 0;
+ const out=[];for(const [n,c] of parts)out.push(await xor(ek,n,c,pk));
+ if(!D.k)return new TextDecoder().decode(out[0]);
+ return await new Response(new Blob(out).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
+async function go(pw,keep){m.textContent="Opening...";
+ if(D.k&&!window.DecompressionStream){m.textContent="This browser is too old to open this page.";return}
+ try{const h=await open_(pw);try{keep?localStorage.setItem(K,pw):localStorage.removeItem(K)}catch(e){}
+  document.open();document.write(h);document.close();}
+ catch(e){m.textContent="Wrong password."}}
+document.getElementById("f").onsubmit=e=>{e.preventDefault();go(document.getElementById("p").value,document.getElementById("k").checked)};
+let s=null;try{s=localStorage.getItem(K)}catch(e){}if(s)go(s,true);
+})();
+</script></body></html>
