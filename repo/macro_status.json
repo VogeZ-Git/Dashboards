@@ -1,7 +1,7 @@
 {
  "version": "1.2 (23-12-2026)",
  "synthetic": false,
- "built": "2026-12-27 20:39",
+ "built": "2026-12-28 06:18",
  "asof": "2026-12-24",
  "regime": "MIXED",
  "count200": 1.0,
@@ -20,8 +20,8 @@
  "growth": 0.22,
  "inflation": -0.39,
  "stress": {
-  "composite": -0.31,
-  "chg5": 0.6,
+  "composite": -0.32,
+  "chg5": 0.59,
   "label": "NORMAL",
   "pillars": [
    {
@@ -156,8 +156,8 @@
    },
    {
     "name": "FX, commodities & crypto",
-    "score": -0.42,
-    "chg5": 0.3,
+    "score": -0.44,
+    "chg5": 0.28,
     "state": "OK",
     "indicators": [
      {
@@ -186,8 +186,8 @@
      },
      {
       "name": "Copper (20d)",
-      "value": 0.0338,
-      "z": 0.29,
+      "value": 0.023,
+      "z": 0.15,
       "state": "OK"
      },
      {
@@ -204,7 +204,7 @@
   {
    "name": "Growth",
    "score": 0.1,
-   "chg20": -0.39,
+   "chg20": -0.4,
    "label": "Neutral",
    "components": [
     {
@@ -229,8 +229,8 @@
     },
     {
      "name": "Copper / gold (63d)",
-     "value": -0.0257,
-     "z": -0.14
+     "value": -0.0346,
+     "z": -0.22
     },
     {
      "name": "Cyclicals vs defensives (XLY/XLP, 63d)",
@@ -267,8 +267,8 @@
     },
     {
      "name": "Oil (WTI, 63d)",
-     "value": -0.1275,
-     "z": -0.74
+     "value": -0.1242,
+     "z": -0.72
     }
    ],
    "direction": "decelerating",
@@ -399,10 +399,10 @@
   "rsi14": 56.8
  },
  "btc": {
-  "price": 50130.44,
-  "ma200": 68327.09,
-  "ma100": 68717.55,
-  "below_days": 46,
+  "price": 48270.07,
+  "ma200": 68250.63,
+  "ma100": 68387.91,
+  "below_days": 47,
   "above200": false,
   "lead": {
    "episodes": 8,
@@ -438,11 +438,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 50130.44,
-   "ma200": 68327.09,
-   "dist200": -0.2663,
+   "price": 48270.07,
+   "ma200": 68250.63,
+   "dist200": -0.2928,
    "why": [
-    "below 200d (-27%)",
+    "below 200d (-29%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -476,11 +476,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 61.09,
-   "ma200": 84.92,
-   "dist200": -0.2807,
+   "price": 59.11,
+   "ma200": 84.89,
+   "dist200": -0.3036,
    "why": [
-    "below 200d (-28%)",
+    "below 200d (-30%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.2663,
-   "level": 68327.09,
+   "value": -0.2928,
+   "level": 68250.63,
    "met": false,
-   "text": "reclaim at 68,327; 100d (earlier signal) at 68,718",
+   "text": "reclaim at 68,251; 100d (earlier signal) at 68,388",
    "unit": "pct"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "name": "Stress composite",
-   "value": -0.3126,
+   "value": -0.3167,
    "level": "-1.0 panic / -0.5 stress",
    "met": false,
    "text": "panic window at -1 sigma; normal above -0.5",
@@ -805,7 +805,7 @@
    "median": 0.2866,
    "worst": -0.3536,
    "base_hit": 0.595,
-   "base_median": 0.0869,
+   "base_median": 0.0866,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -831,7 +831,7 @@
    "median": 0.2866,
    "worst": 0.0735,
    "base_hit": 0.595,
-   "base_median": 0.0869,
+   "base_median": 0.0866,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -850,7 +850,7 @@
    "median": 0.223,
    "worst": -0.4564,
    "base_hit": 0.595,
-   "base_median": 0.0869,
+   "base_median": 0.0866,
    "dates": [
     "2021-07-30",
     "2022-03-22",
@@ -1380,7 +1380,7 @@
   "next": {
    "date": "2027-01-03",
    "event": "New Congress: Democrats hold the House and the Senate",
-   "days": 7
+   "days": 6
   }
  },
  "korea": {
