@@ -1,7 +1,7 @@
 {
  "version": "1.2 (23-12-2026)",
  "synthetic": false,
- "built": "2027-01-01 08:13",
+ "built": "2027-01-01 12:34",
  "asof": "2026-12-31",
  "regime": "OFF",
  "count200": 0.0,
@@ -192,8 +192,8 @@
      },
      {
       "name": "BTC vs S&P (20d) - smoke alarm",
-      "value": -0.1457,
-      "z": -1.07,
+      "value": -0.1442,
+      "z": -1.06,
       "state": "FLASH"
      }
     ]
@@ -399,9 +399,9 @@
   "rsi14": 47.5
  },
  "btc": {
-  "price": 49318.96,
-  "ma200": 67932.48,
-  "ma100": 66968.24,
+  "price": 49460.72,
+  "ma200": 67933.59,
+  "ma100": 66970.47,
   "below_days": 51,
   "above200": false,
   "lead": {
@@ -438,9 +438,9 @@
     "real2y"
    ],
    "light": "red",
-   "price": 49318.96,
-   "ma200": 67932.48,
-   "dist200": -0.274,
+   "price": 49460.72,
+   "ma200": 67933.59,
+   "dist200": -0.2719,
    "why": [
     "below 200d (-27%)",
     "50d falling",
@@ -476,11 +476,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 60.1,
+   "price": 60.69,
    "ma200": 84.68,
-   "dist200": -0.2902,
+   "dist200": -0.2833,
    "why": [
-    "below 200d (-29%)",
+    "below 200d (-28%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.274,
-   "level": 67932.48,
+   "value": -0.2719,
+   "level": 67933.59,
    "met": false,
-   "text": "reclaim at 67,932; 100d (earlier signal) at 66,968",
+   "text": "reclaim at 67,934; 100d (earlier signal) at 66,970",
    "unit": "pct"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "name": "Stress composite",
-   "value": -0.8743,
+   "value": -0.8741,
    "level": "-1.0 panic / -0.5 stress",
    "met": false,
    "text": "panic window at -1 sigma; normal above -0.5",
@@ -602,7 +602,7 @@
    "value": null,
    "level": "S&P -4% and 2 of 3 havens down",
    "met": false,
-   "text": "Gold -2.5%, BTC +11.9%, Long Treasuries -4.7%",
+   "text": "Gold -2.5%, BTC +12.1%, Long Treasuries -4.7%",
    "unit": ""
   },
   {
