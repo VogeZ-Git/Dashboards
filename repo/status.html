@@ -42,15 +42,15 @@ td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{col
 .legend{color:var(--mut);font-size:12px;margin-top:18px}
 .live{display:block}.live .row{display:flex;gap:8px;align-items:baseline;margin-top:5px}
 .live .row .dot{position:relative;top:1px}
-</style></head><body data-generated='2026-12-31T03:12:36+01:00'><div class='wrap'>
+</style></head><body data-generated='2027-01-01T08:23:47+01:00'><div class='wrap'>
 <h1>Pipeline status</h1>
-<div class='sub'>Built Thu 31 Dec 2026 03:12 (<span data-t='2026-12-31T03:12:36+01:00'>0 min ago</span>) by pipeline_status.py, the last step of every master run. <a href='index.html'>All dashboards</a></div>
+<div class='sub'>Built Fri 01 Jan 2027 08:23 (<span data-t='2027-01-01T08:23:47+01:00'>0 min ago</span>) by pipeline_status.py, the last step of every master run. <a href='index.html'>All dashboards</a></div>
 <div id='stale' class='stale'></div>
 <div id='live' class='banner live'><b>Live check</b> <span class='sub'>asking GitHub...</span></div>
-<div class='banner'><span class='big yellow'></span><div><b>WATCH</b> - 1 part(s) need a look: Publishing to GitHub<div class='sub'>12 green · 1 yellow · 0 orange · 0 red · 0 unknown</div></div></div>
+<div class='banner'><span class='big yellow'></span><div><b>WATCH</b> - 2 part(s) need a look: Gmail reader, Publishing to GitHub<div class='sub'>11 green · 2 yellow · 0 orange · 0 red · 0 unknown</div></div></div>
 <div class='lights'>
 <a class='light' href='#master'><span class='dot green'></span>Master run</a>
-<a class='light' href='#gmail'><span class='dot green'></span>Gmail reader</a>
+<a class='light' href='#gmail'><span class='dot yellow'></span>Gmail reader</a>
 <a class='light' href='#mail'><span class='dot green'></span>Mail sending</a>
 <a class='light' href='#x'><span class='dot green'></span>X harvester</a>
 <a class='light' href='#youtube'><span class='dot green'></span>YouTube transcripts</a>
@@ -63,26 +63,36 @@ td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{col
 <a class='light' href='#github'><span class='dot green'></span>GitHub + live site</a>
 <a class='light' href='#weekly'><span class='dot green'></span>Weekly deep check</a>
 </div><div class='grid'>
+<div class='card l-yellow' id='gmail'>
+<h2><span class='dot yellow'></span>Gmail reader<span class='tag yellow'>WATCH</span></h2>
+<div class='when'>Last update Fri 01 Jan 08:15 · <span data-t='2027-01-01T08:15:50+01:00'></span></div>
+<div class='sum'>Fetched 24 new (total 2118)</div>
+<div class='prob'>Weekly login renewal due: expires ~Sat 02 Jan 14:14 (30 h left).</div>
+<div class='fix'>Double-click <code>Python\GmailCollector\fix_gmail_login.bat</code> and sign in. (the Sunday routine)</div>
+<details><summary>Details</summary><ul>
+<li>Login renewed ~Sat 26 Dec 14:14 (estimated), expires ~Sat 02 Jan 14:14 - the Google app is in Testing mode, so logins last 7 days.</li>
+<li>Previous run: Fetched 20 new, total 2094, new historyId 750937</li>
+</ul></details>
+<div class='what'>gmail_api_collector.py (run.bat step 1) - reads the research mailbox.</div></div>
 <div class='card l-yellow' id='publish'>
 <h2><span class='dot yellow'></span>Publishing to GitHub<span class='tag yellow'>WATCH</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:12 · <span data-t='2026-12-31T03:12:35+01:00'></span></div>
+<div class='when'>Last update Fri 01 Jan 08:23 · <span data-t='2027-01-01T08:23:47+01:00'></span></div>
 <div class='sum'>5 of 5 publish steps OK in their last run</div>
-<div class='prob'>[WARN] holdings: 3 price(s) in Prime differ more than 2% from the PC prices (Python\holdings_check.json)</div>
+<div class='prob'>[WARN] holdings: broker transactions in Prime end 8 days ago</div>
 <div class='fix'>Open the named log. A &#x27;GAVE UP&#x27; is usually a push race - the next run realigns and retries.</div>
 <details><summary>Details</summary><ul>
-<li>dashboard.bat: built, published by 4_publish.bat (Thu 31 Dec 02:58)</li>
-<li>Daily\4_publish.bat: pushed OK (Thu 31 Dec 03:05)</li>
-<li>yt_feed.bat: built, published by 4_publish.bat (Thu 31 Dec 02:59)</li>
-<li>yt_feed2.bat: built, published by 4_publish.bat (Thu 31 Dec 03:01)</li>
-<li>pipeline_status.bat (this page): pushed OK (Thu 31 Dec 03:12)</li>
+<li>dashboard.bat: built, published by 4_publish.bat (Fri 01 Jan 08:07)</li>
+<li>Daily\4_publish.bat: pushed OK (Fri 01 Jan 08:15)</li>
+<li>yt_feed.bat: built, published by 4_publish.bat (Fri 01 Jan 08:11)</li>
+<li>yt_feed2.bat: built, published by 4_publish.bat (Fri 01 Jan 08:11)</li>
+<li>pipeline_status.bat (this page): pushed OK (Fri 01 Jan 08:23)</li>
 </ul></details>
 <div class='what'>The .bat steps that copy pages into Git\Dashboards and push them to GitHub.</div></div>
 <div class='card l-green' id='master'>
 <h2><span class='dot green'></span>Master run<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 02:53 · <span data-t='2026-12-31T02:53:45+01:00'></span></div>
-<div class='sum'>Running now (started 02:53) - this page is its last step</div>
+<div class='when'>Last update Fri 01 Jan 08:02 · <span data-t='2027-01-01T08:02:14+01:00'></span></div>
+<div class='sum'>Running now (started 08:02) - this page is its last step</div>
 <details><summary>Details</summary><ul>
-<li>Thu 24 Dec: run 09:20, 30 min, 0 failed</li>
 <li>Fri 25 Dec: run 05:53, 17 min, 0 failed</li>
 <li>Sat 26 Dec: run 09:14, 17 min, 0 failed</li>
 <li>Sat 26 Dec: run 17:05, 18 min, 0 failed</li>
@@ -91,21 +101,13 @@ td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{col
 <li>Mon 28 Dec: run 06:09, 15 min, 0 failed</li>
 <li>Tue 29 Dec: run 05:28, 16 min, 0 failed</li>
 <li>Wed 30 Dec: run 07:29, 18 min, 0 failed</li>
-<li>Thu 31 Dec: run 02:53, unfinished, ? failed</li>
+<li>Thu 31 Dec: run 02:53, 18 min, 0 failed</li>
+<li>Fri 01 Jan: run 08:02, unfinished, ? failed</li>
 </ul></details>
 <div class='what'>run_all.bat - the once-a-day sequence (dashboard, lsdata, YouTube feeds, daily build (Daily\1-4), run.bat, this page).</div></div>
-<div class='card l-green' id='gmail'>
-<h2><span class='dot green'></span>Gmail reader<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:05 · <span data-t='2026-12-31T03:05:18+01:00'></span></div>
-<div class='sum'>Fetched 20 new (total 2094)</div>
-<details><summary>Details</summary><ul>
-<li>Login renewed ~Sat 26 Dec 14:14 (estimated), expires ~Sat 02 Jan 14:14 - the Google app is in Testing mode, so logins last 7 days.</li>
-<li>Previous run: Fetched 27 new, total 2074, new historyId 748969</li>
-</ul></details>
-<div class='what'>gmail_api_collector.py (run.bat step 1) - reads the research mailbox.</div></div>
 <div class='card l-green' id='mail'>
 <h2><span class='dot green'></span>Mail sending<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:06 · <span data-t='2026-12-31T03:06:32+01:00'></span></div>
+<div class='when'>Last update Fri 01 Jan 08:17 · <span data-t='2027-01-01T08:17:38+01:00'></span></div>
 <div class='sum'>Sent to ...@gmail.com (auth: app password)</div>
 <details><summary>Details</summary><ul>
 <li>&#x27;OAuth refresh failed (invalid_scope)&#x27; in the log is harmless while the app password works.</li>
@@ -113,8 +115,8 @@ td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{col
 <div class='what'>SMTP send of the X digest and pipeline alert mails (app password).</div></div>
 <div class='card l-green' id='x'>
 <h2><span class='dot green'></span>X harvester<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:06 · <span data-t='2026-12-31T03:06:28+01:00'></span></div>
-<div class='sum'>Complete through Thu 31 Dec 03:05; last run complete, 253 posts</div>
+<div class='when'>Last update Fri 01 Jan 08:17 · <span data-t='2027-01-01T08:17:33+01:00'></span></div>
+<div class='sum'>Complete through Fri 01 Jan 08:15; last run complete, 367 posts</div>
 <details><summary>Details</summary><ul>
 <li>Cursor: every source reached the last complete run or the cutoff (1 source(s))</li>
 <li>Stopped because: caught up with the ledger</li>
@@ -122,44 +124,44 @@ td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{col
 <div class='what'>x_list_harvest.py (run.bat step 2) - scrolls the X list in a real browser.</div></div>
 <div class='card l-green' id='youtube'>
 <h2><span class='dot green'></span>YouTube transcripts<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:12 · <span data-t='2026-12-31T03:12:17+01:00'></span></div>
+<div class='when'>Last update Fri 01 Jan 08:23 · <span data-t='2027-01-01T08:23:27+01:00'></span></div>
 <div class='sum'>Saved 6 new transcripts (6 new transcript(s) in 6 min)</div>
 <div class='what'>YouTubeResearch\weekly_report.py (run.bat step 3) - transcripts of new videos.</div></div>
 <div class='card l-green' id='research'>
 <h2><span class='dot green'></span>Research output<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:12 · <span data-t='2026-12-31T03:12:17+01:00'></span></div>
-<div class='sum'>aggregated_2026-12-31_031217: 253 X, 6 YouTube, 20 Gmail; 1 not yet processed</div>
+<div class='when'>Last update Fri 01 Jan 08:23 · <span data-t='2027-01-01T08:23:27+01:00'></span></div>
+<div class='sum'>aggregated_2027-01-01_082327: 367 X, 6 YouTube, 24 Gmail; 2 not yet processed</div>
 <details><summary>Details</summary><ul>
-<li>141 aggregates on disk</li>
-<li>Not yet processed: aggregated_2026-12-31_031217</li>
+<li>142 aggregates on disk</li>
+<li>Not yet processed: aggregated_2026-12-31_031217, aggregated_2027-01-01_082327</li>
 </ul></details>
 <div class='what'>aggregator.py (run.bat step 4) merges X + Gmail + YouTube; a Claude task distils it into the Research Logs.</div></div>
 <div class='card l-green' id='prices'>
 <h2><span class='dot green'></span>Prices<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:02 · <span data-t='2026-12-31T03:02:44+01:00'></span></div>
-<div class='sum'>Side prices to Thu 31 Dec; ticker cache to Thu 31 Dec</div>
+<div class='when'>Last update Fri 01 Jan 08:13 · <span data-t='2027-01-01T08:13:05+01:00'></span></div>
+<div class='sum'>Side prices to Fri 01 Jan; ticker cache to Fri 01 Jan</div>
 <details><summary>Details</summary><ul>
-<li>330 cells blank on the last cache row (European listings lag a day and fill in next run): 000660.KS, 005930.KS, 285A.T, 3350.T, AAOI, AAPL, ACHR, ALAB, ALB, AMAT, AMD, AMZN, ANT, APLD, ARDX, ARM, ASML, ASOL.SW, ASST, ASTS, AVAV, AVGO, BABA, BE, BEAM, BIDU, BITC.L, BLSH, BMNR, BTGO, BYDDY, CAT, CBRS, CCJ, CDNA, CELH, CIFR, CL=F, CLSK, COIN, COPA, COPX, CRCL, CRDO, CRSP, CRWD, CRWV, CSCO, DE, DELL, DFDV, DKNG, DRAM, DX-Y.NYB, ECHO, EOSE, ETOR, FCX, FIGR, FWDI, GDX, GEMI, GEV, GLW, GLXY, GOOGL, HIMS, HIVE, HOOD, IBIT, IBKR, IBM, ILMN, INFQ, INTC, IONQ, IREN, ISRG, IWM, JOBY, KDK, KTOS, LAC, LITE, LLY, LRCX, LUNR, MARA, META, MP, MRVL, MSFT, MSTR, MU, NBIS, NET, NFLX, NOW, NPPTF, NTLA, NVDA, NVO, OKLO, ONDS, ORCL, PANW, PLTR, PONY, PURR, QCOM, QQQ, RBLX, RCAT, REMX, RIOT, RIVN, RKLB, RXRX, SATA, SBET, SCCO, SE, SGLN.L, SHOP, SIMO, SLV, SMH, SNDK, SOFI, SPCX, SPOT, SQM, SSK, STRC, STRD, STRF, STRK, STRL, STX, TEM, TER, TSLA, TSM, TTD, TWST, TXG, UBER, UMAC, UPXI, USAR, UUUU, VRT, VST, WDC, WRD, WULF, XIACY, XYZ, ^AEX, ^DJI, ^GSPC, ^KS11, ^N225, ^TNX, ^VIX</li>
+<li>336 cells blank on the last cache row (European listings lag a day and fill in next run): 000660.KS, 005930.KS, 2344.TW, 2408.TW, 285A.T, 3350.T, 688825.SS, AAOI, AAPL, ACHR, ALAB, ALB, AMAT, AMD, AMZN, ANT, APLD, ARDX, ARM, ASML, ASOL.SW, ASST, ASTS, AVAV, AVGO, BABA, BE, BEAM, BIDU, BITC.L, BLSH, BMNR, BTGO, BYDDY, CAT, CBRS, CCJ, CDNA, CELH, CIFR, CL=F, CLSK, COIN, COPA, COPX, CRCL, CRDO, CRSP, CRWD, CRWV, CSCO, DE, DELL, DFDV, DKNG, DRAM, DX-Y.NYB, ECHO, EOSE, ETOR, FCX, FIGR, FWDI, GDX, GEMI, GEV, GLW, GLXY, GOOGL, HIMS, HIVE, HOOD, IBIT, IBKR, IBM, ILMN, INFQ, INTC, IONQ, IREN, ISRG, IWM, JOBY, KDK, KTOS, LAC, LITE, LLY, LRCX, LUNR, MARA, META, MP, MRVL, MSFT, MSTR, MU, NBIS, NET, NFLX, NOW, NPPTF, NTLA, NVDA, NVO, OKLO, ONDS, ORCL, PANW, PLTR, PONY, PURR, QCOM, QQQ, RBLX, RCAT, REMX, RIOT, RIVN, RKLB, RXRX, SATA, SBET, SCCO, SE, SGLN.L, SHOP, SIMO, SLV, SMH, SNDK, SOFI, SPCX, SPOT, SQM, SSK, STRC, STRD, STRF, STRK, STRL, STX, TEM, TER, TSLA, TSM, TTD, TWST, TXG, UBER, UMAC, UPXI, USAR, UUUU, VRT, VST, WDC, WRD, WULF, XIACY, XYZ, ^AEX, ^DJI, ^GSPC, ^KS11, ^N225, ^TNX, ^VIX</li>
 </ul></details>
 <div class='what'>ConfluenceTracker price files: prices_side_1d.csv (BTC, EUR/USD, SOL, macro) and prices_cache.csv (all tickers).</div></div>
 <div class='card l-green' id='macro'>
 <h2><span class='dot green'></span>Macro data<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:01 · <span data-t='2026-12-31T03:01:23+01:00'></span></div>
-<div class='sum'>Yahoo 143/143, FRED 20/20 series - 2026-12-30: regime OFF, phase STABILISING since 2026-12-17, stress -0.78, washout 0.0/6, quadrant Goldilocks</div>
+<div class='when'>Last update Fri 01 Jan 08:11 · <span data-t='2027-01-01T08:11:37+01:00'></span></div>
+<div class='sum'>Yahoo 143/143, FRED 20/20 series - 2026-12-31: regime OFF, phase STABILISING since 2026-12-17, stress -0.87, washout 0.0/6, quadrant Goldilocks</div>
 <details><summary>Details</summary><ul>
-<li>[macro] fetch: incremental from 2026-12-10</li>
+<li>[macro] fetch: incremental from 2026-12-11</li>
 <li>[macro] yahoo: 143/143 series</li>
 <li>[macro] fred: official API</li>
 <li>[macro] fred: 20/20 series</li>
-<li>[macro] 2026-12-30: regime OFF, phase STABILISING since 2026-12-17, stress -0.78, washout 0.0/6, quadrant Goldilocks (0.8s) -&gt; macro.html</li>
+<li>[macro] 2026-12-31: regime OFF, phase STABILISING since 2026-12-17, stress -0.87, washout 0.0/6, quadrant Goldilocks (1.0s) -&gt; macro.html</li>
 </ul></details>
 <div class='what'>Macro\macro_regime.py in Daily\2_pages.bat - Yahoo prices + FRED series -&gt; macro.html.</div></div>
 <div class='card l-green' id='robotaxi'>
 <h2><span class='dot green'></span>Robotaxi tracker<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:01 · <span data-t='2026-12-31T03:01:23+01:00'></span></div>
+<div class='when'>Last update Fri 01 Jan 08:11 · <span data-t='2027-01-01T08:11:37+01:00'></span></div>
 <div class='sum'>Built OK; ledger swept 2026-12-30</div>
 <details><summary>Details</summary><ul>
-<li>[robotaxi] RSS ok: 60 items, 0 new Tesla/Waymo events kept</li>
+<li>[robotaxi] RSS ok: 60 items, 1 new Tesla/Waymo events kept</li>
 <li>[robotaxi] wrote L:\Sync 2\Investor\Python\Robotaxi\robotaxi.html</li>
 <li>Failed in 0 of the last 7 runs.</li>
 <li>Thesis tell: MIXED - Only 20-50% of the registered cars are carrying riders. Tesla-stated miles per week are accelerating.</li>
@@ -167,12 +169,12 @@ td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{col
 <div class='what'>Robotaxi\robotaxi.py in Daily\2_pages.bat (RSS) plus the &#x27;Robotaxi sweep&#x27; Claude task (ledger and cars-in-service counts, weekly).</div></div>
 <div class='card l-green' id='github'>
 <h2><span class='dot green'></span>GitHub + live site<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:04 · <span data-t='2026-12-31T03:04:56+01:00'></span></div>
-<div class='sum'>Last push to GitHub 7 min ago; live site = local build</div>
+<div class='when'>Last update Fri 01 Jan 08:15 · <span data-t='2027-01-01T08:15:24+01:00'></span></div>
+<div class='sum'>Last push to GitHub 8 min ago; live site = local build</div>
 <details><summary>Details</summary><ul>
-<li>GitHub main: Thu 31 Dec 03:04 - update daily build 31/12/2026  3:04:56,89</li>
+<li>GitHub main: Fri 01 Jan 08:15 - update daily build 01/01/2027  8:15:24,64</li>
 <li>Nothing waiting to be pushed.</li>
-<li>index.html built stamp: live 2026-12-31 03:04, local 2026-12-31 03:04</li>
+<li>index.html built stamp: live 2027-01-01 08:15, local 2027-01-01 08:15</li>
 </ul></details>
 <div class='what'>Local Git\Dashboards vs GitHub, and whether GitHub Pages has deployed the latest build.</div></div>
 <div class='card l-green' id='weekly'>
@@ -195,20 +197,20 @@ td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{col
 <div class='what'>Claude&#x27;s weekly deep check (scheduled task) - reads the same logs and writes weekly.json here.</div></div>
 <div class='card l-green wide' id='pages'>
 <h2><span class='dot green'></span>Published pages<span class='tag green'>OK</span></h2>
-<div class='when'>Last update Thu 31 Dec 03:04 · <span data-t='2026-12-31T03:04:56+01:00'></span></div>
+<div class='when'>Last update Fri 01 Jan 08:15 · <span data-t='2027-01-01T08:15:24+01:00'></span></div>
 <div class='sum'>11 of 11 pages fresh</div>
 <table><tr><th></th><th>Page</th><th>Built</th><th>Pushed</th><th></th></tr>
-<tr><td><span class='dot green'></span></td><td><a href='dashboard.html'>dashboard.html</a></td><td><span data-t='2026-12-31T02:58:50+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='btc_compass.html'>btc_compass.html</a></td><td><span data-t='2026-12-31T02:58:53+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='yt_feed.html'>yt_feed.html</a></td><td><span data-t='2026-12-31T02:59:08+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='yt_feed2.html'>yt_feed2.html</a></td><td><span data-t='2026-12-31T03:01:23+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='chart_lab.html'>chart_lab.html</a></td><td><span data-t='2026-12-31T03:03:44+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='plans.html'>plans.html</a></td><td><span data-t='2026-12-31T03:02:50+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='orders.html'>orders.html</a></td><td><span data-t='2026-12-31T03:02:56+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='watch.html'>watch.html</a></td><td><span data-t='2026-12-31T03:03:32+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='macro.html'>macro.html</a></td><td><span data-t='2026-12-31T03:03:31+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='robotaxi.html'>robotaxi.html</a></td><td><span data-t='2026-12-31T03:03:35+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
-<tr><td><span class='dot green'></span></td><td><a href='index.html'>index.html</a></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td><span data-t='2026-12-31T03:04:56+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='dashboard.html'>dashboard.html</a></td><td><span data-t='2027-01-01T08:07:18+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='btc_compass.html'>btc_compass.html</a></td><td><span data-t='2027-01-01T08:07:22+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='yt_feed.html'>yt_feed.html</a></td><td><span data-t='2027-01-01T08:11:24+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='yt_feed2.html'>yt_feed2.html</a></td><td><span data-t='2027-01-01T08:11:36+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='chart_lab.html'>chart_lab.html</a></td><td><span data-t='2027-01-01T08:14:03+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='plans.html'>plans.html</a></td><td><span data-t='2027-01-01T08:13:11+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='orders.html'>orders.html</a></td><td><span data-t='2027-01-01T08:13:18+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='watch.html'>watch.html</a></td><td><span data-t='2027-01-01T08:13:49+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='macro.html'>macro.html</a></td><td><span data-t='2027-01-01T08:13:47+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='robotaxi.html'>robotaxi.html</a></td><td><span data-t='2027-01-01T08:13:53+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
+<tr><td><span class='dot green'></span></td><td><a href='index.html'>index.html</a></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td><span data-t='2027-01-01T08:15:24+01:00'></span></td><td></td></tr>
 </table>
 <div class='what'>The daily dashboards on GitHub Pages: when each was last built, and when it was last pushed.</div></div>
 </div>
