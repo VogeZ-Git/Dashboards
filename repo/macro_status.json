@@ -1,7 +1,7 @@
 {
  "version": "1.3 (01-01-2027)",
  "synthetic": false,
- "built": "2027-01-01 20:32",
+ "built": "2027-01-01 22:19",
  "asof": "2026-12-31",
  "regime": "OFF",
  "count200": 0.0,
@@ -399,9 +399,9 @@
   "rsi14": 47.5
  },
  "btc": {
-  "price": 49081.72,
-  "ma200": 67931.7,
-  "ma100": 66966.68,
+  "price": 47917.46,
+  "ma200": 67925.88,
+  "ma100": 66955.04,
   "below_days": 51,
   "above200": false,
   "lead": {
@@ -438,11 +438,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 49081.72,
-   "ma200": 67931.7,
-   "dist200": -0.2775,
+   "price": 47917.46,
+   "ma200": 67925.88,
+   "dist200": -0.2946,
    "why": [
-    "below 200d (-28%)",
+    "below 200d (-29%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -476,11 +476,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 60.68,
-   "ma200": 84.68,
-   "dist200": -0.2834,
+   "price": 59.21,
+   "ma200": 84.67,
+   "dist200": -0.3007,
    "why": [
-    "below 200d (-28%)",
+    "below 200d (-30%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.2775,
-   "level": 67931.7,
+   "value": -0.2946,
+   "level": 67925.88,
    "met": false,
-   "text": "reclaim at 67,932; 100d (earlier signal) at 66,967",
+   "text": "reclaim at 67,926; 100d (earlier signal) at 66,955",
    "unit": "pct"
   },
   {
