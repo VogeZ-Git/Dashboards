@@ -1,7 +1,7 @@
 {
  "version": "1.3 (01-01-2027)",
  "synthetic": false,
- "built": "2027-01-01 22:19",
+ "built": "2027-01-02 08:49",
  "asof": "2026-12-31",
  "regime": "OFF",
  "count200": 0.0,
@@ -399,10 +399,10 @@
   "rsi14": 47.5
  },
  "btc": {
-  "price": 47917.46,
-  "ma200": 67925.88,
-  "ma100": 66955.04,
-  "below_days": 51,
+  "price": 46752.59,
+  "ma200": 67828.78,
+  "ma100": 66573.06,
+  "below_days": 52,
   "above200": false,
   "lead": {
    "episodes": 8,
@@ -438,11 +438,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 47917.46,
-   "ma200": 67925.88,
-   "dist200": -0.2946,
+   "price": 46752.59,
+   "ma200": 67828.78,
+   "dist200": -0.3107,
    "why": [
-    "below 200d (-29%)",
+    "below 200d (-31%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -476,11 +476,11 @@
     "real2y"
    ],
    "light": "red",
-   "price": 59.21,
-   "ma200": 84.67,
-   "dist200": -0.3007,
+   "price": 57.3,
+   "ma200": 84.59,
+   "dist200": -0.3226,
    "why": [
-    "below 200d (-30%)",
+    "below 200d (-32%)",
     "50d falling",
     "liquidity cycle against",
     "real 2y direction against"
@@ -551,10 +551,10 @@
   },
   {
    "name": "BTC vs 200-day (7-day calendar)",
-   "value": -0.2946,
-   "level": 67925.88,
+   "value": -0.3107,
+   "level": 67828.78,
    "met": false,
-   "text": "reclaim at 67,926; 100d (earlier signal) at 66,955",
+   "text": "reclaim at 67,829; 100d (earlier signal) at 66,573",
    "unit": "pct"
   },
   {
@@ -805,7 +805,7 @@
    "median": 0.2866,
    "worst": -0.3536,
    "base_hit": 0.595,
-   "base_median": 0.0854,
+   "base_median": 0.0852,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -831,7 +831,7 @@
    "median": 0.2866,
    "worst": 0.0735,
    "base_hit": 0.595,
-   "base_median": 0.0854,
+   "base_median": 0.0852,
    "dates": [
     "2015-10-06",
     "2019-04-02",
@@ -850,7 +850,7 @@
    "median": 0.223,
    "worst": -0.4564,
    "base_hit": 0.595,
-   "base_median": 0.0854,
+   "base_median": 0.0852,
    "dates": [
     "2021-07-30",
     "2022-03-22",
@@ -1380,7 +1380,7 @@
   "next": {
    "date": "2027-01-03",
    "event": "New Congress: Democrats hold the House and the Senate",
-   "days": 2
+   "days": 1
   }
  },
  "korea": {
